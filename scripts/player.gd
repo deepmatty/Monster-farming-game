@@ -1,6 +1,5 @@
 extends CharacterBody3D
 
-
 var current_speed = 5.0
 
 const WALKING_SPEED = 4.0
@@ -9,14 +8,16 @@ const CROUCH_SPEED = 2.0
 const CROUCH_DEPTH = 0.6
 
 const JUMP_VELOCITY = 4.5
-
 const MOUSE_SENS = 0.2
+
+const FULL_HEARTS = 24
 
 var direction = Vector3.ZERO
 var lerp_speed = 10.0
 @onready var head: Node3D = $Head
 
-# var health = 24
+# testing out hearts
+var health = 24
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -40,10 +41,6 @@ func _physics_process(delta: float) -> void:
 			current_speed = RUNNING_SPEED
 		else:
 			current_speed = WALKING_SPEED
-	
-	
-
-		
 
 	
 	# Add the gravity.

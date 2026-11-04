@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://btgdic3rmeyrr"]
 
-[ext_resource type="Script" uid="uid://c6nagu8esf718" path="res://scripts/player.gd" id="1_6tisa"]
+[ext_resource type="PackedScene" uid="uid://re5mk6xroaxu" path="res://scenes/player.tscn" id="1_6tisa"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6tisa"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -13,8 +13,6 @@ sky_material = SubResource("ProceduralSkyMaterial_6tisa")
 background_mode = 2
 sky = SubResource("Sky_dbkse")
 glow_enabled = true
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4hy65"]
 
 [node name="Main" type="Node3D" unique_id=1451830218]
 
@@ -116,14 +114,4 @@ operation = 2
 height = 1.2141113
 sides = 16
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=998645129]
-script = ExtResource("1_6tisa")
-
-[node name="PlayerCollision" type="CollisionShape3D" parent="Player" unique_id=540942810]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CapsuleShape3D_4hy65")
-
-[node name="Head" type="Node3D" parent="Player" unique_id=1832187117]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
-
-[node name="PlayerCamera" type="Camera3D" parent="Player/Head" unique_id=559140489]
+[node name="Player" parent="." unique_id=1014832207 instance=ExtResource("1_6tisa")]
