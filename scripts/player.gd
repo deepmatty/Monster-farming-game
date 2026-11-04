@@ -1,20 +1,27 @@
 extends CharacterBody3D
 
-var current_speed = 5.0
+@onready var head: Node3D = $Head
+@onready var anim: AnimationPlayer = $AnimationPlayer
+@onready var skeleton_3d: Skeleton3D = $Rig_Medium/Skeleton3D
+@export var head_offset := Vector3(0, 0.1, -0.15)
+@onready var bone_head: int = skeleton_3d.find_bone("head")
 
 const WALKING_SPEED = 4.0
 const RUNNING_SPEED = 6.0
 const CROUCH_SPEED = 2.0
-const CROUCH_DEPTH = 0.6
 
 const JUMP_VELOCITY = 4.5
 const MOUSE_SENS = 0.2
-
 const FULL_HEARTS = 24
+
+
+var current_speed = 5.0
+var target_head_position: Vector3
+var bone_global: Transform3D
 
 var direction = Vector3.ZERO
 var lerp_speed = 10.0
-@onready var head: Node3D = $Head
+
 
 # testing out hearts
 var health = 24
@@ -33,15 +40,19 @@ func _physics_process(delta: float) -> void:
 		# change speed to croach, crouch is dominent
 	if Input.is_action_pressed("crouch"):
 		current_speed = CROUCH_SPEED
-		head.position.y = lerp(head.position.y, 1.8 - CROUCH_DEPTH, delta*lerp_speed)
+		head_offset = Vector3(0, 0.1, -5)
 	else:
-		head.position.y = lerp(head.position.y, 1.8, delta*lerp_speed)
+		head_offset = Vector3(0, 0.1, -0.15)
 		# change speed to sprint
 		if Input.is_action_pressed("sprint"):
 			current_speed = RUNNING_SPEED
 		else:
 			current_speed = WALKING_SPEED
-
+	
+		# changing height of camera/head depending on the bone
+		bone_global = skeleton_3d.global_transform * skeleton_3d.get_bone_global_pose(bone_head)
+		target_head_position = to_local(bone_global.origin) + head_offset
+		head.position = lerp(head.position, target_head_position, lerp_speed * delta)
 	
 	# Add the gravity.
 	if not is_on_floor():
@@ -56,6 +67,16 @@ func _physics_process(delta: float) -> void:
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
 	direction = lerp(direction, (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), delta * lerp_speed)
 	if direction:
+		# set animation
+		if direction.is_zero_approx():
+			anim.play("BasicMannequin/Idle_A")
+		elif current_speed == RUNNING_SPEED:
+			anim.play("BasicMannequin/Running_A")
+		elif current_speed == WALKING_SPEED:
+			anim.play("BasicMannequin/Walking_A")
+		elif current_speed == CROUCH_SPEED:
+			anim.play("BasicMannequin/Crawling")
+		
 		velocity.x = direction.x * current_speed
 		velocity.z = direction.z * current_speed
 	else:
