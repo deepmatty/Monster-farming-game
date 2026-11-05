@@ -21,8 +21,8 @@ var bone_global: Transform3D
 var direction = Vector3.ZERO
 var lerp_speed = 10.0
 
-# if the character was on the floor
-var on_floor = true
+# if the character was on the floor -> used for jump animation
+var was_on_floor = true
 
 # testing out hearts
 var health = 24
@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 		# change speed to croach, crouch is dominent
 	if Input.is_action_pressed("crouch"):
 		current_speed = CROUCH_SPEED
-		head_offset = Vector3(0, 0.1, -2.0)
+		head_offset = Vector3(0, 0.1, -0.5)
 	else:
 		head_offset = Vector3(0, 0.1, -0.15)
 		# change speed to sprint
@@ -60,15 +60,16 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		anim.play("BasicMannequin/Jump_Idle")
-
-	if is_on_floor() and not on_floor:
+	
+	# jump landinh
+	if is_on_floor() and not was_on_floor:
 		anim.play("BasicMannequin/Jump_Land")
-		on_floor = true
+		was_on_floor = true
 
 	# Handle jump.
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
-		on_floor = false
+		was_on_floor = false
 		anim.play("BasicMannequin/Jump_Start")
 
 	#

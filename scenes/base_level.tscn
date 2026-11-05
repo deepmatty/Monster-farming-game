@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://btgdic3rmeyrr"]
 
 [ext_resource type="PackedScene" uid="uid://re5mk6xroaxu" path="res://scenes/player.tscn" id="1_6tisa"]
+[ext_resource type="PackedScene" uid="uid://cgyvm54tnsxyk" path="res://scenes/ui.tscn" id="2_dbkse"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6tisa"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -115,3 +116,6 @@ height = 1.2141113
 sides = 16
 
 [node name="Player" parent="." unique_id=1014832207 instance=ExtResource("1_6tisa")]
+
+[node name="UI" parent="." unique_id=1009944792 instance=ExtResource("2_dbkse")]
+offset_bottom = -3.0
