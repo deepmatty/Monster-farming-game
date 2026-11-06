@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://btgdic3rmeyrr"]
+
+[ext_resource type="PackedScene" uid="uid://re5mk6xroaxu" path="res://scenes/player.tscn" id="1_6tisa"]
+[ext_resource type="PackedScene" uid="uid://cgyvm54tnsxyk" path="res://scenes/ui.tscn" id="2_dbkse"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6tisa"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_dbkse"]
+sky_material = SubResource("ProceduralSkyMaterial_6tisa")
+
+[sub_resource type="Environment" id="Environment_0n1tn"]
+background_mode = 2
+sky = SubResource("Sky_dbkse")
+glow_enabled = true
+
+[node name="Main" type="Node3D" unique_id=1451830218]
+
+[node name="Enviroment" type="Node3D" parent="." unique_id=49560627]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Enviroment" unique_id=2048547163]
+environment = SubResource("Environment_0n1tn")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Enviroment" unique_id=320496076]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Stage" type="Node3D" parent="." unique_id=1422937909]
+
+[node name="Floor" type="CSGBox3D" parent="Stage" unique_id=958774271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.934, -0.5, -10.613)
+use_collision = true
+size = Vector3(100, 1, 100)
+
+[node name="FirstHouse" type="CSGCombiner3D" parent="Stage" unique_id=1555528058]
+transform = Transform3D(0.51613015, 0, 0, 0, 0.6256196, 0, 0, 0, 0.5741764, -1.5989532, -0.48723745, 0)
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Stage/FirstHouse" unique_id=24938064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.570709, 2.902893, 0)
+size = Vector3(18.288025, 6.805786, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Stage/FirstHouse" unique_id=186991095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.11171, 2.902893, -21)
+size = Vector3(11.206024, 6.805786, 1)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Stage/FirstHouse" unique_id=1724700944]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.867265, 2.902893, -18.458755)
+size = Vector3(6.123535, 6.805786, 1)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Stage/FirstHouse" unique_id=1564704906]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, 8.53914, 2.902893, -15.4587555)
+size = Vector3(7.467285, 6.805786, 1)
+
+[node name="CSGCylinder3D11" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D7" unique_id=539420999]
+transform = Transform3D(9.774395e-15, 4.3711385e-08, 3.173983, -5.9526377, -4.371139e-08, 4.929007e-22, 2.6019796e-07, -0.9999999, 1.3873921e-07, 0.023449898, -0.93204546, 0.10069466)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Stage/FirstHouse" unique_id=1138085079]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 22.57071, 2.902893, -10.511871)
+size = Vector3(21.982056, 6.805786, 1)
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D4" unique_id=2053018426]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, -2.554491, 0.4439993, 0.096221924)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D4" unique_id=948858069]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, -6.6561594, 0.4439993, 0.096221924)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D4" unique_id=1438139624]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, 1.8002338, 0.4439993, 0.096221924)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D4" unique_id=755666345]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, 6.1300335, 0.4439993, 0.096221924)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D4" unique_id=1786006048]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, 6.1300335, 0.4439993, 0.096221924)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Stage/FirstHouse" unique_id=1551410473]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.8133125, 2.902893, -10.511871)
+size = Vector3(21.982056, 6.805786, 1)
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D5" unique_id=1038890370]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, 6.1300335, 0.4439993, -0.07026529)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGCylinder3D9" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D5" unique_id=507778542]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, 1.7214737, 0.4439993, -0.07026482)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGCylinder3D10" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D5" unique_id=219847731]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, -2.8028383, 0.4439993, -0.07026482)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="Player" parent="." unique_id=1014832207 instance=ExtResource("1_6tisa")]
+
+[node name="UI" parent="." unique_id=1009944792 instance=ExtResource("2_dbkse")]
+offset_bottom = -3.0
