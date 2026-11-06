@@ -118,4 +118,3 @@ sides = 16
 [node name="Player" parent="." unique_id=1014832207 instance=ExtResource("1_6tisa")]
 
 [node name="UI" parent="." unique_id=1009944792 instance=ExtResource("2_dbkse")]
-offset_bottom = -3.0

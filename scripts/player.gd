@@ -3,8 +3,10 @@ extends CharacterBody3D
 @onready var head: Node3D = $Head
 @onready var anim: AnimationPlayer = $AnimationPlayer
 @onready var skeleton_3d: Skeleton3D = $Rig_Medium/Skeleton3D 
-var head_offset := Vector3(0, 0.1, -0.3)
 @onready var bone_head: int = skeleton_3d.find_bone("head")
+@onready var player_animation_tree: AnimationTree = $PlayerStateMachine
+@onready var player_state_machine: AnimationNodeStateMachinePlayback = player_animation_tree.get("parameters/BasicMovement/playback")
+
 
 const WALKING_SPEED = 4.0
 const RUNNING_SPEED = 6.0
@@ -20,6 +22,8 @@ var bone_global: Transform3D
 
 var direction = Vector3.ZERO
 var lerp_speed = 10.0
+# offset of the camera from the head 
+var head_offset := Vector3(0, 0.1, -0.3)
 
 # if the character was on the floor -> used for jump animation
 var was_on_floor = true
@@ -59,11 +63,11 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-		anim.play("BasicMannequin/Jump_Idle")
+		player_state_machine.travel("Jump_Start")
 	
 	# jump landinh
 	if is_on_floor() and not was_on_floor:
-		anim.play("BasicMannequin/Jump_Land")
+		player_state_machine.travel("Jump_Land")
 		was_on_floor = true
 
 	# Handle jump.
@@ -87,12 +91,12 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, current_speed)
 	if current_speed == CROUCH_SPEED:
 		#TODO: find crouching idle and add. if direction.is_zero_approx():
-		anim.play("BasicMannequin/Crouching")
+		player_state_machine.travel("Crouching")
 	elif direction.is_zero_approx():
-		anim.play("BasicMannequin/Idle_A")
+		player_state_machine.travel("Idle")
 	elif current_speed == RUNNING_SPEED:
-		anim.play("BasicMannequin/Running_A")
+		player_state_machine.travel("Running")
 	elif current_speed == WALKING_SPEED:
-		anim.play("BasicMannequin/Walking_A")
+		player_state_machine.travel("Walking")
 	
 	move_and_slide()
