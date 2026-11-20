@@ -1,0 +1,560 @@
+[gd_scene format=3 uid="uid://btgdic3rmeyrr"]
+
+[ext_resource type="PackedScene" uid="uid://re5mk6xroaxu" path="res://scenes/player.tscn" id="1_6tisa"]
+[ext_resource type="PackedScene" uid="uid://qjcegdr8wnov" path="res://assets/objects/nature/Bush_1_G_Color1.gltf" id="1_oe2xo"]
+[ext_resource type="PackedScene" uid="uid://cgyvm54tnsxyk" path="res://scenes/ui.tscn" id="2_dbkse"]
+[ext_resource type="PackedScene" uid="uid://deujf4t6terhg" path="res://assets/objects/nature/Bush_1_E_Color1.gltf" id="2_dm0v0"]
+[ext_resource type="PackedScene" uid="uid://dslr6w7w7nv4c" path="res://assets/objects/buildings/building_home_A_blue.gltf" id="3_asrqv"]
+[ext_resource type="PackedScene" uid="uid://d4aldfyqs36m" path="res://assets/objects/nature/Bush_1_D_Color1.gltf" id="4_bs1cg"]
+[ext_resource type="PackedScene" uid="uid://blbgipxpupjo" path="res://assets/objects/nature/Bush_1_B_Color1.gltf" id="5_d2gm3"]
+[ext_resource type="Texture2D" uid="uid://c5wtl5brgjj8t" path="res://assets/texture/green_block_v4.png" id="6_kjyes"]
+[ext_resource type="PackedScene" uid="uid://cxowd6awekmtj" path="res://assets/objects/nature/Bush_1_A_Color1.gltf" id="7_kjyes"]
+[ext_resource type="PackedScene" uid="uid://ulixwjfxd7ff" path="res://assets/objects/nature/Grass_1_A_Color1.gltf" id="8_reqdo"]
+[ext_resource type="PackedScene" uid="uid://01okjua5hurk" path="res://assets/objects/nature/Grass_1_B_Color1.gltf" id="9_1pcxl"]
+[ext_resource type="PackedScene" uid="uid://cjxybvisgddnf" path="res://assets/objects/nature/Grass_1_C_Color1.gltf" id="10_t3veo"]
+[ext_resource type="PackedScene" uid="uid://c62b3dig3r23y" path="res://assets/objects/nature/Grass_1_D_Color1.gltf" id="11_6lkti"]
+[ext_resource type="PackedScene" uid="uid://c0yrjm2bckftu" path="res://assets/objects/nature/Tree_1_C_Color1.gltf" id="12_68pmt"]
+[ext_resource type="PackedScene" uid="uid://cu625lcbjw035" path="res://assets/objects/nature/Tree_Bare_1_A_Color1.gltf" id="13_43oql"]
+[ext_resource type="PackedScene" uid="uid://duchhj4tor456" path="res://assets/objects/nature/Tree_2_E_Color1.gltf" id="14_gmp5k"]
+[ext_resource type="PackedScene" uid="uid://dq3ruykoriucn" path="res://assets/objects/nature/Tree_2_D_Color1.gltf" id="15_sd853"]
+[ext_resource type="PackedScene" uid="uid://bpck6vbmtgdj3" path="res://assets/objects/nature/Grass_1_A_Singlesided_Color1.gltf" id="16_f78dc"]
+[ext_resource type="PackedScene" uid="uid://dejldqpgpn07t" path="res://assets/objects/nature/Tree_2_C_Color1.gltf" id="17_id78t"]
+[ext_resource type="PackedScene" uid="uid://drgi7w0egevq2" path="res://assets/objects/nature/Tree_2_A_Color1.gltf" id="18_n074y"]
+[ext_resource type="PackedScene" uid="uid://budjx8ywtrtw8" path="res://assets/objects/nature/Rock_3_H_Color1.gltf" id="22_d2gm3"]
+[ext_resource type="PackedScene" uid="uid://dvtq2jrw0135u" path="res://assets/objects/farming/Wooden Fence Corner.glb" id="22_reqdo"]
+[ext_resource type="PackedScene" uid="uid://clywq014oksj2" path="res://assets/objects/farming/Wooden Fence Straight.glb" id="23_1pcxl"]
+[ext_resource type="PackedScene" uid="uid://cswrqs3pfpny4" path="res://assets/objects/nature/Rock_3_I_Color1.gltf" id="23_bcnlg"]
+[ext_resource type="PackedScene" uid="uid://ur6moa0kteg4" path="res://assets/objects/farming/Irrigated Soil Patch.glb" id="24_t3veo"]
+[ext_resource type="PackedScene" uid="uid://bcaje5itsxtr1" path="res://assets/objects/nature/Rock_3_K_Color1.gltf" id="27_f78dc"]
+[ext_resource type="PackedScene" uid="uid://myw56a7jfd4t" path="res://assets/objects/nature/Rock_3_L_Color1.gltf" id="28_id78t"]
+[ext_resource type="PackedScene" uid="uid://cy1tyu2le6um3" path="res://assets/objects/nature/Rock_3_M_Color1.gltf" id="29_n074y"]
+[ext_resource type="PackedScene" uid="uid://bbwf346bm0jca" path="res://assets/objects/nature/Rock_3_A_Color1.gltf" id="30_gaq52"]
+[ext_resource type="PackedScene" uid="uid://cxm0jswfkto2r" path="res://assets/objects/nature/Rock_3_B_Color1.gltf" id="31_4ro8m"]
+[ext_resource type="PackedScene" uid="uid://cvmdncqfvt4rm" path="res://assets/objects/nature/Rock_3_C_Color1.gltf" id="32_uff58"]
+[ext_resource type="PackedScene" uid="uid://b2vu43ty036al" path="res://assets/objects/nature/Rock_3_E_Color1.gltf" id="33_tpa4b"]
+[ext_resource type="PackedScene" uid="uid://dgkja25s0so5i" path="res://assets/objects/nature/Rock_3_F_Color1.gltf" id="34_fs8dc"]
+[ext_resource type="PackedScene" uid="uid://bbwmko4vtsfm" path="res://assets/objects/nature/Rock_3_G_Color1.gltf" id="35_kckmn"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6tisa"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_dbkse"]
+sky_material = SubResource("ProceduralSkyMaterial_6tisa")
+
+[sub_resource type="Environment" id="Environment_0n1tn"]
+background_mode = 2
+sky = SubResource("Sky_dbkse")
+glow_enabled = true
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_oox4p"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null
+}
+world_background = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k2uud"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+metadata/terrain3d_generated_material = true
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_3aqo6"]
+generated_type = 1
+height_offset = 0.5
+density = 10.0
+material_override = SubResource("StandardMaterial3D_k2uud")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Image" id="Image_6lkti"]
+data = {
+"data": PackedByteArray(255, 0, 72, 146, 36, 73, 146, 36, 255, 123, 0, 0, 84, 85, 85, 85),
+"format": "DXT5 RGBA8",
+"height": 1,
+"mipmaps": false,
+"width": 1
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_68pmt"]
+image = SubResource("Image_6lkti")
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_43oql"]
+name = "green_block_v4"
+albedo_texture = ExtResource("6_kjyes")
+normal_texture = SubResource("ImageTexture_68pmt")
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_fal5o"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_3aqo6")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_43oql")])
+
+[node name="Main" type="Node3D" unique_id=1451830218]
+
+[node name="Enviroment" type="Node3D" parent="." unique_id=49560627]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Enviroment" unique_id=2048547163]
+environment = SubResource("Environment_0n1tn")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Enviroment" unique_id=320496076]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Stage" type="Node3D" parent="." unique_id=1422937909]
+
+[node name="Scenery_behind_house" type="Node3D" parent="Stage" unique_id=2096672901]
+
+[node name="Bush_1_G_Color12" parent="Stage/Scenery_behind_house" unique_id=1706060766 instance=ExtResource("1_oe2xo")]
+transform = Transform3D(0.20142184, 0, -0.9795046, 0, 1, 0, 0.9795046, 0, 0.20142184, -3.1232095, -0.086007014, -7.819646)
+
+[node name="Bush_1_G_Color13" parent="Stage/Scenery_behind_house" unique_id=251927063 instance=ExtResource("1_oe2xo")]
+transform = Transform3D(-0.5088442, 0, -0.8608587, 0, 1, 0, 0.8608587, 0, -0.5088442, -10.700158, -0.086007014, -4.9748545)
+
+[node name="Bush_1_E_Color12" parent="Stage/Scenery_behind_house" unique_id=1908399468 instance=ExtResource("2_dm0v0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4746704, 0.01235649, -10.781683)
+
+[node name="Bush_1_D_Color12" parent="Stage/Scenery_behind_house" unique_id=449349067 instance=ExtResource("4_bs1cg")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 4.2854986, 0.015251499, -1.2678856)
+
+[node name="Bush_1_B_Color12" parent="Stage/Scenery_behind_house" unique_id=1282753342 instance=ExtResource("5_d2gm3")]
+transform = Transform3D(1.778, 0, 0, 0, 1.778, 0, 0, 0, 1.778, 3.9161239, 0.012356013, -3.1994205)
+
+[node name="Bush_1_A_Color12" parent="Stage/Scenery_behind_house" unique_id=211399355 instance=ExtResource("7_kjyes")]
+transform = Transform3D(6.3320494, 0, 0, 0, 6.3320494, 0, 0, 0, 6.3320494, -3.663052, 0.0029310714, -2.62423)
+
+[node name="Grass_1_A_Color12" parent="Stage/Scenery_behind_house" unique_id=1593375936 instance=ExtResource("8_reqdo")]
+transform = Transform3D(0.88159746, -0.26892522, -0.38789833, 0.40056545, 0.8609732, 0.31348443, 0.24966621, -0.43174577, 0.86675394, -3.429521, 0.02, -3.328335)
+
+[node name="Grass_1_B_Color12" parent="Stage/Scenery_behind_house" unique_id=1417736606 instance=ExtResource("9_1pcxl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0869331, 0.05628953, -1.6671515)
+
+[node name="Grass_1_C_Color12" parent="Stage/Scenery_behind_house" unique_id=1132629877 instance=ExtResource("10_t3veo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6864991, 0.037075885, -10.189672)
+
+[node name="Grass_1_D_Color13" parent="Stage/Scenery_behind_house" unique_id=1120014383 instance=ExtResource("11_6lkti")]
+transform = Transform3D(0.68861306, 0, -0.725129, 0, 1, 0, 0.725129, 0, 0.68861306, 3.04635, 0.042170703, -10.078967)
+
+[node name="Grass_1_D_Color12" parent="Stage/Scenery_behind_house" unique_id=1768030346 instance=ExtResource("11_6lkti")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.459006, 0.042170227, -6.1263185)
+
+[node name="Tree_1_C_Color12" parent="Stage/Scenery_behind_house" unique_id=81400175 instance=ExtResource("12_68pmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.894496, 0.39232022, -15.276585)
+
+[node name="Tree_Bare_1_A_Color12" parent="Stage/Scenery_behind_house" unique_id=2113679316 instance=ExtResource("13_43oql")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0629997, 0.261318, -12.810266)
+
+[node name="Tree_2_E_Color12" parent="Stage/Scenery_behind_house" unique_id=1096048500 instance=ExtResource("14_gmp5k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.264721, -0.03631413, -10.267754)
+
+[node name="house" parent="Stage" unique_id=479030851 instance=ExtResource("3_asrqv")]
+transform = Transform3D(10.16382, 0, 0, 0, 10.16382, 0, 0, 0, 10.16382, 0.5596044, -9.834766e-08, -5.8068275)
+
+[node name="Floor" type="CSGBox3D" parent="Stage" unique_id=958774271]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.934, -0.5, -10.613)
+visible = false
+use_collision = true
+size = Vector3(100, 1, 100)
+
+[node name="FirstHouse" type="CSGCombiner3D" parent="Stage" unique_id=1555528058]
+transform = Transform3D(0.51613015, 0, 0, 0, 0.6256196, 0, 0, 0, 0.5741764, -1.5989532, -0.48723745, 0)
+visible = false
+use_collision = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Stage/FirstHouse" unique_id=24938064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.570709, 2.902893, 0)
+size = Vector3(18.288025, 6.805786, 1)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Stage/FirstHouse" unique_id=186991095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.11171, 2.902893, -21)
+size = Vector3(11.206024, 6.805786, 1)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Stage/FirstHouse" unique_id=1724700944]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.867265, 2.902893, -18.458755)
+size = Vector3(6.123535, 6.805786, 1)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Stage/FirstHouse" unique_id=1564704906]
+transform = Transform3D(-1.0000001, 0, 0, 0, 1, 0, 0, 0, -1.0000001, 8.53914, 2.902893, -15.4587555)
+size = Vector3(7.467285, 6.805786, 1)
+
+[node name="CSGCylinder3D11" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D7" unique_id=539420999]
+transform = Transform3D(9.774395e-15, 4.3711385e-08, 3.173983, -5.9526377, -4.371139e-08, 4.929007e-22, 2.6019796e-07, -0.9999999, 1.3873921e-07, 0.023449898, -0.93204546, 0.10069466)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Stage/FirstHouse" unique_id=1138085079]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 22.57071, 2.902893, -10.511871)
+size = Vector3(21.982056, 6.805786, 1)
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D4" unique_id=2053018426]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, -2.554491, 0.4439993, 0.096221924)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D4" unique_id=948858069]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, -6.6561594, 0.4439993, 0.096221924)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D4" unique_id=1438139624]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, 1.8002338, 0.4439993, 0.096221924)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D4" unique_id=755666345]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, 6.1300335, 0.4439993, 0.096221924)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D4" unique_id=1786006048]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, 6.1300335, 0.4439993, 0.096221924)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Stage/FirstHouse" unique_id=1551410473]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.8133125, 2.902893, -10.511871)
+size = Vector3(21.982056, 6.805786, 1)
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D5" unique_id=1038890370]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, 6.1300335, 0.4439993, -0.07026529)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGCylinder3D9" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D5" unique_id=507778542]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, 1.7214737, 0.4439993, -0.07026482)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="CSGCylinder3D10" type="CSGCylinder3D" parent="Stage/FirstHouse/CSGBox3D5" unique_id=219847731]
+transform = Transform3D(5.2985354e-15, -4.371139e-08, 1.6, -2.773107, -4.371139e-08, 0, 1.2121636e-07, -1, -6.9938224e-08, -2.8028383, 0.4439993, -0.07026482)
+operation = 2
+height = 1.2141113
+sides = 16
+
+[node name="Nature" type="Node3D" parent="Stage" unique_id=556042133]
+transform = Transform3D(6.3320494, 0, 0, 0, 6.3320494, 0, 0, 0, 6.3320494, -28.61647, 0.0029310714, 13.739838)
+
+[node name="Bush_1_A_Color13" parent="Stage/Nature" unique_id=244393842 instance=ExtResource("7_kjyes")]
+
+[node name="Grass_1_D_Color15" parent="Stage/Nature" unique_id=1919632941 instance=ExtResource("11_6lkti")]
+transform = Transform3D(0.15571715, -0.026325487, 0, 0.02632144, 0.1556932, -0.0027694232, 0.00046164703, 0.002730675, 0.15790246, 7.1748867, -0.08658432, 2.0586967)
+
+[node name="Grass_1_D_Color16" parent="Stage/Nature" unique_id=219640080 instance=ExtResource("11_6lkti")]
+transform = Transform3D(0.15571715, -0.026325487, 0, 0.026325487, 0.15571715, 0, 0, 0, 0.15792675, 7.290182, 0.0110912705, 1.5731192)
+
+[node name="Grass_1_B_Color13" parent="Stage/Nature" unique_id=431087805 instance=ExtResource("9_1pcxl")]
+transform = Transform3D(0.15792675, 2.353292e-09, 0, 0, 0.15792675, -4.706584e-09, 0, 4.706584e-09, 0.15792675, 4.852331, 0.008426772, -2.4926753)
+
+[node name="Tree_2_D_Color12" parent="Stage/Nature" unique_id=393527270 instance=ExtResource("15_sd853")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 3.1362803, 0.031929184, -3.816504)
+
+[node name="Grass_1_A_Singlesided_Color12" parent="Stage/Nature" unique_id=461214808 instance=ExtResource("16_f78dc")]
+transform = Transform3D(-0.14093305, 0, -0.07126525, -0.026862092, 0.14627828, 0.05312205, 0.06600881, 0.05952751, -0.13053802, 3.9998956, 0.0026956592, -3.1771307)
+
+[node name="Tree_2_C_Color13" parent="Stage/Nature" unique_id=1521755060 instance=ExtResource("17_id78t")]
+transform = Transform3D(-0.11669139, 0, -0.106414296, 0, 0.15792675, 0, 0.106414296, 0, -0.11669139, -2.106032, -0.0004631958, 3.5741959)
+
+[node name="Tree_2_C_Color15" parent="Stage/Nature" unique_id=1810905778 instance=ExtResource("17_id78t")]
+transform = Transform3D(-0.103944, 0, 0.118897036, 0, 0.15792675, 0, -0.118897036, 0, -0.103944, -3.7401838, -0.00046274398, -0.17019463)
+
+[node name="Tree_2_C_Color14" parent="Stage/Nature" unique_id=23032208 instance=ExtResource("17_id78t")]
+transform = Transform3D(0.048653018, 0, -0.15024567, 0, 0.15792675, 0, 0.15024567, 0, 0.048653018, -0.5270915, -0.0004628946, -0.23436022)
+
+[node name="Tree_2_C_Color16" parent="Stage/Nature" unique_id=2087220562 instance=ExtResource("17_id78t")]
+transform = Transform3D(0.08412792, 0, -0.13365395, 0, 0.15792675, 0, 0.13365395, 0, 0.08412792, 4.0489664, -0.0004628946, 5.964206)
+
+[node name="Tree_1_C_Color13" parent="Stage/Nature" unique_id=214345823 instance=ExtResource("12_68pmt")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 3.2845936, -0.0004628946, 2.7960806)
+
+[node name="Tree_2_C_Color12" parent="Stage/Nature" unique_id=1760091108 instance=ExtResource("17_id78t")]
+transform = Transform3D(0.06507661, 0.012729512, 0.14333126, -0.005262552, 0.15741289, -0.011590771, -0.14379916, 0, 0.06528905, -2.0156975, 0.37972307, -0.15271258)
+
+[node name="Tree_2_A_Color12" parent="Stage/Nature" unique_id=813417571 instance=ExtResource("18_n074y")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, -0.89951944, -0.0004631958, 2.901166)
+
+[node name="Tree_1_C_Color14" parent="Stage/Nature" unique_id=580685585 instance=ExtResource("12_68pmt")]
+transform = Transform3D(0.14843592, 0, -0.05392252, 0, 0.15792675, 0, 0.05392252, 0, 0.14843592, -1.5940595, -0.0004628946, 1.6181376)
+
+[node name="Tree_1_C_Color16" parent="Stage/Nature" unique_id=1133344459 instance=ExtResource("12_68pmt")]
+transform = Transform3D(0.14843592, 0, -0.05392252, 0, 0.15792675, 0, 0.05392252, 0, 0.14843592, 5.387822, -0.0004616897, 7.1742463)
+
+[node name="Tree_1_C_Color17" parent="Stage/Nature" unique_id=2086134978 instance=ExtResource("12_68pmt")]
+transform = Transform3D(0.14843592, 0, -0.05392252, 0, 0.15792675, 0, 0.05392252, 0, 0.14843592, 4.759656, -0.0004628946, 9.785614)
+
+[node name="Tree_1_C_Color20" parent="Stage/Nature" unique_id=917232927 instance=ExtResource("12_68pmt")]
+transform = Transform3D(0.14843592, 0, -0.05392252, 0, 0.15792675, 0, 0.05392252, 0, 0.14843592, 0.18590069, 0.058778618, 11.21302)
+
+[node name="Tree_1_C_Color15" parent="Stage/Nature" unique_id=1501211514 instance=ExtResource("12_68pmt")]
+transform = Transform3D(0.14843592, 0, -0.05392252, 0, 0.15792675, 0, 0.05392252, 0, 0.14843592, 9.015268, -0.0004628946, 8.417595)
+
+[node name="Rock_3_H_Color12" parent="Stage/Nature" unique_id=676828187 instance=ExtResource("22_d2gm3")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, -0.3743329, 0.15369757, -0.6351497)
+
+[node name="Rock_3_I_Color12" parent="Stage/Nature" unique_id=266500189 instance=ExtResource("23_bcnlg")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 4.2057123, 0.16112672, -4.2374067)
+
+[node name="Rock_3_K_Color12" parent="Stage/Nature" unique_id=1671136885 instance=ExtResource("27_f78dc")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 6.244215, 0.029717227, -2.3322134)
+
+[node name="Rock_3_L_Color12" parent="Stage/Nature" unique_id=403984929 instance=ExtResource("28_id78t")]
+transform = Transform3D(-0.04647047, 0, -0.15093493, 0, 0.15792675, 0, 0.15093493, 0, -0.04647047, 6.4194794, 0.010057996, -2.0393932)
+
+[node name="Rock_3_L_Color13" parent="Stage/Nature" unique_id=556595313 instance=ExtResource("28_id78t")]
+transform = Transform3D(-0.04647047, 0, -0.15093493, 0, 0.15792675, 0, 0.15093493, 0, -0.04647047, 2.7825046, 0.010057996, -3.7004337)
+
+[node name="Rock_3_M_Color12" parent="Stage/Nature" unique_id=759938192 instance=ExtResource("29_n074y")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 7.6813564, 0.19908033, 1.5775707)
+
+[node name="Rock_3_M_Color13" parent="Stage/Nature" unique_id=185368173 instance=ExtResource("29_n074y")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 0.0505805, 0.19908033, -0.8271663)
+
+[node name="Rock_3_A_Color12" parent="Stage/Nature" unique_id=162839393 instance=ExtResource("30_gaq52")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 7.4745994, 0.073020846, 1.8176484)
+
+[node name="Rock_3_B_Color12" parent="Stage/Nature" unique_id=1625379798 instance=ExtResource("31_4ro8m")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 7.51224, 0.08263829, 1.2948055)
+
+[node name="Rock_3_C_Color12" parent="Stage/Nature" unique_id=560436243 instance=ExtResource("32_uff58")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 7.622402, 0.11458087, 1.8696847)
+
+[node name="Rock_3_E_Color12" parent="Stage/Nature" unique_id=588807152 instance=ExtResource("33_tpa4b")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 7.0584073, -0.01669369, 1.9003391)
+
+[node name="Rock_3_F_Color12" parent="Stage/Nature" unique_id=341616362 instance=ExtResource("34_fs8dc")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 7.898221, 0.09239513, 2.5468702)
+
+[node name="Rock_3_G_Color12" parent="Stage/Nature" unique_id=1834266632 instance=ExtResource("35_kckmn")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 7.186118, 0.00074942736, 2.8010082)
+
+[node name="Rock_3_H_Color13" parent="Stage/Nature" unique_id=1637628637 instance=ExtResource("22_d2gm3")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 6.84622, 0.01604655, 2.9328942)
+
+[node name="Terrain3D" type="Terrain3D" parent="Stage" unique_id=918798324]
+data_directory = "res://assets/terrain"
+material = SubResource("Terrain3DMaterial_oox4p")
+assets = SubResource("Terrain3DAssets_fal5o")
+displacement_sharpness = 0.5
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="Grass_1_D_Color14" parent="Stage" unique_id=1539296576 instance=ExtResource("11_6lkti")]
+transform = Transform3D(0.98600864, -0.16669428, 0, 0.16669428, 0.98600864, 0, 0, 0, 1, 12.766319, -0.7200807, 18.797903)
+
+[node name="Fence" type="Node3D" parent="Stage" unique_id=58955307]
+transform = Transform3D(0.999549, 0, 0.03003005, 0, 1, 0, -0.03003005, 0, 0.999549, 1.0162439, 0, -0.38739276)
+
+[node name="Wooden Fence Corner2" parent="Stage/Fence" unique_id=1939947228 instance=ExtResource("22_reqdo")]
+transform = Transform3D(0.9595613, 0, -0.28150007, 0, 1, 0, 0.28150007, 0, 0.9595613, -25.744522, -2.3841858e-07, 8.543382)
+
+[node name="Wooden Fence Straight2" parent="Stage/Fence" unique_id=1457690468 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.13273767, 0, 0.9911513, 0, 1, 0, -0.9911513, 0, 0.13273767, -25.213415, 0, 6.838545)
+
+[node name="Wooden Fence Straight6" parent="Stage/Fence" unique_id=935403109 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.24811704, 0, 0.9687301, 0, 1, 0, -0.9687301, 0, 0.24811704, -24.95802, 2.3841858e-07, 5.0512304)
+
+[node name="Wooden Fence Straight7" parent="Stage/Fence" unique_id=1565922544 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.28117663, -0.04007376, 0.958819, 0.010120617, 0.999196, 0.03879341, -0.9596027, -0.0012039599, 0.28135616, -24.472336, -2.3841858e-07, 3.3328874)
+
+[node name="Wooden Fence Straight8" parent="Stage/Fence" unique_id=1492927229 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.31905484, 0.032454316, 0.94718057, -0.008212557, 0.9994709, -0.031479616, -0.947701, 0.0022649458, 0.31915256, -24.023823, -4.7683716e-07, 1.5220392)
+
+[node name="Wooden Fence Straight9" parent="Stage/Fence" unique_id=1498283907 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.28137946, 0, 0.9595965, 0, 1, 0, -0.9595965, 0, 0.28137946, -23.422842, -4.172325e-07, -0.07633197)
+
+[node name="Wooden Fence Straight10" parent="Stage/Fence" unique_id=430483601 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.47821987, 0, 0.8782407, 0, 1, 0, -0.8782407, 0, 0.47821987, -22.915207, -4.172325e-07, -1.8099346)
+
+[node name="Wooden Fence Straight11" parent="Stage/Fence" unique_id=429510515 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.87943316, 0, 0.47602335, 0, 1, 0, -0.47602335, 0, 0.87943316, -22.049408, -4.172325e-07, -3.3488448)
+
+[node name="Wooden Fence Straight12" parent="Stage/Fence" unique_id=943389323 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.9948953, 0, -0.10091838, 0, 1, 0, 0.10091838, 0, 0.9948953, -20.499073, -1.7881393e-07, -4.22756)
+
+[node name="Wooden Fence Straight13" parent="Stage/Fence" unique_id=1317556339 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.9498001, 0, -0.3128605, 0, 1, 0, 0.3128605, 0, 0.9498001, -18.807259, -1.7881393e-07, -4.0541267)
+
+[node name="Wooden Fence Straight14" parent="Stage/Fence" unique_id=1767565862 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.97731155, 0, -0.21181266, 0, 1, 0, 0.21181266, 0, 0.97731155, -17.117382, -1.7881393e-07, -3.4668467)
+
+[node name="Wooden Fence Straight15" parent="Stage/Fence" unique_id=1268918918 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.9274301, 0, -0.37400085, 0, 1, 0, 0.37400085, 0, 0.9274301, -15.337266, -1.7881393e-07, -3.077901)
+
+[node name="Wooden Fence Straight16" parent="Stage/Fence" unique_id=1895362695 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.9635275, 0, -0.2676153, 0, 1, 0, 0.2676153, 0, 0.9635275, -13.681279, -1.7881393e-07, -2.4131212)
+
+[node name="Wooden Fence Straight17" parent="Stage/Fence" unique_id=1080643077 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.96352786, 0, -0.26761544, 0, 1, 0, 0.26761544, 0, 0.96352786, -11.971646, -1.7881393e-07, -1.9472423)
+
+[node name="Wooden Fence Straight18" parent="Stage/Fence" unique_id=1624488354 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.93575734, 0, 0.35265133, 0, 1, 0, -0.35265133, 0, 0.93575734, -10.246215, -4.172325e-07, -1.4193773)
+
+[node name="Soil" type="Node3D" parent="Stage" unique_id=777051015]
+transform = Transform3D(-0.57201326, 0, -0.82024443, 0, 1, 0, 0.82024443, 0, -0.57201326, -11.449514, 0, 24.433098)
+
+[node name="Irrigated Soil Patch2" parent="Stage/Soil" unique_id=1569899584 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267496, 0, 1.1706676, 0, 3.2452543, 0, -1.1706676, 0, 3.0267496, -12.363306, 8.185518e-05, 6.3303356)
+
+[node name="Irrigated Soil Patch3" parent="Stage/Soil" unique_id=1956887171 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267496, 0, 1.1706676, 0, 3.2452543, 0, -1.1706676, 0, 3.0267496, -15.896849, 8.185518e-05, 7.690236)
+
+[node name="Irrigated Soil Patch4" parent="Stage/Soil" unique_id=961875008 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267496, 0, 1.1706676, 0, 3.2452543, 0, -1.1706676, 0, 3.0267496, -14.153814, 8.185518e-05, 6.99988)
+
+[node name="Irrigated Soil Patch5" parent="Stage/Soil" unique_id=72996122 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -10.402151, 8.280885e-05, 11.519813)
+
+[node name="Irrigated Soil Patch6" parent="Stage/Soil" unique_id=1164340591 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -13.935695, 8.280885e-05, 12.879714)
+
+[node name="Irrigated Soil Patch7" parent="Stage/Soil" unique_id=1746025266 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -12.192659, 8.280885e-05, 12.189357)
+
+[node name="Irrigated Soil Patch8" parent="Stage/Soil" unique_id=1983263920 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -11.082492, 8.0901504e-05, 9.770185)
+
+[node name="Irrigated Soil Patch9" parent="Stage/Soil" unique_id=1899543023 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -14.616035, 8.0901504e-05, 11.130086)
+
+[node name="Irrigated Soil Patch10" parent="Stage/Soil" unique_id=845340723 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -12.873, 8.0901504e-05, 10.43973)
+
+[node name="Irrigated Soil Patch11" parent="Stage/Soil" unique_id=1473219864 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -11.709105, 8.0901504e-05, 8.07892)
+
+[node name="Irrigated Soil Patch12" parent="Stage/Soil" unique_id=941309411 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -15.242648, 8.0901504e-05, 9.43882)
+
+[node name="Irrigated Soil Patch13" parent="Stage/Soil" unique_id=2007117237 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -13.499613, 8.0901504e-05, 8.748465)
+
+[node name="Irrigated Soil Patch14" parent="Stage/Soil" unique_id=1021225378 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -17.620522, 8.185518e-05, 8.359032)
+
+[node name="Irrigated Soil Patch15" parent="Stage/Soil" unique_id=1862485841 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -21.154066, 8.185518e-05, 9.718933)
+
+[node name="Irrigated Soil Patch17" parent="Stage/Soil" unique_id=463506721 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -16.966318, 8.0901504e-05, 10.107615)
+
+[node name="Irrigated Soil Patch18" parent="Stage/Soil" unique_id=536110606 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -20.499863, 8.0901504e-05, 11.467516)
+
+[node name="Irrigated Soil Patch19" parent="Stage/Soil" unique_id=26138311 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -18.756826, 8.0901504e-05, 10.77716)
+
+[node name="Irrigated Soil Patch20" parent="Stage/Soil" unique_id=1109267618 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -16.339706, 8.0901504e-05, 11.798882)
+
+[node name="Irrigated Soil Patch21" parent="Stage/Soil" unique_id=249072937 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -19.873251, 8.0901504e-05, 13.158783)
+
+[node name="Irrigated Soil Patch22" parent="Stage/Soil" unique_id=1679012150 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -18.130217, 8.0901504e-05, 12.468427)
+
+[node name="Irrigated Soil Patch23" parent="Stage/Soil" unique_id=567218818 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267496, 0, 1.1706678, 0, 3.245254, 0, -1.1706678, 0, 3.0267496, -15.6593685, 8.280885e-05, 13.548508)
+
+[node name="Irrigated Soil Patch24" parent="Stage/Soil" unique_id=625317028 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267496, 0, 1.1706678, 0, 3.245254, 0, -1.1706678, 0, 3.0267496, -19.192911, 8.280885e-05, 14.908408)
+
+[node name="Irrigated Soil Patch25" parent="Stage/Soil" unique_id=1770893612 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267496, 0, 1.1706678, 0, 3.245254, 0, -1.1706678, 0, 3.0267496, -17.449875, 8.280885e-05, 14.218053)
+
+[node name="Irrigated Soil Patch26" parent="Stage/Soil" unique_id=1251266 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -9.72542, 8.185518e-05, 13.279202)
+
+[node name="Irrigated Soil Patch27" parent="Stage/Soil" unique_id=1169425310 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -13.258965, 8.185518e-05, 14.639104)
+
+[node name="Irrigated Soil Patch29" parent="Stage/Soil" unique_id=1567451024 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -9.071217, 8.0901504e-05, 15.027786)
+
+[node name="Irrigated Soil Patch30" parent="Stage/Soil" unique_id=1913026108 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -12.604759, 8.0901504e-05, 16.387688)
+
+[node name="Irrigated Soil Patch31" parent="Stage/Soil" unique_id=410748846 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -10.861724, 8.0901504e-05, 15.69733)
+
+[node name="Irrigated Soil Patch32" parent="Stage/Soil" unique_id=1624980209 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -8.444605, 8.0901504e-05, 16.719053)
+
+[node name="Irrigated Soil Patch33" parent="Stage/Soil" unique_id=1756135238 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -11.978149, 8.0901504e-05, 18.078953)
+
+[node name="Irrigated Soil Patch34" parent="Stage/Soil" unique_id=517050510 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -10.235113, 8.0901504e-05, 17.388597)
+
+[node name="Irrigated Soil Patch35" parent="Stage/Soil" unique_id=282435434 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -7.764263, 8.280885e-05, 18.468681)
+
+[node name="Irrigated Soil Patch36" parent="Stage/Soil" unique_id=1678388812 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -11.297808, 8.280885e-05, 19.828583)
+
+[node name="Irrigated Soil Patch37" parent="Stage/Soil" unique_id=1222633771 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -9.554771, 8.280885e-05, 19.138226)
+
+[node name="Irrigated Soil Patch28" parent="Stage/Soil" unique_id=1199234786 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -11.515928, 8.185518e-05, 13.948747)
+
+[node name="Irrigated Soil Patch16" parent="Stage/Soil" unique_id=207374028 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -19.41103, 8.185518e-05, 9.028576)
+
+[node name="Irrigated Soil Patch38" parent="Stage/Soil" unique_id=2072581244 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -14.982634, 8.185518e-05, 15.307898)
+
+[node name="Irrigated Soil Patch39" parent="Stage/Soil" unique_id=2019923090 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -18.516178, 8.185518e-05, 16.667797)
+
+[node name="Irrigated Soil Patch41" parent="Stage/Soil" unique_id=1840381275 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -14.328434, 8.0901504e-05, 17.056484)
+
+[node name="Irrigated Soil Patch42" parent="Stage/Soil" unique_id=1221160851 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -17.861977, 8.0901504e-05, 18.416386)
+
+[node name="Irrigated Soil Patch43" parent="Stage/Soil" unique_id=608191040 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -16.118942, 8.0901504e-05, 17.726028)
+
+[node name="Irrigated Soil Patch44" parent="Stage/Soil" unique_id=1659235498 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -13.70182, 8.0901504e-05, 18.74775)
+
+[node name="Irrigated Soil Patch45" parent="Stage/Soil" unique_id=154832688 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -17.235363, 8.0901504e-05, 20.10765)
+
+[node name="Irrigated Soil Patch46" parent="Stage/Soil" unique_id=731250317 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -15.492328, 8.0901504e-05, 19.417294)
+
+[node name="Irrigated Soil Patch47" parent="Stage/Soil" unique_id=104078521 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -13.021479, 8.280885e-05, 20.49738)
+
+[node name="Irrigated Soil Patch48" parent="Stage/Soil" unique_id=1382130149 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -16.555023, 8.280885e-05, 21.857279)
+
+[node name="Irrigated Soil Patch49" parent="Stage/Soil" unique_id=2114373276 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -14.811988, 8.280885e-05, 21.166924)
+
+[node name="Irrigated Soil Patch40" parent="Stage/Soil" unique_id=1427015738 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -16.773144, 8.185518e-05, 15.977443)
+
+[node name="Player" parent="." unique_id=1014832207 instance=ExtResource("1_6tisa")]
+
+[node name="UI" parent="." unique_id=1009944792 instance=ExtResource("2_dbkse")]
