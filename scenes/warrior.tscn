@@ -9,11 +9,13 @@
 [ext_resource type="Animation" uid="uid://blvpki423mgpq" path="res://assets/animation/Rig_Medium_Animation/Animations/Running_B.res" id="4_iq265"]
 [ext_resource type="Animation" uid="uid://dkpdccelr7wtx" path="res://assets/animation/Rig_Medium_Animation/Animations/Melee_1H_Attack_Chop.res" id="4_utaup"]
 [ext_resource type="Animation" uid="uid://codmrnt7rtovy" path="res://assets/animation/Rig_Medium_Animation/Animations/Hit_B.res" id="5_m0bhd"]
+[ext_resource type="Animation" uid="uid://dp85axa8b0xcy" path="res://assets/animation/Rig_Medium_Animation/Animations/Death_A.res" id="99_death"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_utaup"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_bwxyh"]
 _data = {
+&"Death_A": ExtResource("99_death"),
 &"Hit_A": ExtResource("4_3stqy"),
 &"Hit_B": ExtResource("5_m0bhd"),
 &"Idle_A": ExtResource("3_iq265"),
@@ -26,8 +28,14 @@ _data = {
 radius = 0.37060547
 height = 1.8776855
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_hitbox"]
+size = Vector3(1.2, 1.5, 1.6)
+
 [node name="Warrior" type="CharacterBody3D" unique_id=285134248]
 script = ExtResource("1_fvbna")
+speed = 2.0
+damage = 2
+max_health = 5
 
 [node name="Skeleton_Warrior" parent="." unique_id=1533098690 instance=ExtResource("1_bdwhi")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
@@ -85,5 +93,11 @@ target_desired_distance = 2.0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=961494432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8936343, 0)
 shape = SubResource("CapsuleShape3D_ac0y4")
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=31256804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -1.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=1564794392]
+shape = SubResource("BoxShape3D_hitbox")
 
 [editable path="Skeleton_Warrior"]
