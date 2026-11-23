@@ -6,7 +6,7 @@ extends CharacterBody3D
 @onready var bone_head: int = skeleton_3d.find_bone("head")
 @onready var player_animation_tree: AnimationTree = $PlayerStateMachine
 @onready var player_state_machine: AnimationNodeStateMachinePlayback = player_animation_tree.get("parameters/BasicMovement/playback")
-
+@onready var ray: RayCast3D = $Head/PlayerCamera/RayCast3D
 
 const WALKING_SPEED = 4.0
 const RUNNING_SPEED = 6.0
@@ -27,6 +27,8 @@ var head_offset := Vector3(0, 0.1, -0.3)
 
 # if the character was on the floor -> used for jump animation
 var was_on_floor = true
+
+var is_attacking := false
 
 # testing out hearts
 var health = 24
@@ -59,6 +61,9 @@ func _physics_process(delta: float) -> void:
 		target_head_position = to_local(bone_global.origin) + head_offset
 		head.position = lerp(head.position, target_head_position, lerp_speed * delta)
 	
+	if Input.is_action_just_pressed("attack"): 
+		attack()
+		
 	
 	# Add the gravity.
 	if not is_on_floor():
@@ -100,3 +105,16 @@ func _physics_process(delta: float) -> void:
 		player_state_machine.travel("Walking")
 	
 	move_and_slide()
+
+func attack():
+	is_attacking = true
+	anim.play("BasicMannequin/Melee_1H_Attack_Chop")
+	
+	var hit = ray.get_collider()
+	if ray.is_colliding():
+		if hit.has_method("take_hit"):
+			hit.take_hit()
+	await anim.animation_finished
+	is_attacking = false
+
+		
