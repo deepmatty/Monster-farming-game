@@ -18,6 +18,8 @@ const CROUCH_SPEED = 2.0
 const JUMP_VELOCITY = 4.5
 const MOUSE_SENS = 0.2
 const FULL_HEARTS = 24
+const DEATH_HEAD_OFFSET := Vector3(0, 0.3, 0)
+const DEATH_CAMERA_PITCH := deg_to_rad(75.0)
 
 var current_speed = 5.0
 var target_head_position: Vector3
@@ -41,13 +43,14 @@ func _ready() -> void:
 	player_animation_tree.animation_finished.connect(_on_animation_finished)
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion:
+	if event is InputEventMouseMotion and not is_dead:
 		rotate_y(deg_to_rad(-event.relative.x*MOUSE_SENS))
 		head.rotate_x(deg_to_rad(-event.relative.y*MOUSE_SENS))
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89), deg_to_rad(89))
 
 func _physics_process(delta: float) -> void:
 	if is_dead:
+		update_death_camera(delta)
 		return
 	
 		# change speed to croach, crouch is dominent
@@ -129,13 +132,25 @@ func _on_animation_finished(anim_name: StringName) -> void:
 	if anim_name == &"BasicMannequin/Melee_1H_Attack_Chop":
 		is_attacking = false
 
+func update_death_camera(delta: float) -> void:
+	bone_global = skeleton_3d.global_transform * skeleton_3d.get_bone_global_pose(bone_head)
+	head.position = lerp(head.position, to_local(bone_global.origin) + DEATH_HEAD_OFFSET, lerp_speed * delta)
+	head.rotation.x = lerp_angle(head.rotation.x, DEATH_CAMERA_PITCH, 3.0 * delta)
+
 func take_hit(damage := 1) -> void:
 	if is_dead:
 		return
 	health = max(health - damage, 0)
 	health_changed.emit(health, FULL_HEARTS)
 	if health == 0:
-		is_dead = true
-		died.emit()
+		die()
+
+func die() -> void:
+	is_dead = true
+	is_attacking = false
+	velocity = Vector3.ZERO
+	player_animation_tree.active = false
+	anim.play("BasicMannequin/Death_A")
+	died.emit()
 
 		
