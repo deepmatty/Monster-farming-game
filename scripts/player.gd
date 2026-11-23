@@ -34,7 +34,7 @@ var was_on_floor = true
 var is_attacking := false
 var is_dead := false
 
-var health := FULL_HEARTS
+var health = 24
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -120,7 +120,6 @@ func start_attack() -> void:
 	is_attacking = true
 	player_state_machine.travel("Attack")
 
-# called from a call-method track in the attack animation on the hit frame
 func attack() -> void:
 	for body in hitbox.get_overlapping_bodies():
 		if body != self and body.has_method("take_hit"):

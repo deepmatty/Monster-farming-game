@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cq6up2ckwcajr" path="res://assets/character/KayKit_Skeletons_1.1_FREE/characters/gltf/Skeleton_Warrior.glb" id="1_bdwhi"]
 [ext_resource type="Script" uid="uid://bmvgbaa7v5nsd" path="res://scenes/warrior.gd" id="1_fvbna"]
+[ext_resource type="Script" path="res://scripts/attack_relay.gd" id="98_relay"]
 [ext_resource type="PackedScene" uid="uid://8mqtekas6vu0" path="res://assets/character/KayKit_Skeletons_1.1_FREE/assets/gltf/Skeleton_Axe.gltf" id="3_bwxyh"]
 [ext_resource type="Animation" uid="uid://dg868rjljfjbg" path="res://assets/animation/Rig_Medium_Animation/Animations/Idle_A.res" id="3_iq265"]
 [ext_resource type="Animation" uid="uid://c326nhdr7bh1w" path="res://assets/animation/Rig_Medium_Animation/Animations/Running_A.res" id="3_kkak1"]
@@ -39,6 +40,7 @@ max_health = 5
 
 [node name="Skeleton_Warrior" parent="." unique_id=1533098690 instance=ExtResource("1_bdwhi")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+script = ExtResource("98_relay")
 
 [node name="Skeleton3D" parent="Skeleton_Warrior/Rig_Medium" parent_id_path=PackedInt32Array(1533098690, 717152153) index="0" unique_id=1907459035]
 bones/1/position = Vector3(0, 0.4171587, 0)

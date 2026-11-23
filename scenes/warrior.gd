@@ -7,6 +7,9 @@ signal died
 @export var anim_speed := 1.0
 @export var damage := 1
 @export var max_health := 3
+@export var acceleration := 15.0
+@export var turn_speed := 8.0
+@export var reaction_time := 0.2
 @export var anim_path: NodePath = ^"Skeleton_Warrior/AnimationPlayer"
 @onready var agent: NavigationAgent3D = $NavigationAgent3D
 @onready var hitbox: Area3D = $Hitbox
@@ -14,6 +17,7 @@ signal died
 var player: Node3D
 var is_hit: bool = false
 var is_dead: bool = false
+var retarget_timer := 0.0
 
 enum State {
 	ChaseState,
@@ -30,26 +34,33 @@ func _ready() -> void:
 	await get_tree().physics_frame
 	player = get_tree().get_first_node_in_group("player")
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
 	if player == null:
 		return
-	agent.target_position = player.global_position
+	retarget_timer -= delta
+	if retarget_timer <= 0.0:
+		agent.target_position = player.global_position
+		retarget_timer = reaction_time
 	if agent.is_navigation_finished():
 		velocity.x = 0
 		velocity.z = 0
 		set_state(State.AttackState)
+		var to_player := player.global_position - global_position
+		rotation.y = lerp_angle(rotation.y, atan2(-to_player.x, -to_player.z), turn_speed * delta)
 	else:
 		set_state(State.ChaseState)
 		var dir := agent.get_next_path_position() - global_position
 		dir.y = 0
 		if dir.length() > 0.01:
-			velocity.x = dir.normalized().x * speed
-			velocity.z = dir.normalized().z * speed
-			look_at(global_position + dir, Vector3.UP)
+			var target_velocity := dir.normalized() * speed
+			var horizontal := Vector2(velocity.x, velocity.z).move_toward(Vector2(target_velocity.x, target_velocity.z), acceleration * delta)
+			velocity.x = horizontal.x
+			velocity.z = horizontal.y
+			rotation.y = lerp_angle(rotation.y, atan2(-dir.x, -dir.z), turn_speed * delta)
 	if not is_on_floor():
-		velocity.y -= 9.8 * _delta
+		velocity.y -= 9.8 * delta
 	move_and_slide()
 	
 func set_state(new_state: State) -> void:
@@ -65,7 +76,6 @@ func play_state_animation() -> void:
 		State.AttackState:
 			anim.play("warrior/Melee_1H_Attack_Chop")
 
-# the attack animation doesn't loop, and hit reactions interrupt the current one
 func _on_animation_finished(anim_name: StringName) -> void:
 	if is_dead:
 		if anim_name == &"warrior/Death_A":
@@ -73,7 +83,6 @@ func _on_animation_finished(anim_name: StringName) -> void:
 		return
 	play_state_animation()
 
-# called from a call-method track in the attack animation on the hit frame
 func attack() -> void:
 	if is_dead:
 		return
