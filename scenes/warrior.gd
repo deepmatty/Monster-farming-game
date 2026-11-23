@@ -1,6 +1,8 @@
 extends CharacterBody3D
 
 @export var speed := 3.0
+@export var anim_speed := 1.0
+@export var anim_path: NodePath = ^"Skeleton_Warrior/AnimationPlayer"
 @onready var agent: NavigationAgent3D = $NavigationAgent3D
 var player: Node3D
 var is_hit: bool = false
@@ -10,11 +12,12 @@ enum State {
 	AttackState
 }
 
-@onready var anim: AnimationPlayer = $Skeleton_Warrior/AnimationPlayer
+@onready var anim: AnimationPlayer = get_node(anim_path)
 
 var state: State = State.ChaseState
 
 func _ready() -> void:
+	anim.speed_scale = anim_speed
 	await get_tree().physics_frame
 	player = get_tree().get_first_node_in_group("player")
 
@@ -49,7 +52,6 @@ func set_state(new_state: State) -> void:
 		State.AttackState:
 			anim.play("warrior/Melee_1H_Attack_Chop")
 	
-
 func take_hit():
 	is_hit = true
 	anim.play("warrior/Hit_B")
