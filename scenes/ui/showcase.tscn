@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bhy8kl4xkdptr"]
+
+[ext_resource type="PackedScene" uid="uid://btgdic3rmeyrr" path="res://scenes/base_level.tscn" id="1_level"]
+[ext_resource type="PackedScene" uid="uid://ppfygfutfjgh" path="res://scenes/ui/hud/HUD.tscn" id="2_hud"]
+[ext_resource type="Script" uid="uid://dc4txvc2tn8ia" path="res://scripts/ui/showcase.gd" id="3_script"]
+
+[node name="Showcase" type="Node" unique_id=2058426144]
+script = ExtResource("3_script")
+
+[node name="BaseLevel" parent="." unique_id=621286112 instance=ExtResource("1_level")]
+
+[node name="Hud" parent="." unique_id=1739377771 instance=ExtResource("2_hud")]
