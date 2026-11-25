@@ -1,0 +1,18 @@
+extends State
+class_name StateCrouching
+const name: String = "chrouching"
+
+func enter():
+	player_state_machine.travel("Crouching")
+	
+func exit():
+	pass
+	
+func process(delta: float):
+	if Input.is_action_just_pressed("jump") and character.is_on_floor():
+		switch_state("jump")
+	
+	var input_dir := Input.get_vector("left", "right", "forward", "backward")
+	direction = lerp(direction, (character.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), delta * lerp_speed)
+	if direction.length() > 0.05:
+		switch_state("walking")

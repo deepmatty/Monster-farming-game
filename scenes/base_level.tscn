@@ -1,7 +1,13 @@
 [gd_scene format=3 uid="uid://btgdic3rmeyrr"]
 
+[ext_resource type="Script" uid="uid://dbipnqnqc8w4m" path="res://scripts/base_level.gd" id="1_0n1tn"]
 [ext_resource type="PackedScene" uid="uid://re5mk6xroaxu" path="res://scenes/player.tscn" id="1_6tisa"]
 [ext_resource type="PackedScene" uid="uid://cgyvm54tnsxyk" path="res://scenes/ui.tscn" id="2_dbkse"]
+[ext_resource type="Script" uid="uid://3ei04vem1fmp" path="res://scripts/player_scripts/State.gd" id="3_oox4p"]
+[ext_resource type="Script" uid="uid://bl4pdqbbshy7t" path="res://scripts/player_scripts/States/running_state.gd" id="4_k2uud"]
+[ext_resource type="Script" uid="uid://36350dgje7sm" path="res://scripts/player_scripts/States/idle_state.gd" id="5_3aqo6"]
+[ext_resource type="Script" uid="uid://cej2owxi62hb6" path="res://scripts/player_scripts/States/jump_state.gd" id="6_earhg"]
+[ext_resource type="Script" uid="uid://bfxpqhecdcrlg" path="res://scripts/player_scripts/States/walking_state.gd" id="7_u6ue0"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6tisa"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -15,7 +21,24 @@ background_mode = 2
 sky = SubResource("Sky_dbkse")
 glow_enabled = true
 
+[sub_resource type="Resource" id="Resource_oox4p"]
+script = ExtResource("4_k2uud")
+metadata/_custom_type_script = "uid://bl4pdqbbshy7t"
+
+[sub_resource type="Resource" id="Resource_k2uud"]
+script = ExtResource("5_3aqo6")
+metadata/_custom_type_script = "uid://36350dgje7sm"
+
+[sub_resource type="Resource" id="Resource_rlct4"]
+script = ExtResource("6_earhg")
+metadata/_custom_type_script = "uid://cej2owxi62hb6"
+
+[sub_resource type="Resource" id="Resource_earhg"]
+script = ExtResource("7_u6ue0")
+metadata/_custom_type_script = "uid://bfxpqhecdcrlg"
+
 [node name="Main" type="Node3D" unique_id=1451830218]
+script = ExtResource("1_0n1tn")
 
 [node name="Enviroment" type="Node3D" parent="." unique_id=49560627]
 
@@ -116,5 +139,6 @@ height = 1.2141113
 sides = 16
 
 [node name="Player" parent="." unique_id=1014832207 instance=ExtResource("1_6tisa")]
+states = Array[ExtResource("3_oox4p")]([SubResource("Resource_oox4p"), SubResource("Resource_k2uud"), SubResource("Resource_rlct4"), SubResource("Resource_earhg")])
 
 [node name="UI" parent="." unique_id=1009944792 instance=ExtResource("2_dbkse")]

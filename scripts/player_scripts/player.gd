@@ -1,0 +1,43 @@
+extends CharacterBody3D
+ 
+const MOUSE_SENS = 0.2
+
+@onready var head: Node3D = $Head
+@onready var skeleton_3d: Skeleton3D = $Rig_Medium/Skeleton3D
+@onready var bone_head: int = skeleton_3d.find_bone("head")
+@onready var player_animation_tree: AnimationTree = $PlayerStateMachine
+@onready var player_state_machine: AnimationNodeStateMachinePlayback = player_animation_tree.get("parameters/BasicMovement/playback")
+
+# States
+@export var states: Array[State] = []
+var state_name_dict: Dictionary[String,State] = {}
+var active_state: State = null
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		rotate_y(deg_to_rad(-event.relative.x*MOUSE_SENS))
+		head.rotate_x(deg_to_rad(-event.relative.y*MOUSE_SENS))
+		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89), deg_to_rad(89))
+	if active_state.has_method("input"):
+		active_state.input(event)
+
+func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	for state in states:
+		state.character = self
+		state.head = head
+		state.skeleton_3d = skeleton_3d
+		state.bone_head = bone_head
+		state.player_animation_tree = player_animation_tree
+		state.player_state_machine = player_state_machine
+		state_name_dict[state.name] = state
+	active_state = states[0]
+	active_state.enter()
+
+func switch_state(state_name: String):
+	active_state = state_name_dict[state_name]
+
+func _physics_process(delta: float) -> void:
+	if active_state.has_method("process"):
+		active_state.process(delta)
+	move_and_slide()
