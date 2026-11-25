@@ -1,0 +1,112 @@
+extends CharacterBody3D
+
+signal health_changed(current: int, maximum: int)
+signal died
+
+@export var speed := 3.0
+@export var anim_speed := 1.0
+@export var damage := 1
+@export var max_health := 3
+@export var acceleration := 15.0
+@export var turn_speed := 8.0
+@export var reaction_time := 0.2
+@export var anim_path: NodePath = ^"Skeleton_Warrior/AnimationPlayer"
+@onready var agent: NavigationAgent3D = $NavigationAgent3D
+@onready var hitbox: Area3D = $Hitbox
+@onready var health := max_health
+var player: Node3D
+var is_hit: bool = false
+var is_dead: bool = false
+var retarget_timer := 0.0
+
+enum State {
+	ChaseState,
+	AttackState
+}
+
+@onready var anim: AnimationPlayer = get_node(anim_path)
+
+var state: State = State.ChaseState
+
+func _ready() -> void:
+	anim.speed_scale = anim_speed
+	anim.animation_finished.connect(_on_animation_finished)
+	await get_tree().physics_frame
+	player = get_tree().get_first_node_in_group("player")
+
+func _physics_process(delta: float) -> void:
+	if is_dead:
+		return
+	if player == null:
+		return
+	retarget_timer -= delta
+	if retarget_timer <= 0.0:
+		agent.target_position = player.global_position
+		retarget_timer = reaction_time
+	if agent.is_navigation_finished():
+		velocity.x = 0
+		velocity.z = 0
+		set_state(State.AttackState)
+		var to_player := player.global_position - global_position
+		rotation.y = lerp_angle(rotation.y, atan2(-to_player.x, -to_player.z), turn_speed * delta)
+	else:
+		set_state(State.ChaseState)
+		var dir := agent.get_next_path_position() - global_position
+		dir.y = 0
+		if dir.length() > 0.01:
+			var target_velocity := dir.normalized() * speed
+			var horizontal := Vector2(velocity.x, velocity.z).move_toward(Vector2(target_velocity.x, target_velocity.z), acceleration * delta)
+			velocity.x = horizontal.x
+			velocity.z = horizontal.y
+			rotation.y = lerp_angle(rotation.y, atan2(-dir.x, -dir.z), turn_speed * delta)
+	if not is_on_floor():
+		velocity.y -= 9.8 * delta
+	move_and_slide()
+	
+func set_state(new_state: State) -> void:
+	if new_state == state:
+		return
+	state = new_state
+	play_state_animation()
+
+func play_state_animation() -> void:
+	match state:
+		State.ChaseState:
+			anim.play("warrior/Running_B")
+		State.AttackState:
+			anim.play("warrior/Melee_1H_Attack_Chop")
+
+func _on_animation_finished(anim_name: StringName) -> void:
+	if is_dead:
+		if anim_name == &"warrior/Death_A":
+			queue_free()
+		return
+	play_state_animation()
+
+func attack() -> void:
+	if is_dead:
+		return
+	for body in hitbox.get_overlapping_bodies():
+		if body.is_in_group("player") and body.has_method("take_hit"):
+			body.take_hit(damage)
+	
+func take_hit(amount := 1) -> void:
+	if is_dead:
+		return
+	health = max(health - amount, 0)
+	health_changed.emit(health, max_health)
+	if health == 0:
+		die()
+		return
+	is_hit = true
+	anim.play("warrior/Hit_B")
+	await anim.animation_finished
+	is_hit = false
+
+func die() -> void:
+	is_dead = true
+	velocity = Vector3.ZERO
+	$CollisionShape3D.set_deferred("disabled", true)
+	hitbox.set_deferred("monitoring", false)
+	anim.play("warrior/Death_A")
+	died.emit()

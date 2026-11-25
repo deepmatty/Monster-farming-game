@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://bhel8vb2s2ony"]
+
+[ext_resource type="PackedScene" uid="uid://cq6up2ckwcajr" path="res://assets/character/KayKit_Skeletons_1.1_FREE/characters/gltf/Skeleton_Warrior.glb" id="1_bdwhi"]
+[ext_resource type="Script" uid="uid://bmvgbaa7v5nsd" path="res://scripts/enemy.gd" id="1_fvbna"]
+[ext_resource type="Script" path="res://scripts/attack_relay.gd" id="98_relay"]
+[ext_resource type="PackedScene" uid="uid://8mqtekas6vu0" path="res://assets/character/KayKit_Skeletons_1.1_FREE/assets/gltf/Skeleton_Axe.gltf" id="3_bwxyh"]
+[ext_resource type="Animation" uid="uid://dg868rjljfjbg" path="res://assets/animation/Rig_Medium_Animation/Animations/Idle_A.res" id="3_iq265"]
+[ext_resource type="Animation" uid="uid://c326nhdr7bh1w" path="res://assets/animation/Rig_Medium_Animation/Animations/Running_A.res" id="3_kkak1"]
+[ext_resource type="Animation" uid="uid://cmtk8ua24dnfl" path="res://assets/animation/Rig_Medium_Animation/Animations/Hit_A.res" id="4_3stqy"]
+[ext_resource type="Animation" uid="uid://blvpki423mgpq" path="res://assets/animation/Rig_Medium_Animation/Animations/Running_B.res" id="4_iq265"]
+[ext_resource type="Animation" uid="uid://dkpdccelr7wtx" path="res://assets/animation/Rig_Medium_Animation/Animations/Melee_1H_Attack_Chop.res" id="4_utaup"]
+[ext_resource type="Animation" uid="uid://codmrnt7rtovy" path="res://assets/animation/Rig_Medium_Animation/Animations/Hit_B.res" id="5_m0bhd"]
+[ext_resource type="Animation" uid="uid://dp85axa8b0xcy" path="res://assets/animation/Rig_Medium_Animation/Animations/Death_A.res" id="99_death"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_utaup"]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bwxyh"]
+_data = {
+&"Death_A": ExtResource("99_death"),
+&"Hit_A": ExtResource("4_3stqy"),
+&"Hit_B": ExtResource("5_m0bhd"),
+&"Idle_A": ExtResource("3_iq265"),
+&"Melee_1H_Attack_Chop": ExtResource("4_utaup"),
+&"Running_A": ExtResource("3_kkak1"),
+&"Running_B": ExtResource("4_iq265")
+}
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_ac0y4"]
+radius = 0.37060547
+height = 1.8776855
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hitbox"]
+size = Vector3(1.2, 1.5, 1.6)
+
+[node name="Warrior" type="CharacterBody3D" unique_id=285134248]
+script = ExtResource("1_fvbna")
+speed = 2.0
+damage = 2
+max_health = 5
+
+[node name="Skeleton_Warrior" parent="." unique_id=1533098690 instance=ExtResource("1_bdwhi")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+script = ExtResource("98_relay")
+
+[node name="Skeleton3D" parent="Skeleton_Warrior/Rig_Medium" parent_id_path=PackedInt32Array(1533098690, 717152153) index="0" unique_id=1907459035]
+bones/1/position = Vector3(0, 0.4171587, 0)
+bones/1/rotation = Quaternion(0.095845774, -1.1866046e-07, 1.1425705e-08, 0.9953962)
+bones/2/rotation = Quaternion(0, 0.1281281, -0.024905568, 0.9914449)
+bones/3/rotation = Quaternion(-3.7252903e-09, 7.4505793e-09, -9.3132224e-10, 1)
+bones/4/position = Vector3(-0.21200739, 0.1436727, 0.049081426)
+bones/4/rotation = Quaternion(-0.73190755, 0.34116226, 0.5319017, 0.25495163)
+bones/5/rotation = Quaternion(6.307295e-08, 7.370152e-08, 0.56658787, 0.82400143)
+bones/6/rotation = Quaternion(7.300499e-09, -7.3388096e-09, -0.0266581, 0.99964464)
+bones/6/scale = Vector3(1.0000001, 1, 1)
+bones/7/rotation = Quaternion(-0.07309579, 0.4268189, 0.15644099, 0.88769865)
+bones/8/rotation = Quaternion(-0.061732214, -0.04616079, 0.41383556, 0.90708244)
+bones/9/position = Vector3(0.21200737, 0.124591716, -0.049081296)
+bones/9/rotation = Quaternion(-0.6724167, 0.10603064, -0.4246795, 0.59687585)
+bones/10/rotation = Quaternion(-1.6093017e-08, -1.802597e-08, -0.5154912, 0.8568949)
+bones/11/rotation = Quaternion(7.250843e-09, 9.200791e-09, 0.026658095, 0.99964464)
+bones/11/scale = Vector3(0.99999994, 1, 1.0000001)
+bones/12/rotation = Quaternion(-0.36341816, 0.06376812, -0.18752447, 0.9103271)
+bones/13/rotation = Quaternion(-0.029139014, -0.079847366, -0.8339414, 0.54526794)
+bones/14/rotation = Quaternion(-0.06915971, -0.12955327, 0.015907133, 0.98902977)
+bones/15/position = Vector3(0.17094506, 0.11358723, 0.10000004)
+bones/15/rotation = Quaternion(0.87406147, -8.3038195e-08, 2.4776313e-08, 0.4858154)
+bones/16/rotation = Quaternion(0.21908584, 6.7365505e-08, -1.5214745e-07, 0.97570556)
+bones/17/rotation = Quaternion(-0.60178953, -3.6421575e-08, -4.1305775e-08, 0.79865474)
+bones/18/rotation = Quaternion(-4.421328e-08, 0.9201735, -0.39151067, 5.4065648e-08)
+bones/19/position = Vector3(-0.17094506, 0.11358735, -0.10000001)
+bones/19/rotation = Quaternion(0.98625875, 2.700978e-07, -2.1307399e-08, -0.16520801)
+bones/20/rotation = Quaternion(0.49409893, -6.002628e-08, 3.4313453e-07, 0.86940575)
+bones/21/rotation = Quaternion(-0.25984055, 2.8457646e-07, -2.012656e-07, 0.9656516)
+bones/22/rotation = Quaternion(2.1433175e-08, 0.9205717, -0.3905736, 6.4466455e-08)
+
+[node name="head" parent="Skeleton_Warrior/Rig_Medium/Skeleton3D" index="0" unique_id=461443333]
+transform = Transform3D(1, -1.4901161e-08, 2.9802322e-08, 1.1175871e-08, 0.99862945, -0.052335992, -7.4505806e-08, 0.052335978, 0.9986295, 0.03179329, 1.2375654, 0.15528528)
+
+[node name="Weapon" type="BoneAttachment3D" parent="Skeleton_Warrior/Rig_Medium/Skeleton3D" index="10" unique_id=238886109]
+transform = Transform3D(4.7683716e-07, -7.8231096e-08, -0.99999976, -0.99999964, 2.59839e-07, -2.682209e-07, 1.2433156e-07, 0.99999917, -4.223548e-07, -0.43263236, 0.89085376, 0.5694409)
+bone_name = "hand.r"
+bone_idx = 7
+
+[node name="Skeleton_Axe2" parent="Skeleton_Warrior/Rig_Medium/Skeleton3D/Weapon" unique_id=815762524 instance=ExtResource("3_bwxyh")]
+transform = Transform3D(-0.0124151055, -0.9880723, -0.15348992, 0.98807234, -0.035685122, 0.1497986, -0.15348917, -0.14979933, 0.97673005, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Skeleton_Warrior" unique_id=1526989761]
+libraries/ = SubResource("AnimationLibrary_utaup")
+libraries/warrior = SubResource("AnimationLibrary_bwxyh")
+autoplay = &"warrior/Running_B"
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1008259355]
+target_desired_distance = 2.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=961494432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8936343, 0)
+shape = SubResource("CapsuleShape3D_ac0y4")
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=31256804]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -1.2)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=1564794392]
+shape = SubResource("BoxShape3D_hitbox")
+
+[editable path="Skeleton_Warrior"]

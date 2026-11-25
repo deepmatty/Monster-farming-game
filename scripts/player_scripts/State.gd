@@ -1,6 +1,6 @@
 @abstract
 extends Resource
-class_name State
+class_name PlayerState
 
 var character: CharacterBody3D = null
 var head: Node3D = null
