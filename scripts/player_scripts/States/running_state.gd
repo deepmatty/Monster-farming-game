@@ -1,11 +1,11 @@
 extends PlayerState
-class_name StateRunning
+class_name RunningState
 const name: String = "running"
 
 const RUNNING_SPEED = 6.0
 
 func enter():
-	player_state_machine.travel("Running")
+	player_base_anim.travel("Running")
 	
 func exit():
 	pass
@@ -13,6 +13,13 @@ func exit():
 func process(delta: float):
 	if Input.is_action_just_pressed("jump") and character.is_on_floor():
 		switch_state("jump")
+	if Input.is_action_just_pressed("attack"):
+		# ranged needs to be added her if added 
+		switch_state("melee")
+		
+
+	
+	
 	
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
 	direction = lerp(direction, (character.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), delta * lerp_speed)

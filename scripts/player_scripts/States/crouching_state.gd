@@ -1,9 +1,12 @@
 extends PlayerState
-class_name StateCrouching
-const name: String = "chrouching"
+class_name CrouchingState
+const name: String = "crouching"
+
+const CROUCHING_SPEED = 2.0
 
 func enter():
-	player_state_machine.travel("Crouching")
+	print("Enter Crouching")
+	player_base_anim.travel("Crouching")
 	
 func exit():
 	pass
@@ -11,8 +14,18 @@ func exit():
 func process(delta: float):
 	if Input.is_action_just_pressed("jump") and character.is_on_floor():
 		switch_state("jump")
-	
+		
+	if Input.is_action_just_released("crouch"):
+		if character.velocity.length() > 0.01:
+			switch_state("walking")
+		else:
+			switch_state("idle")
+				
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
 	direction = lerp(direction, (character.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), delta * lerp_speed)
-	if direction.length() > 0.05:
-		switch_state("walking")
+	if direction:
+		character.velocity.x = direction.x * CROUCHING_SPEED
+		character.velocity.z = direction.z * CROUCHING_SPEED
+	else:
+		character.velocity.x = move_toward(character.velocity.x, 0, CROUCHING_SPEED)
+		character.velocity.z = move_toward(character.velocity.z, 0, CROUCHING_SPEED)

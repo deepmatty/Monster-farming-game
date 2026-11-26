@@ -1,16 +1,22 @@
 extends PlayerState
-class_name StateIdle
+class_name IdleState
 const name: String = "idle"
 
 func enter():
-	player_state_machine.travel("Idle")
+	print("Enter Idle")
+	player_base_anim.travel("Idle")
 	
 func exit():
 	pass
 	
 func process(delta: float):
-	if Input.is_action_just_pressed("jump") and character.is_on_floor():
+	if Input.is_action_just_pressed("jump"): # and character.is_on_floor():
 		switch_state("jump")
+	if Input.is_action_just_pressed("attack"):
+		# ranged needs to be added her if added 
+		switch_state("melee")
+	if Input.is_action_just_pressed("crouch"):
+		switch_state("crouching")
 	
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
 	direction = lerp(direction, (character.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), delta * lerp_speed)
