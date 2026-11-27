@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1_lk5ix")
 name = "wand1"
-type = "ranged"
+type = 1
 scene = ExtResource("1_nxpim")
 metadata/_custom_type_script = "uid://dtqtu54fhms23"

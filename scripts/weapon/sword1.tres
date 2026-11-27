@@ -6,5 +6,5 @@
 [resource]
 script = ExtResource("1_nshpv")
 name = "sword1"
-type = "melee"
 scene = ExtResource("1_8f42j")
+damage = 3

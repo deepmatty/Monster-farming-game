@@ -24,11 +24,14 @@ func enter()
 func exit()
 
 func take_hit(damage := 1) -> void:
-	current_health = max(current_health - damage, 0)
-	if current_health == 0:
+	current_health = current_health - damage
+	print("current_health: " + str(current_health))
+	if current_health <= 0:
+		print("Tried entering dying")
 		switch_state("dying")
+		return
 	switch_state("hurt")
-	
+	return
 	
 func switch_state(state_name: String):
 	if character:

@@ -5,16 +5,16 @@ const name: String = "melee"
 var hit_bodies: Array = []
 
 func enter():
-	print("Entered Melee State")
+	print("Entered Melee")
 	hit_bodies.clear()
 	player_inter_anim.travel("Sword_Slice")
-	if not player_inter_anim.animation_finished.is_connected(_on_animation_finished):
-		player_inter_anim.animation_finished.connect(_on_animation_finished)
+	if not player_animation_tree.animation_finished.is_connected(_on_animation_finished):
+		player_animation_tree.animation_finished.connect(_on_animation_finished)
 
 func exit():
 	player_hitbox.monitoring = false
-	if player_inter_anim.animation_finished.is_connected(_on_animation_finished):
-		player_inter_anim.animation_finished.disconnect(_on_animation_finished)
+	if player_animation_tree.animation_finished.is_connected(_on_animation_finished):
+		player_animation_tree.animation_finished.disconnect(_on_animation_finished)
 
 func process(delta: float):
 	# Slow down while swinging

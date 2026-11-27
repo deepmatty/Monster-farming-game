@@ -48,11 +48,16 @@ func switch_state(state_name: String):
 	active_state = state_name_dict[state_name]
 
 func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * delta
 	if active_state.has_method("process"):
 		active_state.process(delta)
 	move_and_slide()
 
+# invincible during hurt or dying
 func take_hit(damage:= 1):
-	if active_state.name == "hurt":
+	if active_state.name == "hurt" || active_state.name == "dying" || active_state.name == "dead":
+		print("did not enter")
 		return
 	active_state.take_hit(damage)
+	

@@ -1,7 +1,9 @@
 extends PlayerState
 class_name DeadState
-const name: String = "dying"
+const name: String = "dead"
 
+# TODO: add death screen
+# TODO: add return to checkpoint
 func enter():
 	pass
 

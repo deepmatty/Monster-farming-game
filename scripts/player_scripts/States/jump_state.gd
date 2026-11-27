@@ -11,11 +11,11 @@ func enter():
 	player_base_anim.travel("Jump")
 	
 func exit():
-	player_base_anim.travel("Jump_End")
+	player_base_anim.travel("Jump_Land")
 	
 func process(delta: float):
 	if character.is_on_floor() and character.velocity.y <= 0:
 		switch_state("idle")
 		return
-	character.velocity += character.get_gravity() * delta
+	
 	
