@@ -10,6 +10,7 @@ const FULL_HEATH := 3
 @onready var player_base_anim: AnimationNodeStateMachinePlayback = player_animation_tree.get("parameters/BasicMovement/playback")
 @onready var player_inter_anim: AnimationNodeStateMachinePlayback = player_animation_tree.get("parameters/Fighting/playback")
 @onready var player_hitbox: Area3D = $Hitbox
+@onready var weapon: BoneAttachment3D = $Rig_Medium/Skeleton3D/Weapon
 
 # States
 @export var states: Array[PlayerState] = []
@@ -17,8 +18,8 @@ var state_name_dict: Dictionary[String,PlayerState] = {}
 var active_state: PlayerState = null
 
 # Weapon
-@export var slots: Array[BaseWeapon] = [null, null, null]
-
+@export var weapons: Array[BaseWeapon] = [null, null, null]
+var current_weapon: BaseWeapon = weapons[0]
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -27,6 +28,14 @@ func _input(event: InputEvent) -> void:
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89), deg_to_rad(89))
 	if active_state.has_method("input"):
 		active_state.input(event)
+	if event.is_action_pressed("equip"):
+		var index = -1
+		match event.physical_keycode:
+			KEY_1: index = 0
+			KEY_2: index = 1
+			KEY_3: index = 2
+		if index != -1:
+				equip(index)
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -52,12 +61,21 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	if active_state.has_method("process"):
 		active_state.process(delta)
+
 	move_and_slide()
 
 # invincible during hurt or dying
 func take_hit(damage:= 1):
 	if active_state.name == "hurt" || active_state.name == "dying" || active_state.name == "dead":
-		print("did not enter")
+		print("did not enter take_hit")
 		return
 	active_state.take_hit(damage)
-	
+
+func equip(i: int):
+	if current_weapon == weapons[i]:
+		return
+	current_weapon = weapons[i]
+	weapon.remove_child(weapon.get_child(0))
+	if i != 0:
+		var instance = current_weapon.scene.instantiate()
+		weapon.add_child(instance)

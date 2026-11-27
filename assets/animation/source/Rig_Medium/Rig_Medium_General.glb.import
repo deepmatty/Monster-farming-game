@@ -43,7 +43,7 @@ _subresources={
 "animations": {
 "Death_A": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Death_A.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Death_A.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dp85axa8b0xcy",
 "settings/loop_mode": 0,
@@ -2099,7 +2099,7 @@ _subresources={
 },
 "Death_A_Pose": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Death_A_Pose.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Death_A_Pose.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://gm1ajxp8xd77",
 "settings/loop_mode": 0,
@@ -4155,7 +4155,7 @@ _subresources={
 },
 "Death_B": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Death_B.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Death_B.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://q0nwbijv0g2i",
 "settings/loop_mode": 0,
@@ -6211,7 +6211,7 @@ _subresources={
 },
 "Death_B_Pose": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Death_B_Pose.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Death_B_Pose.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://c25ujbagdobe8",
 "settings/loop_mode": 0,
@@ -8267,7 +8267,7 @@ _subresources={
 },
 "Hit_A": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Hit_A.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Hit_A.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cmtk8ua24dnfl",
 "settings/loop_mode": 0,
@@ -10323,7 +10323,7 @@ _subresources={
 },
 "Hit_B": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Hit_B.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Hit_B.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://codmrnt7rtovy",
 "settings/loop_mode": 0,
@@ -12379,7 +12379,7 @@ _subresources={
 },
 "Idle_A": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Idle_A.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Idle_A.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dg868rjljfjbg",
 "settings/loop_mode": 0,
@@ -14435,7 +14435,7 @@ _subresources={
 },
 "Idle_B": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Idle_B.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Idle_B.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://c2f8wpmepakim",
 "settings/loop_mode": 0,
@@ -16491,7 +16491,7 @@ _subresources={
 },
 "Interact": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Interact.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Interact.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dw2cvnbtmuxkq",
 "settings/loop_mode": 0,
@@ -18547,7 +18547,7 @@ _subresources={
 },
 "PickUp": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/PickUp.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/PickUp.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://ccmg5sbh7o44x",
 "settings/loop_mode": 0,
@@ -20603,7 +20603,7 @@ _subresources={
 },
 "Spawn_Air": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Spawn_Air.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Spawn_Air.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://ccv7v05lw3kt0",
 "settings/loop_mode": 0,
@@ -22659,7 +22659,7 @@ _subresources={
 },
 "Spawn_Ground": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Spawn_Ground.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Spawn_Ground.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://c516ksqcd7fge",
 "settings/loop_mode": 0,
@@ -24715,7 +24715,7 @@ _subresources={
 },
 "T-Pose": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/T-Pose.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/T-Pose.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://ckldje8dvch8s",
 "settings/loop_mode": 0,
@@ -26771,7 +26771,7 @@ _subresources={
 },
 "Throw": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Throw.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Throw.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bluudj3ryk04d",
 "settings/loop_mode": 0,
@@ -28827,7 +28827,7 @@ _subresources={
 },
 "Use_Item": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Use_Item.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Use_Item.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://c2cfqsgksdv74",
 "settings/loop_mode": 0,
