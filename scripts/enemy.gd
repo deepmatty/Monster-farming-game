@@ -84,6 +84,7 @@ func _on_animation_finished(anim_name: StringName) -> void:
 	play_state_animation()
 
 func attack() -> void:
+	print("attack")
 	if is_dead:
 		return
 	for body in hitbox.get_overlapping_bodies():

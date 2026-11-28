@@ -31,9 +31,9 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("equip"):
 		var index = -1
 		match event.physical_keycode:
-			KEY_1: index = 0
-			KEY_2: index = 1
-			KEY_3: index = 2
+			KEY_1: index = 0 # fist
+			KEY_2: index = 1 # sword
+			KEY_3: index = 2 # wand
 		if index != -1:
 				equip(index)
 
@@ -50,6 +50,7 @@ func _ready() -> void:
 		state.player_inter_anim = player_inter_anim
 		state.player_hitbox = player_hitbox
 		state_name_dict[state.name] = state
+		state.equip(current_weapon)
 	active_state = states[0]
 	active_state.enter()
 
@@ -69,13 +70,16 @@ func take_hit(damage:= 1):
 	if active_state.name == "hurt" || active_state.name == "dying" || active_state.name == "dead":
 		print("did not enter take_hit")
 		return
+	print("take hit")
 	active_state.take_hit(damage)
 
+# equip current weapon
 func equip(i: int):
 	if current_weapon == weapons[i]:
 		return
 	current_weapon = weapons[i]
-	weapon.remove_child(weapon.get_child(0))
-	if i != 0:
-		var instance = current_weapon.scene.instantiate()
-		weapon.add_child(instance)
+	for child in weapon.get_children():
+		child.queue_free()
+	if current_weapon and current_weapon.scene:
+		weapon.add_child(current_weapon.scene.instantiate())
+	active_state.equip(current_weapon)

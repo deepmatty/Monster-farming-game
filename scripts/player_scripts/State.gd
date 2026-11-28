@@ -12,6 +12,7 @@ var bone_global: Transform3D
 var player_animation_tree: AnimationTree = null
 var player_base_anim: AnimationNodeStateMachinePlayback = null
 var player_inter_anim: AnimationNodeStateMachinePlayback = null
+var current_weapon: BaseWeapon = null
 var direction = Vector3.ZERO
 var player_hitbox: Area3D = null
 const lerp_speed = 10
@@ -40,6 +41,8 @@ func switch_state(state_name: String):
 			character.switch_state(state_name)
 			character.active_state.enter()
 		
-#func change_head_height():
+
+func equip(new_weapon: BaseWeapon):
+	current_weapon = new_weapon
 	
 	

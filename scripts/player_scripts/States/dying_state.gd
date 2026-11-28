@@ -11,7 +11,7 @@ var time: int
 func enter():
 	print("Enter Dying")
 	time = DEATH_TIME
-	#player_inter_anim.travel("Die")
+	player_inter_anim.travel("Death")
 	
 func exit():
 	pass

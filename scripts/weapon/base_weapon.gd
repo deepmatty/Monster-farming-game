@@ -2,7 +2,7 @@ extends Resource
 class_name BaseWeapon
 
 enum weapon_type{
-	MELEE, RANGED
+	MELEE, RANGED, FARMING
 }
 
 @export var name: String

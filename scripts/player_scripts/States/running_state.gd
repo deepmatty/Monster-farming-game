@@ -5,6 +5,7 @@ const name: String = "running"
 const RUNNING_SPEED = 6.0
 
 func enter():
+	print("Enter Running")
 	player_base_anim.travel("Running")
 	
 func exit():

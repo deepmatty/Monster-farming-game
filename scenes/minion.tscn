@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://bttcfeio8eum0" path="res://assets/character/KayKit_Skeletons_1.1_FREE/characters/gltf/Skeleton_Minion.glb" id="1_7n1am"]
 [ext_resource type="Script" uid="uid://bmvgbaa7v5nsd" path="res://scripts/enemy.gd" id="2_script"]
-[ext_resource type="Script" path="res://scripts/attack_relay.gd" id="98_relay"]
 [ext_resource type="PackedScene" uid="uid://drq6a02slwax5" path="res://assets/character/KayKit_Skeletons_1.1_FREE/assets/gltf/Skeleton_Blade.gltf" id="3_blade"]
 [ext_resource type="Animation" uid="uid://dg868rjljfjbg" path="res://assets/animation/Rig_Medium_Animation/Animations/Idle_A.res" id="4_idle"]
 [ext_resource type="Animation" uid="uid://c326nhdr7bh1w" path="res://assets/animation/Rig_Medium_Animation/Animations/Running_A.res" id="5_runa"]
@@ -10,6 +9,7 @@
 [ext_resource type="Animation" uid="uid://blvpki423mgpq" path="res://assets/animation/Rig_Medium_Animation/Animations/Running_B.res" id="7_runb"]
 [ext_resource type="Animation" uid="uid://dkpdccelr7wtx" path="res://assets/animation/Rig_Medium_Animation/Animations/Melee_1H_Attack_Chop.res" id="8_chop"]
 [ext_resource type="Animation" uid="uid://codmrnt7rtovy" path="res://assets/animation/Rig_Medium_Animation/Animations/Hit_B.res" id="9_hitb"]
+[ext_resource type="Script" uid="uid://ce6gol7a5aq3h" path="res://scripts/attack_relay.gd" id="98_relay"]
 [ext_resource type="Animation" uid="uid://dp85axa8b0xcy" path="res://assets/animation/Rig_Medium_Animation/Animations/Death_A.res" id="99_death"]
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_minion"]
@@ -34,17 +34,17 @@ size = Vector3(1.2, 1.2, 1.4)
 script = ExtResource("2_script")
 speed = 6.0
 anim_speed = 2.0
+max_health = 2
 acceleration = 8.0
 turn_speed = 5.0
 reaction_time = 0.5
-max_health = 2
 anim_path = NodePath("Skeleton_Minion/AnimationPlayer")
 
 [node name="Skeleton_Minion" parent="." unique_id=2024876768 instance=ExtResource("1_7n1am")]
 transform = Transform3D(-0.7, 0, -6.1196e-08, 0, 0.7, 0, 6.1196e-08, 0, -0.7, 0, 0, 0)
 script = ExtResource("98_relay")
 
-[node name="Skeleton3D" parent="Skeleton_Minion/Rig_Medium" parent_id_path=PackedInt32Array(2024876768, 599269293) index="0" unique_id=284067283]
+[node name="Skeleton3D" parent="Skeleton_Minion/Rig_Medium" parent_id_path=PackedInt32Array(2024876768, 472370592) index="0" unique_id=2030483920]
 bones/1/position = Vector3(0, 0.39206383, 0)
 bones/1/rotation = Quaternion(-1.11122625e-10, 0.043157753, 2.5724098e-09, 0.9990683)
 bones/2/position = Vector3(-0.17094508, 0.11358732, 1.557549e-08)
