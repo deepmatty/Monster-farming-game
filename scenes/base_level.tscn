@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://b4tkplvh7fq40" path="res://addons/sky_3d/src/SkyDome.gd" id="9_nfnvy"]
 [ext_resource type="Script" uid="uid://cjmkcj8hwm7ts" path="res://addons/sky_3d/src/TimeOfDay.gd" id="10_37q33"]
 [ext_resource type="PackedScene" uid="uid://cjxybvisgddnf" path="res://assets/objects/nature/Grass_1_C_Color1.gltf" id="10_t3veo"]
+[ext_resource type="PackedScene" uid="uid://8mngu7lrw2r4" path="res://assets/objects/other/medieval_street_lamp_-_lowpoly_-.glb" id="11_2jvb4"]
 [ext_resource type="PackedScene" uid="uid://c62b3dig3r23y" path="res://assets/objects/nature/Grass_1_D_Color1.gltf" id="11_6lkti"]
 [ext_resource type="PackedScene" uid="uid://c0yrjm2bckftu" path="res://assets/objects/nature/Tree_1_C_Color1.gltf" id="12_68pmt"]
 [ext_resource type="PackedScene" uid="uid://cu625lcbjw035" path="res://assets/objects/nature/Tree_Bare_1_A_Color1.gltf" id="13_43oql"]
@@ -60,7 +61,7 @@ shader_parameter/atm_level_params = Vector3(1, 0, 0)
 shader_parameter/atm_thickness = 0.7
 shader_parameter/atm_beta_ray = Vector3(5.804544e-06, 1.3562913e-05, 3.311258e-05)
 shader_parameter/atm_beta_mie = Vector3(3.038e-08, 3.038e-08, 3.038e-08)
-shader_parameter/sun_light_color = Color(0.9947146, 0.8739431, 0.8134252, 1)
+shader_parameter/sun_light_color = Color(1, 1, 1, 1)
 shader_parameter/sun_disk_color = Color(0.996094, 0.541334, 0.140076, 1)
 shader_parameter/sun_disk_intensity = 30.0
 shader_parameter/sun_disk_size = 0.02
@@ -82,7 +83,7 @@ shader_parameter/starmap_flip_u = false
 shader_parameter/starmap_flip_v = false
 shader_parameter/starmap_alignment = Vector3(2.68288, -0.25891, 0.40101)
 shader_parameter/star_rotation_offset = 9.38899
-shader_parameter/star_rotation = -12.23778565543179
+shader_parameter/star_rotation = -11.858166332524455
 shader_parameter/star_tilt = -1.2915436464758039
 shader_parameter/star_field_color = Color(1, 1, 1, 1)
 shader_parameter/star_field_texture = ExtResource("6_kisg1")
@@ -98,8 +99,8 @@ shader_parameter/cirrus_absorption = 2.0
 shader_parameter/cirrus_sky_tint_fade = 0.5
 shader_parameter/cirrus_size = 1.0
 shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
-shader_parameter/cirrus_position1 = Vector2(0.7019101, 0.7019101)
-shader_parameter/cirrus_position2 = Vector2(0.7019101, 0.7019101)
+shader_parameter/cirrus_position1 = Vector2(0.09051018, 0.09051018)
+shader_parameter/cirrus_position2 = Vector2(0.09051018, 0.09051018)
 shader_parameter/cirrus_texture = ExtResource("2_2jvb4")
 shader_parameter/cumulus_visible = true
 shader_parameter/cumulus_intensity = 0.6
@@ -109,7 +110,7 @@ shader_parameter/cumulus_absorption = 2.0
 shader_parameter/cumulus_noise_freq = 2.7
 shader_parameter/cumulus_sky_tint_fade = 0.0
 shader_parameter/cumulus_size = 0.5
-shader_parameter/cumulus_position = Vector2(8.511241, 8.511241)
+shader_parameter/cumulus_position = Vector2(20.501886, 20.501886)
 shader_parameter/cumulus_texture = ExtResource("3_kajfp")
 shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
 shader_parameter/cumulus_mie_intensity = 1.0
@@ -119,7 +120,7 @@ shader_parameter/azimuthal_grid_rotation_offset = 0.03
 shader_parameter/show_equatorial_grid = false
 shader_parameter/equatorial_grid_color = Color(0, 0.75, 1, 1)
 shader_parameter/equatorial_grid_rotation_offset = 0.03
-shader_parameter/moon_matrix = Basis(0.9225016, 0.37104046, 0.106394164, -0.13173117, 0.56172276, -0.81677085, -0.362819, 0.73945683, 0.56706774)
+shader_parameter/moon_matrix = Basis(0.9995153, 0.029924104, 0.008580599, -0.010774636, 0.59114844, -0.8064908, -0.029205922, 0.8060074, 0.5911844)
 
 [sub_resource type="Sky" id="Sky_jdoni"]
 sky_material = SubResource("ShaderMaterial_s3nqp")
@@ -128,10 +129,12 @@ sky_material = SubResource("ShaderMaterial_s3nqp")
 background_mode = 2
 sky = SubResource("Sky_jdoni")
 ambient_light_source = 3
-ambient_light_color = Color(0.7638064, 0.6710702, 0.6246006, 1)
+ambient_light_color = Color(1, 1, 1, 1)
 reflected_light_source = 2
 tonemap_mode = 3
 tonemap_white = 6.0
+fog_enabled = true
+volumetric_fog_enabled = true
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_311c0"]
 
@@ -169,7 +172,7 @@ last_lod = 0
 last_shadow_lod = 0
 lod0_range = 128.0
 
-[sub_resource type="Image" id="Image_8pagt"]
+[sub_resource type="Image" id="Image_vawvo"]
 data = {
 "data": PackedByteArray(255, 0, 72, 146, 36, 73, 146, 36, 255, 123, 0, 0, 84, 85, 85, 85),
 "format": "DXT5 RGBA8",
@@ -179,7 +182,7 @@ data = {
 }
 
 [sub_resource type="ImageTexture" id="ImageTexture_68pmt"]
-image = SubResource("Image_8pagt")
+image = SubResource("Image_vawvo")
 
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_43oql"]
 name = "green_block_v4"
@@ -203,33 +206,45 @@ shadow_enabled = true
 environment = SubResource("Environment_cokyc")
 camera_attributes = SubResource("CameraAttributesPractical_311c0")
 script = ExtResource("8_q6skx")
-current_time = 15.709199999982008
+current_time = 14.263120233625237
+minutes_per_day = 120.0
+update_interval = 1.005
 wind_direction = 2.35619451204804
 metadata/_custom_type_script = "uid://deo0gxkmk2ahd"
 
 [node name="SunLight" type="DirectionalLight3D" parent="Enviroment/Sky3D" unique_id=1269478832]
-transform = Transform3D(0.5478328, 0.30775127, -0.7779257, 0, 0.9298793, 0.36786488, 0.8365878, -0.20152844, 0.5094184, -0.77792567, 0.36786485, 0.50941837)
-light_color = Color(0.9947146, 0.8739431, 0.8134252, 1)
+transform = Transform3D(0.73116285, 0.41648832, -0.54031324, 0, 0.79201245, 0.610505, 0.682203, -0.44637856, 0.57909006, -0.54031324, 0.610505, 0.57909006)
 shadow_enabled = true
 
 [node name="MoonLight" type="DirectionalLight3D" parent="Enviroment/Sky3D" unique_id=168743455]
-transform = Transform3D(0, -0.9318597, -0.36281905, 0.6085334, -0.28790715, 0.739457, -0.79352826, -0.2207875, 0.56706774, -0.36281902, 0.73945695, 0.5670677)
+transform = Transform3D(0, -0.99957347, -0.029205926, 0.5914367, -0.023550242, 0.8060075, -0.8063515, -0.017273456, 0.5911844, -0.029205926, 0.8060075, 0.5911844)
 light_color = Color(0.572549, 0.776471, 0.956863, 1)
 light_energy = 0.0
 
 [node name="SkyDome" type="Node" parent="Enviroment/Sky3D" unique_id=1557890903]
 script = ExtResource("9_nfnvy")
-sun_azimuth = -4.1326175
-sun_altitude = -1.1940845
-moon_azimuth = -3.7107754
-moon_altitude = -0.73853296
+sun_azimuth = -3.892364
+sun_altitude = -0.9140983
+moon_azimuth = -3.190955
+moon_altitude = -0.6334207
 wind_direction = 2.35619451204804
 
 [node name="TimeOfDay" type="Node" parent="Enviroment/Sky3D" unique_id=30662976]
 script = ExtResource("10_37q33")
 dome_path = NodePath("../SkyDome")
-current_time = 15.709199999982008
+minutes_per_day = 120.0
+update_interval = 1.005
+current_time = 14.263120233625237
 day = 2
+
+[node name="Sketchfab_Scene" parent="Enviroment" unique_id=967662452 instance=ExtResource("11_2jvb4")]
+transform = Transform3D(0.34312528, 0, -0.72066, 0, 0.79817635, 0, 0.72066, 0, 0.34312528, -5.2890563, -0.053852558, -2.6307447)
+
+[node name="Sketchfab_Scene3" parent="Enviroment" unique_id=1914256617 instance=ExtResource("11_2jvb4")]
+transform = Transform3D(0.76437324, 0, -0.22982454, 0, 0.7981764, 0, 0.22982454, 0, 0.76437324, -24.113716, 0, 10.311429)
+
+[node name="Sketchfab_Scene2" parent="Enviroment" unique_id=1100745766 instance=ExtResource("11_2jvb4")]
+transform = Transform3D(-0.18379632, 0, -0.7767268, 0, 0.7981763, 0, 0.7767268, 0, -0.18379632, 5.8808217, -0.5589019, -2.5711927)
 
 [node name="Stage" type="Node3D" parent="." unique_id=1422937909]
 
@@ -245,10 +260,10 @@ transform = Transform3D(-0.5088442, 0, -0.8608587, 0, 1, 0, 0.8608587, 0, -0.508
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4746704, 0.01235649, -10.781683)
 
 [node name="Bush_1_D_Color12" parent="Stage/Scenery_behind_house" unique_id=449349067 instance=ExtResource("4_bs1cg")]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 4.2854986, 0.015251499, -1.2678856)
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 4.2854986, -0.54751, -1.2678856)
 
 [node name="Bush_1_B_Color12" parent="Stage/Scenery_behind_house" unique_id=1282753342 instance=ExtResource("5_d2gm3")]
-transform = Transform3D(1.778, 0, 0, 0, 1.778, 0, 0, 0, 1.778, 3.9161239, 0.012356013, -3.1994205)
+transform = Transform3D(1.778, 0, 0, 0, 1.778, 0, 0, 0, 1.778, 3.9161239, -0.37516895, -3.1994205)
 
 [node name="Bush_1_A_Color12" parent="Stage/Scenery_behind_house" unique_id=211399355 instance=ExtResource("7_kjyes")]
 transform = Transform3D(6.3320494, 0, 0, 0, 6.3320494, 0, 0, 0, 6.3320494, -3.663052, 0.0029310714, -2.62423)
@@ -257,7 +272,7 @@ transform = Transform3D(6.3320494, 0, 0, 0, 6.3320494, 0, 0, 0, 6.3320494, -3.66
 transform = Transform3D(0.88159746, -0.26892522, -0.38789833, 0.40056545, 0.8609732, 0.31348443, 0.24966621, -0.43174577, 0.86675394, -3.429521, 0.02, -3.328335)
 
 [node name="Grass_1_B_Color12" parent="Stage/Scenery_behind_house" unique_id=1417736606 instance=ExtResource("9_1pcxl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0869331, 0.05628953, -1.6671515)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0869331, -0.04988434, -1.6671515)
 
 [node name="Grass_1_C_Color12" parent="Stage/Scenery_behind_house" unique_id=1132629877 instance=ExtResource("10_t3veo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6864991, 0.037075885, -10.189672)
@@ -278,7 +293,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0629997, 0.261318, -12.8102
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.264721, -0.03631413, -10.267754)
 
 [node name="house" parent="Stage" unique_id=479030851 instance=ExtResource("3_asrqv")]
-transform = Transform3D(10.16382, 0, 0, 0, 10.16382, 0, 0, 0, 10.16382, 0.5596044, -9.834766e-08, -5.8068275)
+transform = Transform3D(10.16382, 0, 0, 0, 10.16382, 0, 0, 0, 10.16382, 0.5592146, -0.29404792, -5.8068275)
 
 [node name="Floor" type="CSGBox3D" parent="Stage" unique_id=958774271]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.934, -0.5, -10.613)
@@ -381,7 +396,7 @@ transform = Transform3D(0.15571715, -0.026325487, 0, 0.02632144, 0.1556932, -0.0
 transform = Transform3D(0.15571715, -0.026325487, 0, 0.026325487, 0.15571715, 0, 0, 0, 0.15792675, 7.290182, 0.0110912705, 1.5731192)
 
 [node name="Grass_1_B_Color13" parent="Stage/Nature" unique_id=431087805 instance=ExtResource("9_1pcxl")]
-transform = Transform3D(0.15792675, 2.353292e-09, 0, 0, 0.15792675, -4.706584e-09, 0, 4.706584e-09, 0.15792675, 4.852331, 0.008426772, -2.4926753)
+transform = Transform3D(0.15792675, 2.353292e-09, 0, 0, 0.15792675, -4.706584e-09, 0, 4.706584e-09, 0.15792675, 4.852331, -0.03133089, -2.4926753)
 
 [node name="Tree_2_D_Color12" parent="Stage/Nature" unique_id=393527270 instance=ExtResource("15_sd853")]
 transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 3.1362803, 0.031929184, -3.816504)
