@@ -3,7 +3,7 @@ class_name RangedState
 const name: String = "ranged"
 
 func enter():
-	pass
+	print("Enter Ranged")
 	
 func exit():
 	pass

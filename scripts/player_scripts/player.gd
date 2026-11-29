@@ -1,7 +1,7 @@
 extends CharacterBody3D
  
 const MOUSE_SENS = 0.2
-const FULL_HEATH := 3
+const FULL_HEATH := 30
 
 @onready var head: Node3D = $Head
 @onready var skeleton_3d: Skeleton3D = $Rig_Medium/Skeleton3D
@@ -20,6 +20,7 @@ var active_state: PlayerState = null
 # Weapon
 @export var weapons: Array[BaseWeapon] = [null, null, null]
 var current_weapon: BaseWeapon = weapons[0]
+
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -50,6 +51,7 @@ func _ready() -> void:
 		state.player_inter_anim = player_inter_anim
 		state.player_hitbox = player_hitbox
 		state_name_dict[state.name] = state
+		state.equip(current_weapon)
 	active_state = states[0]
 	active_state.enter()
 
@@ -81,4 +83,5 @@ func equip(i: int):
 		child.queue_free()
 	if current_weapon and current_weapon.scene:
 		weapon.add_child(current_weapon.scene.instantiate())
-	active_state.equip(current_weapon)
+	for state in states:
+		state.equip(current_weapon)

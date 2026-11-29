@@ -572,6 +572,7 @@ graph_offset = Vector2(-5.5369363, 94.639656)
 [sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_h7ic4"]
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_dbkse"]
+graph_offset = Vector2(-92.20939, -11.223145)
 nodes/output/position = Vector2(320, 146.66667)
 nodes/BasicMovement/node = SubResource("AnimationNodeStateMachine_qjsmb")
 nodes/BasicMovement/position = Vector2(-120, 53.333332)

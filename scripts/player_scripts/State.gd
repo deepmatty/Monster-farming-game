@@ -45,4 +45,8 @@ func switch_state(state_name: String):
 func equip(new_weapon: BaseWeapon):
 	current_weapon = new_weapon
 	
-	
+func change_head_height(delta: float, new_head_height: float):
+	# changing height of camera/head depending on the bone
+	bone_global = skeleton_3d.global_transform * skeleton_3d.get_bone_global_pose(bone_head)
+	#target_head_position = to_local(bone_global.origin) + head_offset
+	#head.position = lerp(head.position, target_head_position, lerp_speed * delta)
