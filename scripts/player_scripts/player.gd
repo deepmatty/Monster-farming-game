@@ -50,7 +50,6 @@ func _ready() -> void:
 		state.player_inter_anim = player_inter_anim
 		state.player_hitbox = player_hitbox
 		state_name_dict[state.name] = state
-		state.equip(current_weapon)
 	active_state = states[0]
 	active_state.enter()
 
@@ -75,7 +74,7 @@ func take_hit(damage:= 1):
 
 # equip current weapon
 func equip(i: int):
-	if current_weapon == weapons[i]:
+	if current_weapon == weapons[i]:#
 		return
 	current_weapon = weapons[i]
 	for child in weapon.get_children():

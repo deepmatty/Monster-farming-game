@@ -1,5 +1,8 @@
 extends CharacterBody3D
 
+# TODO: check how attack() is called, 
+# TODO: changed so that enemies stop attacking once player is dying or dead
+
 signal health_changed(current: int, maximum: int)
 signal died
 
@@ -75,6 +78,7 @@ func play_state_animation() -> void:
 			anim.play("warrior/Running_B")
 		State.AttackState:
 			anim.play("warrior/Melee_1H_Attack_Chop")
+			attack()
 
 func _on_animation_finished(anim_name: StringName) -> void:
 	if is_dead:
