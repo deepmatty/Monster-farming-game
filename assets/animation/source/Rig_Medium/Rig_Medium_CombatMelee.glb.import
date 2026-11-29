@@ -43,7 +43,7 @@ _subresources={
 "animations": {
 "Melee_1H_Attack_Chop": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_1H_Attack_Chop.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_1H_Attack_Chop.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dkpdccelr7wtx",
 "settings/loop_mode": 0,
@@ -2099,7 +2099,7 @@ _subresources={
 },
 "Melee_1H_Attack_Jump_Chop": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_1H_Attack_Jump_Chop.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_1H_Attack_Jump_Chop.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://djghoitl4owxk",
 "settings/loop_mode": 0,
@@ -4155,7 +4155,7 @@ _subresources={
 },
 "Melee_1H_Attack_Slice_Diagonal": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_1H_Attack_Slice_Diagonal.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_1H_Attack_Slice_Diagonal.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://vq4kqobw5g2q",
 "settings/loop_mode": 0,
@@ -6211,7 +6211,7 @@ _subresources={
 },
 "Melee_1H_Attack_Slice_Horizontal": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_1H_Attack_Slice_Horizontal.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_1H_Attack_Slice_Horizontal.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cjw1hurls3phq",
 "settings/loop_mode": 0,
@@ -8267,7 +8267,7 @@ _subresources={
 },
 "Melee_1H_Attack_Stab": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_1H_Attack_Stab.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_1H_Attack_Stab.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://c5crxmcjo06h4",
 "settings/loop_mode": 0,
@@ -10323,7 +10323,7 @@ _subresources={
 },
 "Melee_2H_Attack_Chop": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_2H_Attack_Chop.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_2H_Attack_Chop.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dme5pf44ofpd4",
 "settings/loop_mode": 0,
@@ -12379,7 +12379,7 @@ _subresources={
 },
 "Melee_2H_Attack_Slice": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_2H_Attack_Slice.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_2H_Attack_Slice.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dxf66uki6i0bv",
 "settings/loop_mode": 0,
@@ -14435,7 +14435,7 @@ _subresources={
 },
 "Melee_2H_Attack_Spin": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_2H_Attack_Spin.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_2H_Attack_Spin.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bvaiwdsadrrrc",
 "settings/loop_mode": 0,
@@ -16491,7 +16491,7 @@ _subresources={
 },
 "Melee_2H_Attack_Spinning": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_2H_Attack_Spinning.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_2H_Attack_Spinning.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dbhouv2k7sj81",
 "settings/loop_mode": 0,
@@ -18547,7 +18547,7 @@ _subresources={
 },
 "Melee_2H_Attack_Stab": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_2H_Attack_Stab.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_2H_Attack_Stab.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cb7y0xowcwk3u",
 "settings/loop_mode": 0,
@@ -20603,7 +20603,7 @@ _subresources={
 },
 "Melee_2H_Idle": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_2H_Idle.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_2H_Idle.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dnyi0uevae7yo",
 "settings/loop_mode": 0,
@@ -22659,7 +22659,7 @@ _subresources={
 },
 "Melee_Block": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_Block.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_Block.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cwrkiap3sknbw",
 "settings/loop_mode": 0,
@@ -24715,7 +24715,7 @@ _subresources={
 },
 "Melee_Block_Attack": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_Block_Attack.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_Block_Attack.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://52d87atsw8be",
 "settings/loop_mode": 0,
@@ -26771,7 +26771,7 @@ _subresources={
 },
 "Melee_Block_Hit": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_Block_Hit.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_Block_Hit.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://crj3bwfqg1n15",
 "settings/loop_mode": 0,
@@ -28827,7 +28827,7 @@ _subresources={
 },
 "Melee_Blocking": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_Blocking.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_Blocking.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bld08my4tv3sa",
 "settings/loop_mode": 0,
@@ -30883,7 +30883,7 @@ _subresources={
 },
 "Melee_Dualwield_Attack_Chop": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_Dualwield_Attack_Chop.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_Dualwield_Attack_Chop.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cjyksbciy4hwy",
 "settings/loop_mode": 0,
@@ -32939,7 +32939,7 @@ _subresources={
 },
 "Melee_Dualwield_Attack_Slice": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_Dualwield_Attack_Slice.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_Dualwield_Attack_Slice.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cit0n5ogobqhx",
 "settings/loop_mode": 0,
@@ -34995,7 +34995,7 @@ _subresources={
 },
 "Melee_Dualwield_Attack_Stab": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_Dualwield_Attack_Stab.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_Dualwield_Attack_Stab.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bsm2fd1nft1mc",
 "settings/loop_mode": 0,
@@ -37051,7 +37051,7 @@ _subresources={
 },
 "Melee_Unarmed_Attack_Kick": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_Unarmed_Attack_Kick.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_Unarmed_Attack_Kick.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dvxs7dw2h2q0i",
 "settings/loop_mode": 0,
@@ -39107,7 +39107,7 @@ _subresources={
 },
 "Melee_Unarmed_Attack_Punch_A": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_Unarmed_Attack_Punch_A.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_Unarmed_Attack_Punch_A.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://8olk38yv14df",
 "settings/loop_mode": 0,
@@ -41163,7 +41163,7 @@ _subresources={
 },
 "Melee_Unarmed_Idle": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Melee_Unarmed_Idle.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Melee_Unarmed_Idle.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://jvpe20qkt1hs",
 "settings/loop_mode": 0,
@@ -43219,7 +43219,7 @@ _subresources={
 },
 "T-Pose": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/T-Pose.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/T-Pose.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://ckldje8dvch8s",
 "settings/loop_mode": 0,

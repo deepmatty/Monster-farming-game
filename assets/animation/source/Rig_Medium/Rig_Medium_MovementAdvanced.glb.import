@@ -43,7 +43,7 @@ _subresources={
 "animations": {
 "Crawling": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Crawling.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Crawling.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bvf4qat0f1ww7",
 "settings/loop_mode": 0,
@@ -2099,7 +2099,7 @@ _subresources={
 },
 "Crouching": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Crouching.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Crouching.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cbf4hfx7frlod",
 "settings/loop_mode": 0,
@@ -4155,7 +4155,7 @@ _subresources={
 },
 "Dodge_Backward": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Dodge_Backward.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Dodge_Backward.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cdqi72ooee08j",
 "settings/loop_mode": 0,
@@ -6211,7 +6211,7 @@ _subresources={
 },
 "Dodge_Forward": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Dodge_Forward.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Dodge_Forward.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://hmws065kkxsj",
 "settings/loop_mode": 0,
@@ -8267,7 +8267,7 @@ _subresources={
 },
 "Dodge_Left": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Dodge_Left.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Dodge_Left.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dnu5sk6jjfll1",
 "settings/loop_mode": 0,
@@ -10323,7 +10323,7 @@ _subresources={
 },
 "Dodge_Right": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Dodge_Right.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Dodge_Right.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://brrjycqhp42h",
 "settings/loop_mode": 0,
@@ -12379,7 +12379,7 @@ _subresources={
 },
 "Running_HoldingBow": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Running_HoldingBow.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Running_HoldingBow.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bkqhw5e6egcqp",
 "settings/loop_mode": 0,
@@ -14435,7 +14435,7 @@ _subresources={
 },
 "Running_HoldingRifle": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Running_HoldingRifle.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Running_HoldingRifle.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://dfomfepn7rrev",
 "settings/loop_mode": 0,
@@ -16491,7 +16491,7 @@ _subresources={
 },
 "Running_Strafe_Left": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Running_Strafe_Left.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Running_Strafe_Left.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://bmuuboeih2e8y",
 "settings/loop_mode": 0,
@@ -18547,7 +18547,7 @@ _subresources={
 },
 "Running_Strafe_Right": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Running_Strafe_Right.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Running_Strafe_Right.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://stdjsp8k0va4",
 "settings/loop_mode": 0,
@@ -20603,7 +20603,7 @@ _subresources={
 },
 "Sneaking": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Sneaking.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Sneaking.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://coep08kd8pkfh",
 "settings/loop_mode": 0,
@@ -22659,7 +22659,7 @@ _subresources={
 },
 "T-Pose": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/T-Pose.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/T-Pose.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://ckldje8dvch8s",
 "settings/loop_mode": 0,
@@ -24715,7 +24715,7 @@ _subresources={
 },
 "Walking_Backwards": {
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/animation/source/Rig_Medium/Animations/Walking_Backwards.res",
+"save_to_file/fallback_path": "res://assets/animation/Rig_Medium_Animation/Animations/Walking_Backwards.res",
 "save_to_file/keep_custom_tracks": "",
 "save_to_file/path": "uid://cjx0hrpm5ygx0",
 "settings/loop_mode": 0,

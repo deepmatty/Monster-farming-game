@@ -3,8 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://re5mk6xroaxu" path="res://scenes/player.tscn" id="1_6tisa"]
 [ext_resource type="PackedScene" uid="uid://bhel8vb2s2ony" path="res://scenes/warrior.tscn" id="2_0n1tn"]
 [ext_resource type="PackedScene" uid="uid://cgyvm54tnsxyk" path="res://scenes/ui.tscn" id="2_dbkse"]
-[ext_resource type="PackedScene" uid="uid://bno0hyiacta86" path="res://scenes/minion.tscn" id="4_oox4p"]
 [ext_resource type="PackedScene" path="res://scenes/ui/screens/pause_menu/pause_menu.tscn" id="3_pause"]
+[ext_resource type="PackedScene" uid="uid://bno0hyiacta86" path="res://scenes/minion.tscn" id="4_oox4p"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6tisa"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -137,4 +137,4 @@ transform = Transform3D(-0.26064378, 0, 0.965435, 0, 1, 0, -0.965435, 0, -0.2606
 [node name="Minion" parent="." unique_id=1321458811 instance=ExtResource("4_oox4p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.942062, -0.05127491, 15.479015)
 
-[node name="PauseMenu" parent="." instance=ExtResource("3_pause")]
+[node name="PauseMenu" parent="." unique_id=1154240082 instance=ExtResource("3_pause")]

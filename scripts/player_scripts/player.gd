@@ -1,0 +1,84 @@
+extends CharacterBody3D
+ 
+const MOUSE_SENS = 0.2
+const FULL_HEATH := 3
+
+@onready var head: Node3D = $Head
+@onready var skeleton_3d: Skeleton3D = $Rig_Medium/Skeleton3D
+@onready var bone_head: int = skeleton_3d.find_bone("head")
+@onready var player_animation_tree: AnimationTree = $PlayerStateMachine
+@onready var player_base_anim: AnimationNodeStateMachinePlayback = player_animation_tree.get("parameters/BasicMovement/playback")
+@onready var player_inter_anim: AnimationNodeStateMachinePlayback = player_animation_tree.get("parameters/Fighting/playback")
+@onready var player_hitbox: Area3D = $Hitbox
+@onready var weapon: BoneAttachment3D = $Rig_Medium/Skeleton3D/Weapon
+
+# States
+@export var states: Array[PlayerState] = []
+var state_name_dict: Dictionary[String,PlayerState] = {}
+var active_state: PlayerState = null
+
+# Weapon
+@export var weapons: Array[BaseWeapon] = [null, null, null]
+var current_weapon: BaseWeapon = weapons[0]
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		rotate_y(deg_to_rad(-event.relative.x*MOUSE_SENS))
+		head.rotate_x(deg_to_rad(-event.relative.y*MOUSE_SENS))
+		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89), deg_to_rad(89))
+	if active_state.has_method("input"):
+		active_state.input(event)
+	if event.is_action_pressed("equip"):
+		var index = -1
+		match event.physical_keycode:
+			KEY_1: index = 0 # fist
+			KEY_2: index = 1 # sword
+			KEY_3: index = 2 # wand
+		if index != -1:
+				equip(index)
+
+func _ready() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	for state in states:
+		state.character = self
+		state.head = head
+		state.skeleton_3d = skeleton_3d
+		state.bone_head = bone_head
+		state.current_health = FULL_HEATH
+		state.player_animation_tree = player_animation_tree
+		state.player_base_anim = player_base_anim
+		state.player_inter_anim = player_inter_anim
+		state.player_hitbox = player_hitbox
+		state_name_dict[state.name] = state
+	active_state = states[0]
+	active_state.enter()
+
+func switch_state(state_name: String):
+	active_state = state_name_dict[state_name]
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	if active_state.has_method("process"):
+		active_state.process(delta)
+
+	move_and_slide()
+
+# invincible during hurt or dying
+func take_hit(damage:= 1):
+	if active_state.name == "hurt" || active_state.name == "dying" || active_state.name == "dead":
+		print("did not enter take_hit")
+		return
+	print("take hit")
+	active_state.take_hit(damage)
+
+# equip current weapon
+func equip(i: int):
+	if current_weapon == weapons[i]:#
+		return
+	current_weapon = weapons[i]
+	for child in weapon.get_children():
+		child.queue_free()
+	if current_weapon and current_weapon.scene:
+		weapon.add_child(current_weapon.scene.instantiate())
+	active_state.equip(current_weapon)
