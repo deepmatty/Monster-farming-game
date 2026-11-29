@@ -22,6 +22,8 @@ var is_hit: bool = false
 var is_dead: bool = false
 var retarget_timer := 0.0
 
+const HIT_TIME = 0.4
+
 enum State {
 	ChaseState,
 	AttackState
@@ -78,7 +80,12 @@ func play_state_animation() -> void:
 			anim.play("warrior/Running_B")
 		State.AttackState:
 			anim.play("warrior/Melee_1H_Attack_Chop")
-			attack()
+			_swing()
+
+func _swing() -> void:
+	await get_tree().create_timer(HIT_TIME / anim.speed_scale).timeout
+	if state == State.AttackState and not is_dead and not is_hit:
+		attack()
 
 func _on_animation_finished(anim_name: StringName) -> void:
 	if is_dead:
