@@ -6,7 +6,7 @@ const DEATH_TIME := 2
 const DEATH_HEAD_OFFSET := Vector3(0, 0.3, 0)
 const DEATH_CAMERA_PITCH := deg_to_rad(75.0)
 
-var time: int
+var time: float
 
 func enter():
 	print("Enter Dying")

@@ -5,7 +5,7 @@ const name: String = "dead"
 # TODO: add death screen
 # TODO: add return to checkpoint
 func enter():
-	pass
+	print("Enter Dead")
 
 func exit():
 	pass
