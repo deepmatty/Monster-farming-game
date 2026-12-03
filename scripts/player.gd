@@ -6,6 +6,9 @@ extends CharacterBody3D
 var head_offset := Vector3(0, 0.1, -0.3)
 @onready var bone_head: int = skeleton_3d.find_bone("head")
 
+@onready var ray: RayCast3D = $Head/PlayerCamera/InteractCast
+@onready var interactText: Label = get_node_or_null("/root/Main/UI/InteractionLabel")
+
 const WALKING_SPEED = 4.0
 const RUNNING_SPEED = 6.0
 const CROUCH_SPEED = 2.0
@@ -38,6 +41,17 @@ func _input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	
+	if ray.is_colliding():
+		var target = ray.get_collider()
+		if target.has_method("interact"):
+			interactText.show()
+			if Input.is_action_just_pressed("interact"):
+				print("E pressed on: ", target)
+				target.interact()
+		else:
+			interactText.hide()
+	else:
+		interactText.hide()
 		# change speed to croach, crouch is dominent
 	if Input.is_action_pressed("crouch"):
 		current_speed = CROUCH_SPEED

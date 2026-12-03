@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://cpaglauyh7ay4"]
-
-[ext_resource type="PackedScene" uid="uid://br7ralql3jt3a" path="res://assets/objects/other/button2.glb" id="1_y8yo5"]
-
-[node name="button2" unique_id=1142041133 instance=ExtResource("1_y8yo5")]
-
-[node name="Cube_001" parent="." index="1" unique_id=752972434]
-visible = false

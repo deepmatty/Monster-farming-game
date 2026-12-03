@@ -48,7 +48,8 @@
 [ext_resource type="PackedScene" uid="uid://c80dv5qrw477y" path="res://assets/objects/other/Lantern by Kay Lousberg - CtHBJ1ufeW.glb" id="41_mmfka"]
 [ext_resource type="PackedScene" uid="uid://bsm0nvksw4vwo" path="res://assets/objects/other/Hanging Lantern by Kay Lousberg - 3jzk3YShv1.glb" id="42_kisg1"]
 [ext_resource type="PackedScene" uid="uid://j4mef8xudb8t" path="res://assets/objects/other/low_poly_well.glb" id="43_c7yt6"]
-[ext_resource type="PackedScene" uid="uid://cpaglauyh7ay4" path="res://assets/objects/other/light_switch.tscn" id="49_kisg1"]
+[ext_resource type="PackedScene" uid="uid://cpaglauyh7ay4" path="res://scenes/light_switch.tscn" id="49_kisg1"]
+[ext_resource type="Script" uid="uid://22ney5lgh8v6" path="res://day_night.gd" id="52_nfnvy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s3nqp"]
 shader = ExtResource("1_vawvo")
@@ -103,8 +104,8 @@ shader_parameter/cirrus_absorption = 2.0
 shader_parameter/cirrus_sky_tint_fade = 0.5
 shader_parameter/cirrus_size = 1.0
 shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
-shader_parameter/cirrus_position1 = Vector2(0.8018423, 0.8018423)
-shader_parameter/cirrus_position2 = Vector2(0.8018423, 0.8018423)
+shader_parameter/cirrus_position1 = Vector2(0.69236374, 0.69236374)
+shader_parameter/cirrus_position2 = Vector2(0.69236374, 0.69236374)
 shader_parameter/cirrus_texture = ExtResource("2_2jvb4")
 shader_parameter/cumulus_visible = true
 shader_parameter/cumulus_intensity = 0.6
@@ -114,7 +115,7 @@ shader_parameter/cumulus_absorption = 2.0
 shader_parameter/cumulus_noise_freq = 2.7
 shader_parameter/cumulus_sky_tint_fade = 0.0
 shader_parameter/cumulus_size = 0.5
-shader_parameter/cumulus_position = Vector2(88.5107, 88.5107)
+shader_parameter/cumulus_position = Vector2(3.4620054, 3.4620054)
 shader_parameter/cumulus_texture = ExtResource("3_kajfp")
 shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
 shader_parameter/cumulus_mie_intensity = 1.0
@@ -141,7 +142,22 @@ tonemap_mode = 3
 tonemap_white = 6.0
 
 [sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_311c0"]
-exposure_multiplier = 2.82
+exposure_multiplier = 2.0
+auto_exposure_scale = 0.08
+
+[sub_resource type="GDScript" id="GDScript_c7yt6"]
+script/source = "extends Node3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x6l22"]
 emission_enabled = true
@@ -184,7 +200,7 @@ last_lod = 0
 last_shadow_lod = 0
 lod0_range = 128.0
 
-[sub_resource type="Image" id="Image_c7yt6"]
+[sub_resource type="Image" id="Image_q6skx"]
 data = {
 "data": PackedByteArray(255, 0, 72, 146, 36, 73, 146, 36, 255, 123, 0, 0, 84, 85, 85, 85),
 "format": "DXT5 RGBA8",
@@ -194,7 +210,7 @@ data = {
 }
 
 [sub_resource type="ImageTexture" id="ImageTexture_68pmt"]
-image = SubResource("Image_c7yt6")
+image = SubResource("Image_q6skx")
 
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_43oql"]
 name = "green_block_v4"
@@ -214,6 +230,12 @@ transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545
 visible = false
 shadow_enabled = true
 
+[node name="DayNightController" type="Node" parent="Enviroment" unique_id=440809274 node_paths=PackedStringArray("sky_3d", "night_light", "sky_dome")]
+script = ExtResource("52_nfnvy")
+sky_3d = NodePath("../Sky3D")
+night_light = NodePath("../NightLight")
+sky_dome = NodePath("../Sky3D/SkyDome")
+
 [node name="Sky3D" type="WorldEnvironment" parent="Enviroment" unique_id=439963501]
 environment = SubResource("Environment_cokyc")
 camera_attributes = SubResource("CameraAttributesPractical_311c0")
@@ -223,12 +245,13 @@ game_time_enabled = false
 current_time = 20.0
 minutes_per_day = 200.0
 update_interval = 10.0
-camera_exposure = 2.82
+camera_exposure = 2.0
 skydome_energy = 2.03
 sun_energy = 1.24
 sun_shadow_opacity = 0.255
 sky_contribution = 0.68
 ambient_energy = 1.775
+auto_exposure_scale = 0.08
 wind_direction = 2.35619451204804
 metadata/_custom_type_script = "uid://deo0gxkmk2ahd"
 
@@ -251,12 +274,18 @@ sun_altitude = -2.1839237
 sun_light_energy = 1.24
 moon_azimuth = -4.368175
 moon_altitude = -1.5783548
-fog_density = 1.0137063
-fog_start = 742.574
+moon_texture = ExtResource("4_m2sog")
+fog_density = 0.0
+fog_start = 2.0
+fog_end = 15.0
 fog_falloff = 5.48
 fog_rayleigh_depth = 0.12325397
 fog_mie_depth = 1e-05
 wind_direction = 2.35619451204804
+cirrus_texture = ExtResource("2_2jvb4")
+cumulus_texture = ExtResource("3_kajfp")
+starmap_texture = ExtResource("7_c7yt6")
+star_field_texture = ExtResource("6_kisg1")
 
 [node name="TimeOfDay" type="Node" parent="Enviroment/Sky3D" unique_id=30662976]
 script = ExtResource("10_37q33")
@@ -268,109 +297,110 @@ update_interval = 10.0
 current_time = 20.0
 day = 2
 
-[node name="Light" type="Node3D" parent="Enviroment" unique_id=1764669865]
+[node name="NightLight" type="Node3D" parent="Enviroment" unique_id=1764669865]
+script = SubResource("GDScript_c7yt6")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Enviroment/Light" unique_id=203469065]
+[node name="OmniLight3D" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=203469065]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51972437, 4.9468746, -2.3042407)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="Enviroment/Light" unique_id=1719026391]
+[node name="OmniLight3D2" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1719026391]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.622992, 4.2627974, -0.6457095)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D16" type="OmniLight3D" parent="Enviroment/Light" unique_id=1959125140]
+[node name="OmniLight3D16" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1959125140]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.987973, 4.092394, -1.155598)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D15" type="OmniLight3D" parent="Enviroment/Light" unique_id=473128503]
+[node name="OmniLight3D15" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=473128503]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.065828, 4.098622, -0.941939)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="Enviroment/Light" unique_id=78942684]
+[node name="OmniLight3D3" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=78942684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5830536, 4.6765504, -0.8260772)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D14" type="OmniLight3D" parent="Enviroment/Light" unique_id=1021035774]
+[node name="OmniLight3D14" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1021035774]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3304625, 4.629947, -1.2739593)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D13" type="OmniLight3D" parent="Enviroment/Light" unique_id=858907447]
+[node name="OmniLight3D13" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=858907447]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8600864, 4.6109133, -1.140829)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D10" type="OmniLight3D" parent="Enviroment/Light" unique_id=1506417453]
+[node name="OmniLight3D10" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1506417453]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.138395, 0.27817392, -0.6636932)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D11" type="OmniLight3D" parent="Enviroment/Light" unique_id=1140812254]
+[node name="OmniLight3D11" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1140812254]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.519413, 0.15933537, -0.5020704)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D18" type="OmniLight3D" parent="Enviroment/Light" unique_id=1528737533]
+[node name="OmniLight3D18" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1528737533]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.767454, 4.6842823, 11.247866)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D19" type="OmniLight3D" parent="Enviroment/Light" unique_id=1901017884]
+[node name="OmniLight3D19" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1901017884]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.0661, 4.6842823, 10.848628)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D20" type="OmniLight3D" parent="Enviroment/Light" unique_id=155500814]
+[node name="OmniLight3D20" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=155500814]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.620932, 4.6215777, 10.540175)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D12" type="OmniLight3D" parent="Enviroment/Light" unique_id=1025224436]
+[node name="OmniLight3D12" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1025224436]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.787245, 0.110396385, -0.8093888)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D8" type="OmniLight3D" parent="Enviroment/Light" unique_id=319618493]
+[node name="OmniLight3D8" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=319618493]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.464196, 1.758446, 30.864134)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D9" type="OmniLight3D" parent="Enviroment/Light" unique_id=230333850]
+[node name="OmniLight3D9" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=230333850]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.878593, 3.732422, 22.87027)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D17" type="OmniLight3D" parent="Enviroment/Light" unique_id=1795173168]
+[node name="OmniLight3D17" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1795173168]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.716955, 3.740093, 23.431042)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D4" type="OmniLight3D" parent="Enviroment/Light" unique_id=1657032574]
+[node name="OmniLight3D4" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1657032574]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1860795, 1.7592878, -4.7324314)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D5" type="OmniLight3D" parent="Enviroment/Light" unique_id=855119232]
+[node name="OmniLight3D5" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=855119232]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1860795, 1.7592878, -6.78489)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D6" type="OmniLight3D" parent="Enviroment/Light" unique_id=775082689]
+[node name="OmniLight3D6" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=775082689]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5772195, 1.7592878, -6.78489)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="OmniLight3D7" type="OmniLight3D" parent="Enviroment/Light" unique_id=131606428]
+[node name="OmniLight3D7" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=131606428]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5772195, 1.7592878, -4.8797283)
 light_color = Color(1, 0.79607844, 0.45882353, 1)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/Light" unique_id=599713900]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/NightLight" unique_id=599713900]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5292262, 5.0531673, -2.5136302)
 material_override = SubResource("StandardMaterial3D_x6l22")
 mesh = SubResource("QuadMesh_o4mcu")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Enviroment/Light" unique_id=1721903535]
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Enviroment/NightLight" unique_id=1721903535]
 transform = Transform3D(-0.018997569, 0, 1.1337931, 0, 1.1339524, 0, -1.1337931, 0, -0.018997569, 3.2776585, 1.7829443, -4.7435617)
 material_override = SubResource("StandardMaterial3D_x6l22")
 mesh = SubResource("QuadMesh_o4mcu")
 
-[node name="MeshInstance3D4" type="MeshInstance3D" parent="Enviroment/Light" unique_id=449682937]
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Enviroment/NightLight" unique_id=449682937]
 transform = Transform3D(0.0034894217, 0, -1.133947, 0, 1.1339524, 0, 1.133947, 0, 0.0034894217, -2.1545308, 1.7829443, -4.7435617)
 material_override = SubResource("StandardMaterial3D_x6l22")
 mesh = SubResource("QuadMesh_o4mcu")
 
-[node name="MeshInstance3D5" type="MeshInstance3D" parent="Enviroment/Light" unique_id=1549312016]
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Enviroment/NightLight" unique_id=1549312016]
 transform = Transform3D(0.0034894217, 0, -1.133947, 0, 1.1339524, 0, 1.133947, 0, 0.0034894217, -2.1545308, 1.7829443, -6.7670803)
 material_override = SubResource("StandardMaterial3D_x6l22")
 mesh = SubResource("QuadMesh_o4mcu")
 
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Enviroment/Light" unique_id=1736719009]
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Enviroment/NightLight" unique_id=1736719009]
 transform = Transform3D(-0.018997569, 0, 1.1337931, 0, 1.1339524, 0, -1.1337931, 0, -0.018997569, 3.26251, 1.7829443, -6.7952237)
 material_override = SubResource("StandardMaterial3D_x6l22")
 mesh = SubResource("QuadMesh_o4mcu")
@@ -841,24 +871,26 @@ transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0,
 [node name="Irrigated Soil Patch40" parent="Stage/Soil" unique_id=1427015738 instance=ExtResource("24_t3veo")]
 transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -16.773144, 8.185518e-05, 15.977443)
 
+[node name="LightSwitch" parent="Stage" unique_id=1142041133 instance=ExtResource("49_kisg1")]
+transform = Transform3D(12.271625, 0, 0, 0, 12.271625, 0, 0, 0, 12.271625, -0.86667687, 1.4066567, -2.5776217)
+
+[node name="StaticBody3D" parent="Stage/LightSwitch" index="3" unique_id=520420861 node_paths=PackedStringArray("day_night")]
+day_night = NodePath("../../../Enviroment/DayNightController")
+
 [node name="Player" parent="." unique_id=1014832207 instance=ExtResource("1_6tisa")]
 
 [node name="UI" parent="." unique_id=1009944792 instance=ExtResource("2_dbkse")]
 
-[node name="Button" type="Button" parent="UI" unique_id=419022313]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 58.0
-offset_right = 142.0
-offset_bottom = 109.0
+[node name="InteractionLabel" type="Label" parent="UI" unique_id=1864505980]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.43939394
+anchor_top = 0.5736437
+anchor_right = 0.56060606
+anchor_bottom = 0.6093029
+grow_horizontal = 2
+grow_vertical = 2
+text = "Press E to interact"
+metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="UI/Button" unique_id=420680539]
-layout_mode = 0
-offset_left = 3.0
-offset_top = 11.0
-offset_right = 141.0
-offset_bottom = 35.0
-text = "Toggle day/night"
-
-[node name="button2" parent="." unique_id=1142041133 instance=ExtResource("49_kisg1")]
-transform = Transform3D(12.271625, 0, 0, 0, 12.271625, 0, 0, 0, 12.271625, 1.9974508, 1.4066567, -2.5776217)
+[editable path="Stage/LightSwitch"]
