@@ -1,0 +1,54 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/components/health_bar_preview.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/health_bar.tscn" id="2_bar"]
+
+[node name="HealthBarPreview" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16, 0.19, 0.23, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="HealthBar" parent="CenterContainer/VBox" instance=ExtResource("2_bar")]
+layout_mode = 2
+
+[node name="Buttons" type="HBoxContainer" parent="CenterContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="DamageButton" type="Button" parent="CenterContainer/VBox/Buttons"]
+layout_mode = 2
+text = "Damage -2"
+
+[node name="HealButton" type="Button" parent="CenterContainer/VBox/Buttons"]
+layout_mode = 2
+text = "Heal +2"
+
+[node name="ResetButton" type="Button" parent="CenterContainer/VBox/Buttons"]
+layout_mode = 2
+text = "Reset"

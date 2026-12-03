@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BaseWeapon" format=3 uid="uid://cii3uw6shbwsi"]
+
+[ext_resource type="Script" uid="uid://dtqtu54fhms23" path="res://scripts/weapon/base_weapon.gd" id="1_lk5ix"]
+[ext_resource type="PackedScene" uid="uid://dixrct06f1uan" path="res://assets/weapons/wand_A.gltf" id="1_nxpim"]
+
+[resource]
+script = ExtResource("1_lk5ix")
+name = "wand1"
+type = 1
+scene = ExtResource("1_nxpim")
+metadata/_custom_type_script = "uid://dtqtu54fhms23"
