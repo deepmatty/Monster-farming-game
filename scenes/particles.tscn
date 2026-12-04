@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dbn0t4vi00t08"]
+
+[ext_resource type="Script" uid="uid://cfnku3gynrkcc" path="res://scripts/weapon/particles.gd" id="1_xmlf0"]
+[ext_resource type="Texture2D" uid="uid://biwvs64hulow4" path="res://assets/particles/particles/opague/spark_02.png" id="2_kqrua"]
+[ext_resource type="Texture2D" uid="uid://b7gay5n2xssha" path="res://assets/particles/particles/opague/spark_03.png" id="2_v2e61"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e2ybi"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_v2e61")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_r0wno"]
+resource_local_to_scene = true
+lifetime_randomness = 0.1
+emission_shape_scale = Vector3(0.5, 0.5, 0.5)
+emission_shape = 1
+emission_sphere_radius = 1.0
+angle_min = -179.99998
+angle_max = 180.00002
+angular_velocity_min = -1.0000161
+angular_velocity_max = 0.9999839
+gravity = Vector3(0, 0.01, 0)
+scale_min = 0.19999999
+scale_max = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cgi5w"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_r12iq"]
+material = SubResource("StandardMaterial3D_cgi5w")
+
+[sub_resource type="Skin" id="Skin_5hjce"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qmquj"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_kqrua")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_g6jhb"]
+resource_local_to_scene = true
+lifetime_randomness = 0.1
+emission_shape_scale = Vector3(0.5, 0.5, 0.5)
+emission_shape = 1
+emission_sphere_radius = 0.4
+angle_min = -179.99998
+angle_max = 180.00002
+angular_velocity_min = -1.0000161
+angular_velocity_max = 0.9999839
+gravity = Vector3(0, 0.01, 0)
+scale_min = 0.19999999
+scale_max = 0.5
+
+[node name="RangedParticles" type="Node3D" unique_id=968144884]
+script = ExtResource("1_xmlf0")
+
+[node name="Sparks2" type="GPUParticles3D" parent="." unique_id=1941649451]
+material_override = SubResource("StandardMaterial3D_e2ybi")
+emitting = false
+amount = 5
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+randomness = 0.4
+process_material = SubResource("ParticleProcessMaterial_r0wno")
+draw_pass_1 = SubResource("QuadMesh_r12iq")
+draw_skin = SubResource("Skin_5hjce")
+
+[node name="Sparks3" type="GPUParticles3D" parent="." unique_id=608443123]
+material_override = SubResource("StandardMaterial3D_qmquj")
+emitting = false
+amount = 5
+lifetime = 0.3
+one_shot = true
+explosiveness = 1.0
+randomness = 0.4
+process_material = SubResource("ParticleProcessMaterial_g6jhb")
+draw_pass_1 = SubResource("QuadMesh_r12iq")
+draw_skin = SubResource("Skin_5hjce")

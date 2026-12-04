@@ -2,6 +2,8 @@ extends PlayerState
 class_name CrouchingState
 const name: String = "crouching"
 
+# TODO: change height of character ideally here but not possible due to delta
+
 const STAND_HEAD_HEIGHT := 1.6   # your Head node's normal local y
 const CROUCH_HEAD_HEIGHT := 1.0
 const CROUCHING_SPEED = 2.0

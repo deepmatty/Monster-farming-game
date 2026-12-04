@@ -9,7 +9,7 @@ func enter():
 	print("Enter Hurt")
 	#health_changed.emit(health, FULL_HEARTS)
 	timer = HURT_TIME
-	player_inter_anim.travel("Hurt")
+	player_base_anim.travel("Hit")
 
 func exit():
 	pass

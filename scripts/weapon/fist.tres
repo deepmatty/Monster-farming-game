@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_w2pp6")
 name = "fist"
-type = "melee"
+attack_animation = &"Punch"
 metadata/_custom_type_script = "uid://dtqtu54fhms23"

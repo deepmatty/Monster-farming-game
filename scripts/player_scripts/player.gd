@@ -1,16 +1,17 @@
 extends CharacterBody3D
  
 const MOUSE_SENS = 0.2
-const FULL_HEATH := 30
+const FULL_HEATH := 300
 
 @onready var head: Node3D = $Head
 @onready var skeleton_3d: Skeleton3D = $Rig_Medium/Skeleton3D
 @onready var bone_head: int = skeleton_3d.find_bone("head")
 @onready var player_animation_tree: AnimationTree = $PlayerStateMachine
-@onready var player_base_anim: AnimationNodeStateMachinePlayback = player_animation_tree.get("parameters/BasicMovement/playback")
-@onready var player_inter_anim: AnimationNodeStateMachinePlayback = player_animation_tree.get("parameters/Fighting/playback")
-@onready var player_hitbox: Area3D = $Hitbox
+@onready var player_base_anim: AnimationNodeStateMachinePlayback = player_animation_tree.get("parameters/Movement/playback")
+@onready var player_hitbox: Area3D = $MeleeHitbox
+@onready var ranged_hitbox: Area3D = $RangedHitbox
 @onready var weapon: BoneAttachment3D = $Rig_Medium/Skeleton3D/Weapon
+
 
 # States
 @export var states: Array[PlayerState] = []
@@ -19,8 +20,8 @@ var active_state: PlayerState = null
 
 # Weapon
 @export var weapons: Array[BaseWeapon] = [null, null, null]
-var current_weapon: BaseWeapon = weapons[0]
-
+var current_weapon: BaseWeapon 
+@export var ranged_effect: PackedScene = null
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -40,6 +41,7 @@ func _input(event: InputEvent) -> void:
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	current_weapon = weapons[0]
 	for state in states:
 		state.character = self
 		state.head = head
@@ -48,9 +50,10 @@ func _ready() -> void:
 		state.current_health = FULL_HEATH
 		state.player_animation_tree = player_animation_tree
 		state.player_base_anim = player_base_anim
-		state.player_inter_anim = player_inter_anim
 		state.player_hitbox = player_hitbox
+		state.ranged_hitbox = ranged_hitbox
 		state_name_dict[state.name] = state
+		state.ranged_effect = ranged_effect
 		state.equip(current_weapon)
 	active_state = states[0]
 	active_state.enter()
