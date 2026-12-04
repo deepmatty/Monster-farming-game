@@ -432,17 +432,10 @@ animation = &"BasicMannequin/Crouching"
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2a3c5"]
 animation = &"BasicMannequin/Idle_A"
 
-<<<<<<< HEAD
-[node name="InteractCast" type="RayCast3D" parent="Head/PlayerCamera" unique_id=838597655]
-transform = Transform3D(1, 0, 0, 0, -0.024563726, -2.2381382, 0, 3.082577, -0.01783476, 0, -0.044174433, 0)
 
-[node name="PlayerCollision" type="CollisionShape3D" parent="." unique_id=969095924]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("CapsuleShape3D_sh265")
-=======
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_42b1b"]
 animation = &"BasicMannequin/Jump_Start"
->>>>>>> 30f9197a7d77030fe6a270f7c8e880d12634e172
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h7ic4"]
 animation = &"BasicMannequin/Jump_Idle"
@@ -812,6 +805,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
 
 [node name="PlayerCamera" type="Camera3D" parent="Head" unique_id=250179523]
 cull_mask = 1048573
+
+[node name="InteractCast" type="RayCast3D" parent="Head/PlayerCamera" unique_id=838597655]
+transform = Transform3D(1, 0, 0, 0, -0.024563726, -2.2381382, 0, 3.082577, -0.01783476, 0, -0.044174433, 0)
 
 [node name="Hitbox" type="Area3D" parent="." unique_id=1429564034]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -1.2)
