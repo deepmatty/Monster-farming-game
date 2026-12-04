@@ -24,10 +24,6 @@ func process(delta: float):
 			switch_state("ranged")
 			return
 	
-
-	if Input.is_action_just_pressed("crouch"):
-		switch_state("crouching")
-		return
 	
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
 	direction = lerp(direction, (character.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), delta * lerp_speed)
