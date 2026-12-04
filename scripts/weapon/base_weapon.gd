@@ -1,12 +1,12 @@
 extends Resource
 class_name BaseWeapon
 
-enum weapon_type{
+enum WeaponType{
 	MELEE, RANGED, FARMING
 }
 
 @export var name: String
-@export var type: weapon_type
+@export var type: WeaponType
 @export var scene: PackedScene
 @export var damage := 1
 @export var attack_animation: StringName

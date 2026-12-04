@@ -15,10 +15,14 @@ func process(delta: float):
 	if Input.is_action_just_pressed("jump") and character.is_on_floor():
 		switch_state("jump")
 		return
-	if Input.is_action_just_pressed("interact"):
-		# ranged needs to be added her if added 
-		switch_state("melee")
-		return
+	if Input.is_action_just_pressed("interact_with_mouse"):
+		# change to attack state depeding on weapon equipped
+		if current_weapon.type == BaseWeapon.WeaponType.MELEE:
+			switch_state("melee")
+			return
+		elif current_weapon.type == BaseWeapon.WeaponType.RANGED:
+			switch_state("ranged")
+			return
 	
 
 	if Input.is_action_just_pressed("crouch"):

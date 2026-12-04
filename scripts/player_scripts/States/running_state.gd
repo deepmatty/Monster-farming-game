@@ -15,10 +15,14 @@ func process(delta: float):
 	if Input.is_action_just_pressed("jump") and character.is_on_floor():
 		switch_state("jump")
 		return
-	if Input.is_action_just_pressed("interact"):
-		# ranged needs to be added her if added 
-		switch_state("melee")
-		return
+	if Input.is_action_just_pressed("interact_with_mouse"):
+		# change to attack state depeding on weapon equipped
+		if current_weapon.type == BaseWeapon.WeaponType.MELEE:
+			switch_state("melee")
+			return
+		elif current_weapon.type == BaseWeapon.WeaponType.RANGED:
+			switch_state("ranged")
+			return
 
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
 	direction = lerp(direction, (character.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), delta * lerp_speed)

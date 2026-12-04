@@ -8,3 +8,4 @@ script = ExtResource("1_nshpv")
 name = "sword1"
 scene = ExtResource("1_8f42j")
 damage = 3
+attack_animation = &"Slice"

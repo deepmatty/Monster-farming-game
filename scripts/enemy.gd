@@ -1,10 +1,10 @@
 extends CharacterBody3D
 
-# TODO: check how attack() is called, 
 # TODO: changed so that enemies stop attacking once player is dying or dead
 
 signal health_changed(current: int, maximum: int)
 signal died
+
 
 @export var speed := 3.0
 @export var anim_speed := 1.0
@@ -14,6 +14,9 @@ signal died
 @export var turn_speed := 8.0
 @export var reaction_time := 0.2
 @export var anim_path: NodePath = ^"Skeleton_Warrior/AnimationPlayer"
+
+
+@onready var ranged_particles: Node3D = $RangedParticles
 @onready var agent: NavigationAgent3D = $NavigationAgent3D
 @onready var hitbox: Area3D = $Hitbox
 @onready var health := max_health
@@ -101,7 +104,25 @@ func attack() -> void:
 	for body in hitbox.get_overlapping_bodies():
 		if body.is_in_group("player") and body.has_method("take_hit"):
 			body.take_hit(damage)
+			
+func take_ranged_hit(patient_place: Vector3,amount := 1): # TODO: sparkles launched from here
+	if is_dead:
+		return
+	health = max(health - amount, 0)
+	health_changed.emit(health, max_health)
 	
+	# launch attack particles
+	if ranged_particles != null:
+		ranged_particles.launch(patient_place, global_position)
+	
+	if health == 0:
+		die()
+		return
+	is_hit = true
+	anim.play("warrior/Hit_A")
+	await anim.animation_finished
+	is_hit = false
+			
 func take_hit(amount := 1) -> void:
 	if is_dead:
 		return

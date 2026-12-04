@@ -6,6 +6,8 @@ const name: String = "dead"
 # TODO: add return to checkpoint
 func enter():
 	print("Enter Dead")
+	
 
 func exit():
 	pass
+	

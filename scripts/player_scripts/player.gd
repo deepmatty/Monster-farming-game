@@ -1,16 +1,19 @@
 extends CharacterBody3D
  
 const MOUSE_SENS = 0.2
-const FULL_HEATH := 3
+const FULL_HEATH := 300
 
 @onready var head: Node3D = $Head
 @onready var skeleton_3d: Skeleton3D = $Rig_Medium/Skeleton3D
 @onready var bone_head: int = skeleton_3d.find_bone("head")
 @onready var player_animation_tree: AnimationTree = $PlayerStateMachine
-@onready var player_base_anim: AnimationNodeStateMachinePlayback = player_animation_tree.get("parameters/BasicMovement/playback")
-@onready var player_inter_anim: AnimationNodeStateMachinePlayback = player_animation_tree.get("parameters/Fighting/playback")
-@onready var player_hitbox: Area3D = $Hitbox
+@onready var player_base_anim: AnimationNodeStateMachinePlayback = player_animation_tree.get("parameters/Movement/playback")
+@onready var player_hitbox: Area3D = $MeleeHitbox
+@onready var ranged_hitbox: Area3D = $RangedHitbox
 @onready var weapon: BoneAttachment3D = $Rig_Medium/Skeleton3D/Weapon
+@onready var ray: RayCast3D = $Head/PlayerCamera/InteractCast
+@onready var interactText: Label = get_node_or_null("/root/Main/UI/InteractionLabel")
+
 
 # States
 @export var states: Array[PlayerState] = []
@@ -19,7 +22,7 @@ var active_state: PlayerState = null
 
 # Weapon
 @export var weapons: Array[BaseWeapon] = [null, null, null]
-var current_weapon: BaseWeapon = weapons[0]
+var current_weapon: BaseWeapon 
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -39,6 +42,7 @@ func _input(event: InputEvent) -> void:
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	current_weapon = weapons[0]
 	for state in states:
 		state.character = self
 		state.head = head
@@ -47,9 +51,10 @@ func _ready() -> void:
 		state.current_health = FULL_HEATH
 		state.player_animation_tree = player_animation_tree
 		state.player_base_anim = player_base_anim
-		state.player_inter_anim = player_inter_anim
 		state.player_hitbox = player_hitbox
+		state.ranged_hitbox = ranged_hitbox
 		state_name_dict[state.name] = state
+		state.equip(current_weapon)
 	active_state = states[0]
 	active_state.enter()
 
@@ -57,6 +62,19 @@ func switch_state(state_name: String):
 	active_state = state_name_dict[state_name]
 
 func _physics_process(delta: float) -> void:
+	
+	if ray.is_colliding():
+		var target = ray.get_collider()
+		if target.has_method("interact"):
+			interactText.show()
+			if Input.is_action_just_pressed("interact_with_e"):
+				print("E pressed on: ", target)
+				target.interact()
+		else:
+			interactText.hide()
+	else:
+		interactText.hide()
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	if active_state.has_method("process"):
@@ -81,4 +99,5 @@ func equip(i: int):
 		child.queue_free()
 	if current_weapon and current_weapon.scene:
 		weapon.add_child(current_weapon.scene.instantiate())
-	active_state.equip(current_weapon)
+	for state in states:
+		state.equip(current_weapon)
