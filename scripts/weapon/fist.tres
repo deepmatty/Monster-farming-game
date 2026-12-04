@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="BaseWeapon" format=3 uid="uid://88kyxa5aun6x"]
+
+[ext_resource type="Script" uid="uid://dtqtu54fhms23" path="res://scripts/weapon/base_weapon.gd" id="1_w2pp6"]
+
+[resource]
+script = ExtResource("1_w2pp6")
+name = "fist"
+type = "melee"
+metadata/_custom_type_script = "uid://dtqtu54fhms23"

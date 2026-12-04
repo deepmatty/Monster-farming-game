@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bnwu3f31sxe2e"]
+
+[ext_resource type="Script" uid="uid://dd7t3l6ms2vhk" path="res://scripts/ui/components/sun_moon_clock_preview.gd" id="1_preview"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/day_night_sign.tscn" id="2_sign"]
+
+[node name="SunMoonClockPreview" type="Control" unique_id=1387058242]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_preview")
+
+[node name="Background" type="ColorRect" parent="." unique_id=943467543]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.05, 0.06, 0.08, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=2054062783]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer" unique_id=556665691]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="DayNightSign" parent="CenterContainer/VBox" unique_id=1171126462 instance=ExtResource("2_sign")]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="ToggleButton" type="Button" parent="CenterContainer/VBox" unique_id=1479221788]
+custom_minimum_size = Vector2(220, 52)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 20
+text = "Switch to Night"
