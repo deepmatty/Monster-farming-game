@@ -1,7 +1,6 @@
 extends PlayerState
 class_name RangedState
 const name: String = "ranged"
-# TODO: add flying particles to attack
 
 var hit_bodies: Array = []
 var elapsed := 0.0

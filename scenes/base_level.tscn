@@ -107,8 +107,8 @@ shader_parameter/cirrus_absorption = 2.0
 shader_parameter/cirrus_sky_tint_fade = 0.5
 shader_parameter/cirrus_size = 1.0
 shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
-shader_parameter/cirrus_position1 = Vector2(0.19600503, 0.19600503)
-shader_parameter/cirrus_position2 = Vector2(0.19600503, 0.19600503)
+shader_parameter/cirrus_position1 = Vector2(0.68113333, 0.68113333)
+shader_parameter/cirrus_position2 = Vector2(0.68113333, 0.68113333)
 shader_parameter/cirrus_texture = ExtResource("2_2jvb4")
 shader_parameter/cumulus_visible = true
 shader_parameter/cumulus_intensity = 0.6
@@ -118,7 +118,7 @@ shader_parameter/cumulus_absorption = 2.0
 shader_parameter/cumulus_noise_freq = 2.7
 shader_parameter/cumulus_sky_tint_fade = 0.0
 shader_parameter/cumulus_size = 0.5
-shader_parameter/cumulus_position = Vector2(0.97985625, 0.97985625)
+shader_parameter/cumulus_position = Vector2(3.405825, 3.405825)
 shader_parameter/cumulus_texture = ExtResource("3_kajfp")
 shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
 shader_parameter/cumulus_mie_intensity = 1.0
@@ -909,6 +909,7 @@ transform = Transform3D(-0.26064378, 0, 0.965435, 0, 1, 0, -0.965435, 0, -0.2606
 
 [node name="Minion" parent="." unique_id=1321458811 instance=ExtResource("4_oox4p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.942062, -0.05127491, 15.479015)
+speed = 4.0
 
 [node name="PauseMenu" parent="." unique_id=1154240082 instance=ExtResource("3_pause")]
 
