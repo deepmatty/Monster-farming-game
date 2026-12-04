@@ -1,22 +1,228 @@
 [gd_scene format=3 uid="uid://btgdic3rmeyrr"]
 
 [ext_resource type="PackedScene" uid="uid://re5mk6xroaxu" path="res://scenes/player.tscn" id="1_6tisa"]
+[ext_resource type="PackedScene" uid="uid://qjcegdr8wnov" path="res://assets/objects/nature/Bush_1_G_Color1.gltf" id="1_oe2xo"]
+[ext_resource type="Shader" uid="uid://cvd0x7lon1ur6" path="res://addons/sky_3d/shaders/SkyMaterial.gdshader" id="1_vawvo"]
 [ext_resource type="PackedScene" uid="uid://bhel8vb2s2ony" path="res://scenes/warrior.tscn" id="2_0n1tn"]
+[ext_resource type="Texture2D" uid="uid://cfqk60lpl5ljv" path="res://addons/sky_3d/assets/resources/SNoise.tres" id="2_2jvb4"]
 [ext_resource type="PackedScene" uid="uid://cgyvm54tnsxyk" path="res://scenes/ui.tscn" id="2_dbkse"]
+[ext_resource type="PackedScene" uid="uid://deujf4t6terhg" path="res://assets/objects/nature/Bush_1_E_Color1.gltf" id="2_dm0v0"]
+[ext_resource type="PackedScene" uid="uid://dslr6w7w7nv4c" path="res://assets/objects/buildings/building_home_A_blue.gltf" id="3_asrqv"]
+[ext_resource type="Texture2D" uid="uid://cecwdqjol0ckd" path="res://addons/sky_3d/assets/textures/noiseClouds.png" id="3_kajfp"]
 [ext_resource type="PackedScene" path="res://scenes/ui/screens/pause_menu/pause_menu.tscn" id="3_pause"]
+[ext_resource type="PackedScene" uid="uid://d4aldfyqs36m" path="res://assets/objects/nature/Bush_1_D_Color1.gltf" id="4_bs1cg"]
+[ext_resource type="Texture2D" uid="uid://2r8ylu6rg5dp" path="res://addons/sky_3d/assets/thirdparty/textures/moon/MoonMap.png" id="4_m2sog"]
 [ext_resource type="PackedScene" uid="uid://bno0hyiacta86" path="res://scenes/minion.tscn" id="4_oox4p"]
+[ext_resource type="PackedScene" uid="uid://blbgipxpupjo" path="res://assets/objects/nature/Bush_1_B_Color1.gltf" id="5_d2gm3"]
+[ext_resource type="Texture2D" uid="uid://djpfuyxkryegn" path="res://addons/sky_3d/assets/textures/noise.jpg" id="5_mmfka"]
+[ext_resource type="Texture2D" uid="uid://bm7dot7t7u1q4" path="res://addons/sky_3d/assets/thirdparty/textures/milkyway/StarField.jpg" id="6_kisg1"]
+[ext_resource type="Texture2D" uid="uid://c5wtl5brgjj8t" path="res://assets/texture/green_block_v4.png" id="6_kjyes"]
+[ext_resource type="Texture2D" uid="uid://c1vwcdcdvb74a" path="res://addons/sky_3d/assets/thirdparty/textures/milkyway/Milkyway.jpg" id="7_c7yt6"]
+[ext_resource type="PackedScene" uid="uid://cxowd6awekmtj" path="res://assets/objects/nature/Bush_1_A_Color1.gltf" id="7_kjyes"]
+[ext_resource type="Script" uid="uid://deo0gxkmk2ahd" path="res://addons/sky_3d/src/Sky3D.gd" id="8_q6skx"]
+[ext_resource type="PackedScene" uid="uid://ulixwjfxd7ff" path="res://assets/objects/nature/Grass_1_A_Color1.gltf" id="8_reqdo"]
+[ext_resource type="PackedScene" uid="uid://01okjua5hurk" path="res://assets/objects/nature/Grass_1_B_Color1.gltf" id="9_1pcxl"]
+[ext_resource type="Script" uid="uid://b4tkplvh7fq40" path="res://addons/sky_3d/src/SkyDome.gd" id="9_nfnvy"]
+[ext_resource type="Script" uid="uid://cjmkcj8hwm7ts" path="res://addons/sky_3d/src/TimeOfDay.gd" id="10_37q33"]
+[ext_resource type="PackedScene" uid="uid://cjxybvisgddnf" path="res://assets/objects/nature/Grass_1_C_Color1.gltf" id="10_t3veo"]
+[ext_resource type="PackedScene" uid="uid://8mngu7lrw2r4" path="res://assets/objects/other/medieval_street_lamp_-_lowpoly_-.glb" id="11_2jvb4"]
+[ext_resource type="PackedScene" uid="uid://c62b3dig3r23y" path="res://assets/objects/nature/Grass_1_D_Color1.gltf" id="11_6lkti"]
+[ext_resource type="PackedScene" uid="uid://c0yrjm2bckftu" path="res://assets/objects/nature/Tree_1_C_Color1.gltf" id="12_68pmt"]
+[ext_resource type="PackedScene" uid="uid://cu625lcbjw035" path="res://assets/objects/nature/Tree_Bare_1_A_Color1.gltf" id="13_43oql"]
+[ext_resource type="PackedScene" uid="uid://duchhj4tor456" path="res://assets/objects/nature/Tree_2_E_Color1.gltf" id="14_gmp5k"]
+[ext_resource type="PackedScene" uid="uid://dq3ruykoriucn" path="res://assets/objects/nature/Tree_2_D_Color1.gltf" id="15_sd853"]
+[ext_resource type="PackedScene" uid="uid://bpck6vbmtgdj3" path="res://assets/objects/nature/Grass_1_A_Singlesided_Color1.gltf" id="16_f78dc"]
+[ext_resource type="PackedScene" uid="uid://dejldqpgpn07t" path="res://assets/objects/nature/Tree_2_C_Color1.gltf" id="17_id78t"]
+[ext_resource type="PackedScene" uid="uid://drgi7w0egevq2" path="res://assets/objects/nature/Tree_2_A_Color1.gltf" id="18_n074y"]
+[ext_resource type="PackedScene" uid="uid://budjx8ywtrtw8" path="res://assets/objects/nature/Rock_3_H_Color1.gltf" id="22_d2gm3"]
+[ext_resource type="PackedScene" uid="uid://dvtq2jrw0135u" path="res://assets/objects/farming/Wooden Fence Corner.glb" id="22_reqdo"]
+[ext_resource type="PackedScene" uid="uid://clywq014oksj2" path="res://assets/objects/farming/Wooden Fence Straight.glb" id="23_1pcxl"]
+[ext_resource type="PackedScene" uid="uid://cswrqs3pfpny4" path="res://assets/objects/nature/Rock_3_I_Color1.gltf" id="23_bcnlg"]
+[ext_resource type="PackedScene" uid="uid://ur6moa0kteg4" path="res://assets/objects/farming/Irrigated Soil Patch.glb" id="24_t3veo"]
+[ext_resource type="PackedScene" uid="uid://bcaje5itsxtr1" path="res://assets/objects/nature/Rock_3_K_Color1.gltf" id="27_f78dc"]
+[ext_resource type="PackedScene" uid="uid://myw56a7jfd4t" path="res://assets/objects/nature/Rock_3_L_Color1.gltf" id="28_id78t"]
+[ext_resource type="PackedScene" uid="uid://cy1tyu2le6um3" path="res://assets/objects/nature/Rock_3_M_Color1.gltf" id="29_n074y"]
+[ext_resource type="PackedScene" uid="uid://bbwf346bm0jca" path="res://assets/objects/nature/Rock_3_A_Color1.gltf" id="30_gaq52"]
+[ext_resource type="PackedScene" uid="uid://cxm0jswfkto2r" path="res://assets/objects/nature/Rock_3_B_Color1.gltf" id="31_4ro8m"]
+[ext_resource type="PackedScene" uid="uid://cvmdncqfvt4rm" path="res://assets/objects/nature/Rock_3_C_Color1.gltf" id="32_uff58"]
+[ext_resource type="PackedScene" uid="uid://b2vu43ty036al" path="res://assets/objects/nature/Rock_3_E_Color1.gltf" id="33_tpa4b"]
+[ext_resource type="PackedScene" uid="uid://dgkja25s0so5i" path="res://assets/objects/nature/Rock_3_F_Color1.gltf" id="34_fs8dc"]
+[ext_resource type="PackedScene" uid="uid://bbwmko4vtsfm" path="res://assets/objects/nature/Rock_3_G_Color1.gltf" id="35_kckmn"]
+[ext_resource type="PackedScene" uid="uid://c80dv5qrw477y" path="res://assets/objects/other/Lantern by Kay Lousberg - CtHBJ1ufeW.glb" id="41_mmfka"]
+[ext_resource type="PackedScene" uid="uid://bsm0nvksw4vwo" path="res://assets/objects/other/Hanging Lantern by Kay Lousberg - 3jzk3YShv1.glb" id="42_kisg1"]
+[ext_resource type="PackedScene" uid="uid://j4mef8xudb8t" path="res://assets/objects/other/low_poly_well.glb" id="43_c7yt6"]
+[ext_resource type="PackedScene" uid="uid://cpaglauyh7ay4" path="res://scenes/light_switch.tscn" id="49_kisg1"]
+[ext_resource type="Script" uid="uid://22ney5lgh8v6" path="res://scripts/day_night.gd" id="52_nfnvy"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6tisa"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s3nqp"]
+shader = ExtResource("1_vawvo")
+shader_parameter/sky_visible = true
+shader_parameter/color_correction = Vector2(0, 2.03)
+shader_parameter/ground_color = Color(0.3, 0.3, 0.3, 1)
+shader_parameter/horizon_offset = 0.0
+shader_parameter/atm_darkness = 0.5
+shader_parameter/atm_sun_intensity = 18.0
+shader_parameter/atm_day_tint = Color(0.807843, 0.909804, 1, 1)
+shader_parameter/atm_horizon_light_tint = Color(0.980392, 0.635294, 0.462745, 1)
+shader_parameter/atm_night_tint = Color(0.1476208, 0.1750856, 0.21971491, 0.875428)
+shader_parameter/atm_level_params = Vector3(1, 0, 0)
+shader_parameter/atm_thickness = 0.7
+shader_parameter/atm_beta_ray = Vector3(5.804544e-06, 1.3562913e-05, 3.311258e-05)
+shader_parameter/atm_beta_mie = Vector3(3.038e-08, 3.038e-08, 3.038e-08)
+shader_parameter/sun_light_color = Color(0.98, 0.523, 0.294, 1)
+shader_parameter/sun_disk_color = Color(0.996094, 0.541334, 0.140076, 1)
+shader_parameter/sun_disk_intensity = 30.0
+shader_parameter/sun_disk_size = 0.02
+shader_parameter/atm_sun_mie_tint = Color(1, 1, 1, 1)
+shader_parameter/atm_sun_mie_intensity = 1.0
+shader_parameter/atm_sun_partial_mie_phase = Vector3(0.36, 1.64, 1.6)
+shader_parameter/moon_color = Color(1, 1, 1, 1)
+shader_parameter/moon_texture = ExtResource("4_m2sog")
+shader_parameter/moon_texture_alignment = Vector3(7, 1.4, 4.8)
+shader_parameter/moon_texture_flip_u = false
+shader_parameter/moon_texture_flip_v = false
+shader_parameter/moon_size = 0.07
+shader_parameter/atm_moon_mie_tint = Color(0.137255, 0.184314, 0.292196, 1)
+shader_parameter/atm_moon_mie_intensity = 0.6127996063232422
+shader_parameter/atm_moon_partial_mie_phase = Vector3(0.36, 1.64, 1.6)
+shader_parameter/starmap_color = Color(0.709804, 0.709804, 0.709804, 0.854902)
+shader_parameter/starmap_texture = ExtResource("7_c7yt6")
+shader_parameter/starmap_flip_u = false
+shader_parameter/starmap_flip_v = false
+shader_parameter/starmap_alignment = Vector3(2.68288, -0.25891, 0.40101)
+shader_parameter/star_rotation_offset = 9.38899
+shader_parameter/star_rotation = -13.364190041022114
+shader_parameter/star_tilt = -1.2915436464758039
+shader_parameter/star_field_color = Color(1, 1, 1, 1)
+shader_parameter/star_field_texture = ExtResource("6_kisg1")
+shader_parameter/star_scintillation = 0.75
+shader_parameter/star_scintillation_speed = 0.01
+shader_parameter/noise_tex = ExtResource("5_mmfka")
+shader_parameter/clouds_night_color = Color(0.090196, 0.094118, 0.129412, 1)
+shader_parameter/cirrus_visible = true
+shader_parameter/cirrus_intensity = 2.0
+shader_parameter/cirrus_coverage = 0.5
+shader_parameter/cirrus_thickness = 1.7
+shader_parameter/cirrus_absorption = 2.0
+shader_parameter/cirrus_sky_tint_fade = 0.5
+shader_parameter/cirrus_size = 1.0
+shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
+shader_parameter/cirrus_position1 = Vector2(0.19600503, 0.19600503)
+shader_parameter/cirrus_position2 = Vector2(0.19600503, 0.19600503)
+shader_parameter/cirrus_texture = ExtResource("2_2jvb4")
+shader_parameter/cumulus_visible = true
+shader_parameter/cumulus_intensity = 0.6
+shader_parameter/cumulus_coverage = 0.55
+shader_parameter/cumulus_thickness = 0.0243
+shader_parameter/cumulus_absorption = 2.0
+shader_parameter/cumulus_noise_freq = 2.7
+shader_parameter/cumulus_sky_tint_fade = 0.0
+shader_parameter/cumulus_size = 0.5
+shader_parameter/cumulus_position = Vector2(0.97985625, 0.97985625)
+shader_parameter/cumulus_texture = ExtResource("3_kajfp")
+shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
+shader_parameter/cumulus_mie_intensity = 1.0
+shader_parameter/show_azimuthal_grid = false
+shader_parameter/azimuthal_grid_color = Color(0.87058824, 0.72156864, 0.5294118, 1)
+shader_parameter/azimuthal_grid_rotation_offset = 0.03
+shader_parameter/show_equatorial_grid = false
+shader_parameter/equatorial_grid_color = Color(0, 0.75, 1, 1)
+shader_parameter/equatorial_grid_rotation_offset = 0.03
+shader_parameter/moon_matrix = Basis(0.09071771, 0.95729804, 0.27450082, -0.32511237, 0.28900394, -0.9004325, -0.9413141, -0.0075584417, 0.33744726)
 
-[sub_resource type="Sky" id="Sky_dbkse"]
-sky_material = SubResource("ProceduralSkyMaterial_6tisa")
+[sub_resource type="Sky" id="Sky_jdoni"]
+sky_material = SubResource("ShaderMaterial_s3nqp")
 
-[sub_resource type="Environment" id="Environment_0n1tn"]
+[sub_resource type="Environment" id="Environment_cokyc"]
 background_mode = 2
-sky = SubResource("Sky_dbkse")
-glow_enabled = true
+sky = SubResource("Sky_jdoni")
+ambient_light_source = 3
+ambient_light_color = Color(0.235156, 0.27890667, 0.35, 1)
+ambient_light_sky_contribution = 0.68
+ambient_light_energy = 1.775
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_white = 6.0
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_311c0"]
+exposure_multiplier = 2.0
+auto_exposure_scale = 0.08
+
+[sub_resource type="GDScript" id="GDScript_c7yt6"]
+script/source = "extends Node3D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x6l22"]
+emission_enabled = true
+emission = Color(0.6846049, 0.6414242, 1.92523e-07, 1)
+emission_energy_multiplier = 1.35
+
+[sub_resource type="QuadMesh" id="QuadMesh_o4mcu"]
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_oox4p"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"distant_normal_scale": null,
+&"flat_terrain_normals": null,
+&"general_uniforms": null,
+&"mipmap_bias": null,
+&"mipmaps": null,
+&"private": null
+}
+world_background = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k2uud"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+metadata/terrain3d_generated_material = true
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_3aqo6"]
+generated_type = 1
+height_offset = 0.5
+density = 10.0
+material_override = SubResource("StandardMaterial3D_k2uud")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Image" id="Image_37q33"]
+data = {
+"data": PackedByteArray(255, 0, 72, 146, 36, 73, 146, 36, 255, 123, 0, 0, 84, 85, 85, 85),
+"format": "DXT5 RGBA8",
+"height": 1,
+"mipmaps": false,
+"width": 1
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_68pmt"]
+image = SubResource("Image_37q33")
+
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_43oql"]
+name = "green_block_v4"
+albedo_texture = ExtResource("6_kjyes")
+normal_texture = SubResource("ImageTexture_68pmt")
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_fal5o"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_3aqo6")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_43oql")])
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_ac0y4"]
 vertices = PackedVector3Array(-39.566, 0.5, -10.612999, -0.06600189, 0.5, -10.612999, -0.06600189, 0.5, -12.362999, -0.3160019, 0.5, -60.113, -39.566, 0.5, -60.113, 2.683998, 0.5, -8.862999, 2.933998, 0.5, -8.862999, 2.933998, 0.5, -9.612999, 2.433998, 0.5, -9.862999, 10.683998, 0.5, -12.862999, 10.933998, 0.5, -12.362999, 11.183998, 0.5, -60.113, 3.683998, 0.5, -9.862999, 3.933998, 0.5, -12.862999, 1.6839981, 0.5, -12.612999, 1.6839981, 0.5, -9.862999, 0.18399811, 0.5, -12.862999, 10.933998, 0.5, -10.612999, 59.434, 0.5, -10.612999, 59.434, 0.5, -60.113, 3.183998, 0.5, -7.862999, 2.433998, 0.5, -7.862999, 1.6839981, 0.5, -0.86299896, 9.183998, 0.5, -0.86299896, 9.183998, 0.5, -11.112999, 5.183998, 0.5, -7.862999, 5.433998, 0.5, -11.112999, 1.6839981, 0.5, -7.862999, -39.566, 0.5, -1.362999, -0.06600189, 0.5, -1.362999, 10.933998, 0.5, -1.362999, 59.434, 0.5, -1.362999, 2.183998, 0.5, 38.887, 2.183998, 0.5, 0.88700104, -0.06600189, 0.5, 0.63700104, -39.566, 0.5, 38.887, 10.683998, 0.5, 0.88700104, 8.683998, 0.5, 0.88700104, 8.683998, 0.5, 38.887, 59.434, 0.5, 38.887)
@@ -27,26 +233,581 @@ agent_radius = 1.0
 
 [node name="Enviroment" type="Node3D" parent="." unique_id=49560627]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Enviroment" unique_id=2048547163]
-environment = SubResource("Environment_0n1tn")
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="Enviroment" unique_id=320496076]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+visible = false
 shadow_enabled = true
+
+[node name="DayNightController" type="Node" parent="Enviroment" unique_id=440809274 node_paths=PackedStringArray("sky_3d", "night_light", "sky_dome")]
+script = ExtResource("52_nfnvy")
+sky_3d = NodePath("../Sky3D")
+night_light = NodePath("../NightLight")
+sky_dome = NodePath("../Sky3D/SkyDome")
+
+[node name="Sky3D" type="WorldEnvironment" parent="Enviroment" unique_id=439963501]
+environment = SubResource("Environment_cokyc")
+camera_attributes = SubResource("CameraAttributesPractical_311c0")
+script = ExtResource("8_q6skx")
+editor_time_enabled = false
+game_time_enabled = false
+current_time = 20.0
+minutes_per_day = 200.0
+update_interval = 10.0
+camera_exposure = 2.0
+skydome_energy = 2.03
+sun_energy = 1.24
+sun_shadow_opacity = 0.255
+sky_contribution = 0.68
+ambient_energy = 1.775
+auto_exposure_scale = 0.08
+wind_direction = 2.35619451204804
+metadata/_custom_type_script = "uid://deo0gxkmk2ahd"
+
+[node name="SunLight" type="DirectionalLight3D" parent="Enviroment/Sky3D" unique_id=1269478832]
+transform = Transform3D(0.29179636, -0.5503856, -0.7822599, 0, 0.8178524, -0.575428, 0.9564804, 0.16790779, 0.23864639, -0.7822599, -0.575428, 0.23864639)
+light_color = Color(0.98, 0.523, 0.294, 1)
+light_energy = 0.0
+shadow_opacity = 0.255
+
+[node name="MoonLight" type="DirectionalLight3D" parent="Enviroment/Sky3D" unique_id=168743455]
+transform = Transform3D(0, -0.33753186, -0.94131416, 0.99974924, 0.021079088, -0.007558437, 0.022393255, -0.9410781, 0.33744723, -0.9413141, -0.0075584366, 0.3374472)
+light_color = Color(0.572549, 0.776471, 0.956863, 1)
+light_energy = 0.0
+
+[node name="SkyDome" type="Node" parent="Enviroment/Sky3D" unique_id=1557890903]
+script = ExtResource("9_nfnvy")
+exposure = 2.03
+sun_azimuth = -4.4162846
+sun_altitude = -2.1839237
+sun_light_energy = 1.24
+moon_azimuth = -4.368175
+moon_altitude = -1.5783548
+fog_density = 0.0
+fog_start = 2.0
+fog_end = 15.0
+fog_falloff = 5.48
+fog_rayleigh_depth = 0.12325397
+fog_mie_depth = 1e-05
+wind_direction = 2.35619451204804
+
+[node name="TimeOfDay" type="Node" parent="Enviroment/Sky3D" unique_id=30662976]
+script = ExtResource("10_37q33")
+editor_time_enabled = false
+game_time_enabled = false
+dome_path = NodePath("../SkyDome")
+minutes_per_day = 200.0
+update_interval = 10.0
+current_time = 20.0
+day = 2
+
+[node name="NightLight" type="Node3D" parent="Enviroment" unique_id=1764669865]
+script = SubResource("GDScript_c7yt6")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=203469065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51972437, 4.9468746, -2.3042407)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1719026391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.622992, 4.2627974, -0.6457095)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D16" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1959125140]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.987973, 4.092394, -1.155598)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D15" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=473128503]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.065828, 4.098622, -0.941939)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=78942684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5830536, 4.6765504, -0.8260772)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D14" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1021035774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.3304625, 4.629947, -1.2739593)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D13" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=858907447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8600864, 4.6109133, -1.140829)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D10" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1506417453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.138395, 0.27817392, -0.6636932)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D11" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1140812254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.519413, 0.15933537, -0.5020704)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D18" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1528737533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.767454, 4.6842823, 11.247866)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D19" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1901017884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.0661, 4.6842823, 10.848628)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D20" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=155500814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.620932, 4.6215777, 10.540175)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D12" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1025224436]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.787245, 0.110396385, -0.8093888)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=319618493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.464196, 1.758446, 30.864134)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D9" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=230333850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.878593, 3.732422, 22.87027)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D17" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1795173168]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.716955, 3.740093, 23.431042)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=1657032574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1860795, 1.7592878, -4.7324314)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=855119232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1860795, 1.7592878, -6.78489)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=775082689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5772195, 1.7592878, -6.78489)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="Enviroment/NightLight" unique_id=131606428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5772195, 1.7592878, -4.8797283)
+light_color = Color(1, 0.79607844, 0.45882353, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Enviroment/NightLight" unique_id=599713900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5292262, 5.0531673, -2.5136302)
+material_override = SubResource("StandardMaterial3D_x6l22")
+mesh = SubResource("QuadMesh_o4mcu")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Enviroment/NightLight" unique_id=1721903535]
+transform = Transform3D(-0.018997569, 0, 1.1337931, 0, 1.1339524, 0, -1.1337931, 0, -0.018997569, 3.2776585, 1.7829443, -4.7435617)
+material_override = SubResource("StandardMaterial3D_x6l22")
+mesh = SubResource("QuadMesh_o4mcu")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Enviroment/NightLight" unique_id=449682937]
+transform = Transform3D(0.0034894217, 0, -1.133947, 0, 1.1339524, 0, 1.133947, 0, 0.0034894217, -2.1545308, 1.7829443, -4.7435617)
+material_override = SubResource("StandardMaterial3D_x6l22")
+mesh = SubResource("QuadMesh_o4mcu")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Enviroment/NightLight" unique_id=1549312016]
+transform = Transform3D(0.0034894217, 0, -1.133947, 0, 1.1339524, 0, 1.133947, 0, 0.0034894217, -2.1545308, 1.7829443, -6.7670803)
+material_override = SubResource("StandardMaterial3D_x6l22")
+mesh = SubResource("QuadMesh_o4mcu")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Enviroment/NightLight" unique_id=1736719009]
+transform = Transform3D(-0.018997569, 0, 1.1337931, 0, 1.1339524, 0, -1.1337931, 0, -0.018997569, 3.26251, 1.7829443, -6.7952237)
+material_override = SubResource("StandardMaterial3D_x6l22")
+mesh = SubResource("QuadMesh_o4mcu")
+
+[node name="Stage" type="Node3D" parent="." unique_id=1422937909]
+
+[node name="Scenery_behind_house" type="Node3D" parent="Stage" unique_id=2096672901]
+
+[node name="Bush_1_G_Color12" parent="Stage/Scenery_behind_house" unique_id=1706060766 instance=ExtResource("1_oe2xo")]
+transform = Transform3D(0.20142184, 0, -0.9795046, 0, 1, 0, 0.9795046, 0, 0.20142184, -3.1232095, -0.086007014, -7.819646)
+
+[node name="Bush_1_G_Color13" parent="Stage/Scenery_behind_house" unique_id=251927063 instance=ExtResource("1_oe2xo")]
+transform = Transform3D(-0.5088442, 0, -0.8608587, 0, 1, 0, 0.8608587, 0, -0.5088442, -10.700158, -0.086007014, -4.9748545)
+
+[node name="Bush_1_E_Color12" parent="Stage/Scenery_behind_house" unique_id=1908399468 instance=ExtResource("2_dm0v0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4746704, 0.01235649, -10.781683)
+
+[node name="Bush_1_D_Color12" parent="Stage/Scenery_behind_house" unique_id=449349067 instance=ExtResource("4_bs1cg")]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 4.2854986, -0.54751, -1.2678856)
+
+[node name="Bush_1_B_Color12" parent="Stage/Scenery_behind_house" unique_id=1282753342 instance=ExtResource("5_d2gm3")]
+transform = Transform3D(1.778, 0, 0, 0, 1.778, 0, 0, 0, 1.778, 3.9161239, -0.37516895, -3.1994205)
+
+[node name="Bush_1_A_Color12" parent="Stage/Scenery_behind_house" unique_id=211399355 instance=ExtResource("7_kjyes")]
+transform = Transform3D(6.3320494, 0, 0, 0, 6.3320494, 0, 0, 0, 6.3320494, -3.663052, 0.0029310714, -2.62423)
+
+[node name="Grass_1_A_Color12" parent="Stage/Scenery_behind_house" unique_id=1593375936 instance=ExtResource("8_reqdo")]
+transform = Transform3D(0.88159746, -0.26892522, -0.38789833, 0.40056545, 0.8609732, 0.31348443, 0.24966621, -0.43174577, 0.86675394, -3.429521, 0.02, -3.328335)
+
+[node name="Grass_1_B_Color12" parent="Stage/Scenery_behind_house" unique_id=1417736606 instance=ExtResource("9_1pcxl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0869331, -0.04988434, -1.6671515)
+
+[node name="Grass_1_C_Color12" parent="Stage/Scenery_behind_house" unique_id=1132629877 instance=ExtResource("10_t3veo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6864991, 0.037075885, -10.189672)
+
+[node name="Grass_1_D_Color13" parent="Stage/Scenery_behind_house" unique_id=1120014383 instance=ExtResource("11_6lkti")]
+transform = Transform3D(0.68861306, 0, -0.725129, 0, 1, 0, 0.725129, 0, 0.68861306, 3.04635, 0.042170703, -10.078967)
+
+[node name="Grass_1_D_Color12" parent="Stage/Scenery_behind_house" unique_id=1768030346 instance=ExtResource("11_6lkti")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.459006, 0.042170227, -6.1263185)
+
+[node name="Tree_1_C_Color12" parent="Stage/Scenery_behind_house" unique_id=81400175 instance=ExtResource("12_68pmt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.894496, 0.39232022, -15.276585)
+
+[node name="Tree_Bare_1_A_Color12" parent="Stage/Scenery_behind_house" unique_id=2113679316 instance=ExtResource("13_43oql")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.0629997, 0.261318, -12.810266)
+
+[node name="Tree_2_E_Color12" parent="Stage/Scenery_behind_house" unique_id=1096048500 instance=ExtResource("14_gmp5k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.264721, -0.03631413, -10.267754)
+
+[node name="street lamp" parent="Stage/Scenery_behind_house" unique_id=967662452 instance=ExtResource("11_2jvb4")]
+transform = Transform3D(0.34312528, 0, -0.72066, 0, 0.79817635, 0, 0.72066, 0, 0.34312528, -5.2890563, -0.053852558, -2.6307447)
+
+[node name="street lamp2" parent="Stage/Scenery_behind_house" unique_id=1914256617 instance=ExtResource("11_2jvb4")]
+transform = Transform3D(0.76437324, 0, -0.22982454, 0, 0.7981764, 0, 0.22982454, 0, 0.76437324, -24.113716, 0, 10.311429)
+
+[node name="street lamp3" parent="Stage/Scenery_behind_house" unique_id=1100745766 instance=ExtResource("11_2jvb4")]
+transform = Transform3D(-0.18379632, 0, -0.7767268, 0, 0.7981763, 0, 0.7767268, 0, -0.18379632, 5.8808217, -0.5589019, -2.5711927)
+
+[node name="street lamp4" parent="Stage/Scenery_behind_house" unique_id=1639224698 instance=ExtResource("11_2jvb4")]
+transform = Transform3D(-0.673264, 0, -0.4287203, 0, 0.7981764, 0, 0.4287203, 0, -0.673264, 11.475199, -0.94031584, 22.389256)
+
+[node name="house" parent="Stage" unique_id=479030851 instance=ExtResource("3_asrqv")]
+transform = Transform3D(10.16382, 0, 0, 0, 10.16382, 0, 0, 0, 10.16382, 0.5592146, -0.29404792, -5.8068275)
+
+[node name="Floor" type="CSGBox3D" parent="Stage" unique_id=958774271]
+
+[node name="Nature" type="Node3D" parent="Stage" unique_id=556042133]
+transform = Transform3D(6.3320494, 0, 0, 0, 6.3320494, 0, 0, 0, 6.3320494, -28.61647, 0.0029310714, 13.739838)
+
+[node name="Bush_1_A_Color13" parent="Stage/Nature" unique_id=244393842 instance=ExtResource("7_kjyes")]
+
+[node name="Grass_1_D_Color15" parent="Stage/Nature" unique_id=1919632941 instance=ExtResource("11_6lkti")]
+transform = Transform3D(0.15571715, -0.026325487, 0, 0.02632144, 0.1556932, -0.0027694232, 0.00046164703, 0.002730675, 0.15790246, 7.1748867, -0.08658432, 2.0586967)
+
+[node name="Grass_1_D_Color16" parent="Stage/Nature" unique_id=219640080 instance=ExtResource("11_6lkti")]
+transform = Transform3D(0.15571715, -0.026325487, 0, 0.026325487, 0.15571715, 0, 0, 0, 0.15792675, 7.290182, 0.0110912705, 1.5731192)
+
+[node name="Grass_1_B_Color13" parent="Stage/Nature" unique_id=431087805 instance=ExtResource("9_1pcxl")]
+transform = Transform3D(0.15792675, 2.353292e-09, 0, 0, 0.15792675, -4.706584e-09, 0, 4.706584e-09, 0.15792675, 4.852331, -0.03133089, -2.4926753)
+
+[node name="Tree_2_D_Color12" parent="Stage/Nature" unique_id=393527270 instance=ExtResource("15_sd853")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 3.1362803, 0.031929184, -3.816504)
+
+[node name="Grass_1_A_Singlesided_Color12" parent="Stage/Nature" unique_id=461214808 instance=ExtResource("16_f78dc")]
+transform = Transform3D(-0.14093305, 0, -0.07126525, -0.026862092, 0.14627828, 0.05312205, 0.06600881, 0.05952751, -0.13053802, 3.9998956, 0.0026956592, -3.1771307)
+
+[node name="Tree_2_C_Color13" parent="Stage/Nature" unique_id=1521755060 instance=ExtResource("17_id78t")]
+transform = Transform3D(-0.11669139, 0, -0.106414296, 0, 0.15792675, 0, 0.106414296, 0, -0.11669139, -2.106032, -0.0004631958, 3.5741959)
+
+[node name="Tree_2_C_Color15" parent="Stage/Nature" unique_id=1810905778 instance=ExtResource("17_id78t")]
+transform = Transform3D(-0.103944, 0, 0.118897036, 0, 0.15792675, 0, -0.118897036, 0, -0.103944, -3.7401838, -0.00046274398, -0.17019463)
+
+[node name="Tree_2_C_Color14" parent="Stage/Nature" unique_id=23032208 instance=ExtResource("17_id78t")]
+transform = Transform3D(0.048653018, 0, -0.15024567, 0, 0.15792675, 0, 0.15024567, 0, 0.048653018, -0.5270915, -0.0004628946, -0.23436022)
+
+[node name="Tree_2_C_Color16" parent="Stage/Nature" unique_id=2087220562 instance=ExtResource("17_id78t")]
+transform = Transform3D(0.08412792, 0, -0.13365395, 0, 0.15792675, 0, 0.13365395, 0, 0.08412792, 4.0489664, -0.0004628946, 5.964206)
+
+[node name="Tree_1_C_Color13" parent="Stage/Nature" unique_id=214345823 instance=ExtResource("12_68pmt")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 3.2845266, 0.00033590684, 2.7960982)
+
+[node name="Tree_1_C_Color18" parent="Stage/Nature" unique_id=1606181419 instance=ExtResource("12_68pmt")]
+transform = Transform3D(-0.056040645, 0, 0.14764926, 0, 0.15792672, 0, -0.14764926, 0, -0.056040645, 2.0403593, -0.022098197, 1.0494299)
+
+[node name="Tree_2_C_Color12" parent="Stage/Nature" unique_id=1760091108 instance=ExtResource("17_id78t")]
+transform = Transform3D(0.06507661, 0.012729512, 0.14333126, -0.005262552, 0.15741289, -0.011590771, -0.14379916, 0, 0.06528905, -2.0156975, 0.37972307, -0.15271258)
+
+[node name="Tree_2_A_Color12" parent="Stage/Nature" unique_id=813417571 instance=ExtResource("18_n074y")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, -0.89951944, -0.0004631958, 2.901166)
+
+[node name="Tree_1_C_Color14" parent="Stage/Nature" unique_id=580685585 instance=ExtResource("12_68pmt")]
+transform = Transform3D(0.14843592, 0, -0.05392252, 0, 0.15792675, 0, 0.05392252, 0, 0.14843592, -1.5940595, -0.0004628946, 1.6181376)
+
+[node name="Tree_1_C_Color16" parent="Stage/Nature" unique_id=1133344459 instance=ExtResource("12_68pmt")]
+transform = Transform3D(-0.050641052, 0, -0.14958724, 0, 0.15792674, 0, 0.14958724, 0, -0.050641052, 5.387822, -0.00046168966, 7.1742463)
+
+[node name="Tree_1_C_Color17" parent="Stage/Nature" unique_id=2086134978 instance=ExtResource("12_68pmt")]
+transform = Transform3D(0.14843592, 0, -0.05392252, 0, 0.15792675, 0, 0.05392252, 0, 0.14843592, 4.759656, -0.0004628946, 9.785614)
+
+[node name="Tree_1_C_Color20" parent="Stage/Nature" unique_id=917232927 instance=ExtResource("12_68pmt")]
+transform = Transform3D(0.14843592, 0, -0.05392252, 0, 0.15792675, 0, 0.05392252, 0, 0.14843592, 0.18590069, 0.058778618, 11.21302)
+
+[node name="Tree_1_C_Color15" parent="Stage/Nature" unique_id=1501211514 instance=ExtResource("12_68pmt")]
+transform = Transform3D(0.14843592, 0, -0.05392252, 0, 0.15792675, 0, 0.05392252, 0, 0.14843592, 9.015268, -0.0004628946, 8.417595)
+
+[node name="Rock_3_H_Color12" parent="Stage/Nature" unique_id=676828187 instance=ExtResource("22_d2gm3")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, -0.3743329, 0.15369757, -0.6351497)
+
+[node name="Rock_3_I_Color12" parent="Stage/Nature" unique_id=266500189 instance=ExtResource("23_bcnlg")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 4.2057123, 0.0872494, -4.2374067)
+
+[node name="Rock_3_K_Color12" parent="Stage/Nature" unique_id=1671136885 instance=ExtResource("27_f78dc")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 6.244215, -0.03446499, -2.3322134)
+
+[node name="Rock_3_L_Color12" parent="Stage/Nature" unique_id=403984929 instance=ExtResource("28_id78t")]
+transform = Transform3D(-0.04647047, 0, -0.15093493, 0, 0.15792675, 0, 0.15093493, 0, -0.04647047, 6.4194794, 0.010057996, -2.0393932)
+
+[node name="Rock_3_L_Color13" parent="Stage/Nature" unique_id=556595313 instance=ExtResource("28_id78t")]
+transform = Transform3D(-0.04647047, 0, -0.15093493, 0, 0.15792675, 0, 0.15093493, 0, -0.04647047, 2.7825046, 0.010057996, -3.7004337)
+
+[node name="Rock_3_M_Color12" parent="Stage/Nature" unique_id=759938192 instance=ExtResource("29_n074y")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 7.6813564, 0.19908033, 1.5775707)
+
+[node name="Rock_3_M_Color13" parent="Stage/Nature" unique_id=185368173 instance=ExtResource("29_n074y")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 0.0505805, 0.19908033, -0.8271663)
+
+[node name="Rock_3_A_Color12" parent="Stage/Nature" unique_id=162839393 instance=ExtResource("30_gaq52")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 7.4745994, 0.073020846, 1.8176484)
+
+[node name="Rock_3_B_Color12" parent="Stage/Nature" unique_id=1625379798 instance=ExtResource("31_4ro8m")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 7.51224, 0.08263829, 1.2948055)
+
+[node name="Rock_3_C_Color12" parent="Stage/Nature" unique_id=560436243 instance=ExtResource("32_uff58")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 7.622402, 0.11458087, 1.8696847)
+
+[node name="Rock_3_E_Color12" parent="Stage/Nature" unique_id=588807152 instance=ExtResource("33_tpa4b")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 7.0584073, -0.01669369, 1.9003391)
+
+[node name="Rock_3_F_Color12" parent="Stage/Nature" unique_id=341616362 instance=ExtResource("34_fs8dc")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 7.898221, 0.09239513, 2.5468702)
+
+[node name="Rock_3_G_Color12" parent="Stage/Nature" unique_id=1834266632 instance=ExtResource("35_kckmn")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 7.186118, 0.00074942736, 2.8010082)
+
+[node name="Rock_3_H_Color13" parent="Stage/Nature" unique_id=1637628637 instance=ExtResource("22_d2gm3")]
+transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 6.84622, 0.01604655, 2.9328942)
+
+[node name="Terrain3D" type="Terrain3D" parent="Stage" unique_id=918798324]
+data_directory = "res://assets/terrain"
+material = SubResource("Terrain3DMaterial_oox4p")
+assets = SubResource("Terrain3DAssets_fal5o")
+displacement_sharpness = 0.5
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="lantern" parent="Stage" unique_id=1422414157 instance=ExtResource("41_mmfka")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.471013, -0.15019381, -0.79673004)
+
+[node name="hanging lantern" parent="Stage" unique_id=15750407 instance=ExtResource("42_kisg1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4910197, 2.8706293, 31.426523)
+
+[node name="Grass_1_D_Color14" parent="Stage" unique_id=1539296576 instance=ExtResource("11_6lkti")]
+transform = Transform3D(0.98600864, -0.16669428, 0, 0.16669428, 0.98600864, 0, 0, 0, 1, 12.766319, -0.7200807, 18.797903)
+
+[node name="Water well" parent="Stage" unique_id=1998043172 instance=ExtResource("43_c7yt6")]
+transform = Transform3D(0.096440814, 0.00796206, 0.13870357, -0.008913322, 0.16885284, -0.0034952832, -0.13864572, -0.0053169373, 0.096705765, 9.8716755, -0.5473802, 25.715126)
+
+[node name="Fence" type="Node3D" parent="Stage" unique_id=58955307]
+transform = Transform3D(0.999549, 0, 0.03003005, 0, 1, 0, -0.03003005, 0, 0.999549, 1.0162439, 0, -0.38739276)
+
+[node name="Wooden Fence Corner2" parent="Stage/Fence" unique_id=1939947228 instance=ExtResource("22_reqdo")]
+transform = Transform3D(0.9595613, 0, -0.28150007, 0, 1, 0, 0.28150007, 0, 0.9595613, -25.744522, -2.3841858e-07, 8.543382)
+
+[node name="Wooden Fence Straight2" parent="Stage/Fence" unique_id=1457690468 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.13273767, 0, 0.9911513, 0, 1, 0, -0.9911513, 0, 0.13273767, -25.213415, 0, 6.838545)
+
+[node name="Wooden Fence Straight6" parent="Stage/Fence" unique_id=935403109 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.24811704, 0, 0.9687301, 0, 1, 0, -0.9687301, 0, 0.24811704, -24.95802, 2.3841858e-07, 5.0512304)
+
+[node name="Wooden Fence Straight7" parent="Stage/Fence" unique_id=1565922544 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.28117663, -0.04007376, 0.958819, 0.010120617, 0.999196, 0.03879341, -0.9596027, -0.0012039599, 0.28135616, -24.472336, -2.3841858e-07, 3.3328874)
+
+[node name="Wooden Fence Straight8" parent="Stage/Fence" unique_id=1492927229 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.31905484, 0.032454316, 0.94718057, -0.008212557, 0.9994709, -0.031479616, -0.947701, 0.0022649458, 0.31915256, -24.023823, -4.7683716e-07, 1.5220392)
+
+[node name="Wooden Fence Straight9" parent="Stage/Fence" unique_id=1498283907 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.28137946, 0, 0.9595965, 0, 1, 0, -0.9595965, 0, 0.28137946, -23.422842, -4.172325e-07, -0.07633197)
+
+[node name="Wooden Fence Straight10" parent="Stage/Fence" unique_id=430483601 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.4782199, 0, 0.8782407, 0, 1, 0, -0.8782407, 0, 0.4782199, -22.976074, -4.172325e-07, -1.8117635)
+
+[node name="Wooden Fence Straight11" parent="Stage/Fence" unique_id=429510515 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.87943316, 0, 0.47602335, 0, 1, 0, -0.47602335, 0, 0.87943316, -22.049408, -4.172325e-07, -3.3488448)
+
+[node name="Wooden Fence Straight12" parent="Stage/Fence" unique_id=943389323 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.9948953, 0, -0.10091838, 0, 1, 0, 0.10091838, 0, 0.9948953, -20.499073, -1.7881393e-07, -4.22756)
+
+[node name="Wooden Fence Straight13" parent="Stage/Fence" unique_id=1317556339 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.9498001, 0, -0.3128605, 0, 1, 0, 0.3128605, 0, 0.9498001, -18.807259, -1.7881393e-07, -4.0541267)
+
+[node name="Wooden Fence Straight14" parent="Stage/Fence" unique_id=1767565862 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.97731155, 0, -0.21181266, 0, 1, 0, 0.21181266, 0, 0.97731155, -17.117382, -1.7881393e-07, -3.4668467)
+
+[node name="Wooden Fence Straight15" parent="Stage/Fence" unique_id=1268918918 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.9274301, 0, -0.37400085, 0, 1, 0, 0.37400085, 0, 0.9274301, -15.337266, -1.7881393e-07, -3.077901)
+
+[node name="Wooden Fence Straight16" parent="Stage/Fence" unique_id=1895362695 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.9635275, 0, -0.2676153, 0, 1, 0, 0.2676153, 0, 0.9635275, -13.681279, -1.7881393e-07, -2.4131212)
+
+[node name="Wooden Fence Straight17" parent="Stage/Fence" unique_id=1080643077 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.96352786, 0, -0.26761544, 0, 1, 0, 0.26761544, 0, 0.96352786, -11.971646, -1.7881393e-07, -1.9472423)
+
+[node name="Wooden Fence Straight18" parent="Stage/Fence" unique_id=1624488354 instance=ExtResource("23_1pcxl")]
+transform = Transform3D(0.93575734, 0, 0.35265133, 0, 1, 0, -0.35265133, 0, 0.93575734, -10.246215, -4.172325e-07, -1.4193773)
+
+[node name="Soil" type="Node3D" parent="Stage" unique_id=777051015]
+transform = Transform3D(-0.57201326, 0, -0.82024443, 0, 1, 0, 0.82024443, 0, -0.57201326, -11.449514, 0, 24.433098)
+
+[node name="Irrigated Soil Patch2" parent="Stage/Soil" unique_id=1569899584 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267496, 0, 1.1706676, 0, 3.2452543, 0, -1.1706676, 0, 3.0267496, -12.363306, 8.185518e-05, 6.3303356)
+
+[node name="Irrigated Soil Patch3" parent="Stage/Soil" unique_id=1956887171 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267496, 0, 1.1706676, 0, 3.2452543, 0, -1.1706676, 0, 3.0267496, -15.896849, 8.185518e-05, 7.690236)
+
+[node name="Irrigated Soil Patch4" parent="Stage/Soil" unique_id=961875008 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267496, 0, 1.1706676, 0, 3.2452543, 0, -1.1706676, 0, 3.0267496, -14.153814, 8.185518e-05, 6.99988)
+
+[node name="Irrigated Soil Patch5" parent="Stage/Soil" unique_id=72996122 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -10.402151, 8.280885e-05, 11.519813)
+
+[node name="Irrigated Soil Patch6" parent="Stage/Soil" unique_id=1164340591 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -13.935695, 8.280885e-05, 12.879714)
+
+[node name="Irrigated Soil Patch7" parent="Stage/Soil" unique_id=1746025266 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -12.192659, 8.280885e-05, 12.189357)
+
+[node name="Irrigated Soil Patch8" parent="Stage/Soil" unique_id=1983263920 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -11.082492, 8.0901504e-05, 9.770185)
+
+[node name="Irrigated Soil Patch9" parent="Stage/Soil" unique_id=1899543023 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -14.616035, 8.0901504e-05, 11.130086)
+
+[node name="Irrigated Soil Patch10" parent="Stage/Soil" unique_id=845340723 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -12.873, 8.0901504e-05, 10.43973)
+
+[node name="Irrigated Soil Patch11" parent="Stage/Soil" unique_id=1473219864 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -11.709105, 8.0901504e-05, 8.07892)
+
+[node name="Irrigated Soil Patch12" parent="Stage/Soil" unique_id=941309411 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -15.242648, 8.0901504e-05, 9.43882)
+
+[node name="Irrigated Soil Patch13" parent="Stage/Soil" unique_id=2007117237 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -13.499613, 8.0901504e-05, 8.748465)
+
+[node name="Irrigated Soil Patch14" parent="Stage/Soil" unique_id=1021225378 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -17.620522, 8.185518e-05, 8.359032)
+
+[node name="Irrigated Soil Patch15" parent="Stage/Soil" unique_id=1862485841 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -21.154066, 8.185518e-05, 9.718933)
+
+[node name="Irrigated Soil Patch17" parent="Stage/Soil" unique_id=463506721 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -16.966318, 8.0901504e-05, 10.107615)
+
+[node name="Irrigated Soil Patch18" parent="Stage/Soil" unique_id=536110606 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -20.499863, 8.0901504e-05, 11.467516)
+
+[node name="Irrigated Soil Patch19" parent="Stage/Soil" unique_id=26138311 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -18.756826, 8.0901504e-05, 10.77716)
+
+[node name="Irrigated Soil Patch20" parent="Stage/Soil" unique_id=1109267618 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -16.339706, 8.0901504e-05, 11.798882)
+
+[node name="Irrigated Soil Patch21" parent="Stage/Soil" unique_id=249072937 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -19.873251, 8.0901504e-05, 13.158783)
+
+[node name="Irrigated Soil Patch22" parent="Stage/Soil" unique_id=1679012150 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -18.130217, 8.0901504e-05, 12.468427)
+
+[node name="Irrigated Soil Patch23" parent="Stage/Soil" unique_id=567218818 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267496, 0, 1.1706678, 0, 3.245254, 0, -1.1706678, 0, 3.0267496, -15.6593685, 8.280885e-05, 13.548508)
+
+[node name="Irrigated Soil Patch24" parent="Stage/Soil" unique_id=625317028 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267496, 0, 1.1706678, 0, 3.245254, 0, -1.1706678, 0, 3.0267496, -19.192911, 8.280885e-05, 14.908408)
+
+[node name="Irrigated Soil Patch25" parent="Stage/Soil" unique_id=1770893612 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267496, 0, 1.1706678, 0, 3.245254, 0, -1.1706678, 0, 3.0267496, -17.449875, 8.280885e-05, 14.218053)
+
+[node name="Irrigated Soil Patch26" parent="Stage/Soil" unique_id=1251266 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -9.72542, 8.185518e-05, 13.279202)
+
+[node name="Irrigated Soil Patch27" parent="Stage/Soil" unique_id=1169425310 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -13.258965, 8.185518e-05, 14.639104)
+
+[node name="Irrigated Soil Patch29" parent="Stage/Soil" unique_id=1567451024 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -9.071217, 8.0901504e-05, 15.027786)
+
+[node name="Irrigated Soil Patch30" parent="Stage/Soil" unique_id=1913026108 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -12.604759, 8.0901504e-05, 16.387688)
+
+[node name="Irrigated Soil Patch31" parent="Stage/Soil" unique_id=410748846 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -10.861724, 8.0901504e-05, 15.69733)
+
+[node name="Irrigated Soil Patch32" parent="Stage/Soil" unique_id=1624980209 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -8.444605, 8.0901504e-05, 16.719053)
+
+[node name="Irrigated Soil Patch33" parent="Stage/Soil" unique_id=1756135238 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -11.978149, 8.0901504e-05, 18.078953)
+
+[node name="Irrigated Soil Patch34" parent="Stage/Soil" unique_id=517050510 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -10.235113, 8.0901504e-05, 17.388597)
+
+[node name="Irrigated Soil Patch35" parent="Stage/Soil" unique_id=282435434 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -7.764263, 8.280885e-05, 18.468681)
+
+[node name="Irrigated Soil Patch36" parent="Stage/Soil" unique_id=1678388812 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -11.297808, 8.280885e-05, 19.828583)
+
+[node name="Irrigated Soil Patch37" parent="Stage/Soil" unique_id=1222633771 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -9.554771, 8.280885e-05, 19.138226)
+
+[node name="Irrigated Soil Patch28" parent="Stage/Soil" unique_id=1199234786 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -11.515928, 8.185518e-05, 13.948747)
+
+[node name="Irrigated Soil Patch16" parent="Stage/Soil" unique_id=207374028 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -19.41103, 8.185518e-05, 9.028576)
+
+[node name="Irrigated Soil Patch38" parent="Stage/Soil" unique_id=2072581244 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -14.982634, 8.185518e-05, 15.307898)
+
+[node name="Irrigated Soil Patch39" parent="Stage/Soil" unique_id=2019923090 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -18.516178, 8.185518e-05, 16.667797)
+
+[node name="Irrigated Soil Patch41" parent="Stage/Soil" unique_id=1840381275 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -14.328434, 8.0901504e-05, 17.056484)
+
+[node name="Irrigated Soil Patch42" parent="Stage/Soil" unique_id=1221160851 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -17.861977, 8.0901504e-05, 18.416386)
+
+[node name="Irrigated Soil Patch43" parent="Stage/Soil" unique_id=608191040 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -16.118942, 8.0901504e-05, 17.726028)
+
+[node name="Irrigated Soil Patch44" parent="Stage/Soil" unique_id=1659235498 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -13.70182, 8.0901504e-05, 18.74775)
+
+[node name="Irrigated Soil Patch45" parent="Stage/Soil" unique_id=154832688 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -17.235363, 8.0901504e-05, 20.10765)
+
+[node name="Irrigated Soil Patch46" parent="Stage/Soil" unique_id=731250317 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -15.492328, 8.0901504e-05, 19.417294)
+
+[node name="Irrigated Soil Patch47" parent="Stage/Soil" unique_id=104078521 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -13.021479, 8.280885e-05, 20.49738)
+
+[node name="Irrigated Soil Patch48" parent="Stage/Soil" unique_id=1382130149 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -16.555023, 8.280885e-05, 21.857279)
+
+[node name="Irrigated Soil Patch49" parent="Stage/Soil" unique_id=2114373276 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -14.811988, 8.280885e-05, 21.166924)
+
+[node name="Irrigated Soil Patch40" parent="Stage/Soil" unique_id=1427015738 instance=ExtResource("24_t3veo")]
+transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -16.773144, 8.185518e-05, 15.977443)
+
+[node name="LightSwitch" parent="Stage" unique_id=1142041133 instance=ExtResource("49_kisg1")]
+transform = Transform3D(12.271625, 0, 0, 0, 12.271625, 0, 0, 0, 12.271625, -0.86667687, 1.4066567, -2.5776217)
+
+[node name="StaticBody3D" parent="Stage/LightSwitch" index="3" unique_id=520420861 node_paths=PackedStringArray("day_night")]
+day_night = NodePath("../../../Enviroment/DayNightController")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2092446445]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.544117, -0.05129361, 0.21932411)
 navigation_mesh = SubResource("NavigationMesh_ac0y4")
 
-[node name="Stage" type="Node3D" parent="NavigationRegion3D" unique_id=1422937909]
+[node name="Stage" type="Node3D" parent="NavigationRegion3D" unique_id=1698367260]
 
-[node name="Floor" type="CSGBox3D" parent="NavigationRegion3D/Stage" unique_id=958774271]
+[node name="Floor" type="CSGBox3D" parent="NavigationRegion3D/Stage" unique_id=1488915870]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.934, -0.5, -10.613)
+visible = false
 use_collision = true
 size = Vector3(100, 1, 100)
 
 [node name="FirstHouse" type="CSGCombiner3D" parent="NavigationRegion3D/Stage" unique_id=1555528058]
 transform = Transform3D(0.51613015, 0, 0, 0, 0.6256196, 0, 0, 0, 0.5741764, -1.5989532, -0.48723745, 0)
+visible = false
 use_collision = true
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="NavigationRegion3D/Stage/FirstHouse" unique_id=24938064]
@@ -127,15 +888,28 @@ operation = 2
 height = 1.2141113
 sides = 16
 
-[node name="Warrior" parent="." unique_id=285134248 instance=ExtResource("2_0n1tn")]
-transform = Transform3D(-0.26064378, 0, 0.965435, 0, 1, 0, -0.965435, 0, -0.26064378, -23.864788, 0, 0.3579955)
-
-[node name="Player" parent="." unique_id=1014832207 instance=ExtResource("1_6tisa")]
+[node name="Player" parent="." unique_id=1425528967 instance=ExtResource("1_6tisa")]
 
 [node name="UI" parent="." unique_id=1009944792 instance=ExtResource("2_dbkse")]
 
+[node name="InteractionLabel" type="Label" parent="UI" unique_id=1864505980]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.43939394
+anchor_top = 0.5736437
+anchor_right = 0.56060606
+anchor_bottom = 0.6093029
+grow_horizontal = 2
+grow_vertical = 2
+text = "Press E to interact"
+metadata/_edit_use_anchors_ = true
+
+[node name="Warrior" parent="." unique_id=285134248 instance=ExtResource("2_0n1tn")]
+transform = Transform3D(-0.26064378, 0, 0.965435, 0, 1, 0, -0.965435, 0, -0.26064378, -23.864788, 0, 0.3579955)
+
 [node name="Minion" parent="." unique_id=1321458811 instance=ExtResource("4_oox4p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.942062, -0.05127491, 15.479015)
-speed = 4.5
 
 [node name="PauseMenu" parent="." unique_id=1154240082 instance=ExtResource("3_pause")]
+
+[editable path="Stage/LightSwitch"]
