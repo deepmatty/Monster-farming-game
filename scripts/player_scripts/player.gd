@@ -21,7 +21,7 @@ var state_name_dict: Dictionary[String,PlayerState] = {}
 var active_state: PlayerState = null
 
 # Weapon
-@export var weapons: Array[BaseWeapon] = [null, null, null]
+@export var weapons: Array[BaseWeapon] = [null, null, null, null]
 var current_weapon: BaseWeapon 
 
 func _input(event: InputEvent) -> void:
@@ -37,6 +37,7 @@ func _input(event: InputEvent) -> void:
 			KEY_1: index = 0 # fist
 			KEY_2: index = 1 # sword
 			KEY_3: index = 2 # wand
+			KEY_4: index = 3 # farming
 		if index != -1:
 				equip(index)
 
