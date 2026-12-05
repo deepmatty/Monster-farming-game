@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="PlantBase" format=3 uid="uid://du75sf83dp0sv"]
+
+[ext_resource type="PackedScene" uid="uid://dbhrmdhxp3vqi" path="res://assets/objects/farming/mdvl_farm_cabbage_stage_03.glb" id="1_74ajd"]
+[ext_resource type="Script" uid="uid://dmkoyx667mmf0" path="res://scripts/plants/base_plant.gd" id="1_pnyt0"]
+[ext_resource type="PackedScene" uid="uid://cotv4mcu83jgl" path="res://assets/objects/farming/mdvl_farm_cabbage_stage_01.glb" id="2_ynyi6"]
+
+[resource]
+script = ExtResource("1_pnyt0")
+plant_name = "plant"
+plant_scene = ExtResource("2_ynyi6")
+grown_scene = ExtResource("1_74ajd")
+metadata/_custom_type_script = "uid://dmkoyx667mmf0"

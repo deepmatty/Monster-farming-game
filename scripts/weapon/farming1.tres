@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="BaseWeapon" format=3 uid="uid://u3atiar5p6pt"]
+
+[ext_resource type="Script" uid="uid://dtqtu54fhms23" path="res://scripts/weapon/base_weapon.gd" id="1_86wdv"]
+[ext_resource type="PackedScene" uid="uid://dkus307vblonl" path="res://assets/tools/shovel.gltf" id="1_nam6g"]
+
+[resource]
+script = ExtResource("1_86wdv")
+type = 2
+scene = ExtResource("1_nam6g")
+attack_animation = &"Use_Item"
+metadata/_custom_type_script = "uid://dtqtu54fhms23"

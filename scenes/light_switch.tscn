@@ -6,14 +6,14 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_x6l22"]
 size = Vector3(0.01, 0.01, 0.02)
 
-[node name="button2" unique_id=1142041133 instance=ExtResource("1_y8yo5")]
+[node name="Light_Switch" unique_id=1142041133 instance=ExtResource("1_y8yo5")]
+script = ExtResource("2_e7wg2")
 
-[node name="Cube_001" parent="." index="1" unique_id=752972434]
+[node name="Cube_001" parent="." index="1" unique_id=1351214628]
 visible = false
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." index="3" unique_id=520420861]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0, 0)
-script = ExtResource("2_e7wg2")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1611981861]
+[node name="Hitbox" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1611981861]
 shape = SubResource("BoxShape3D_x6l22")

@@ -23,6 +23,8 @@ func process(delta: float):
 		elif current_weapon.type == BaseWeapon.WeaponType.RANGED:
 			switch_state("ranged")
 			return
+		elif current_weapon.type == BaseWeapon.WeaponType.FARMING:
+			switch_state("farm")
 	
 	
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")

@@ -1,0 +1,8 @@
+extends Resource
+class_name PlantBase
+
+# different for each plant
+@export var plant_name: String
+@export var plant_scene: PackedScene
+@export var grown_scene: PackedScene
+@export var days_to_grow: int

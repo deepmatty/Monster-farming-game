@@ -7,7 +7,7 @@ var elapsed := 0.0
 var hit_done: bool
 const HIT_TIME = 0.5
 const ATTACK_TIME = 1
-const RANGE_ANGLE := 45.0 
+const RANGE_ANGLE := 30.0 
 
 
 func enter():
@@ -25,11 +25,11 @@ func exit():
 func process(delta: float):
 	elapsed += delta
 	
-	if not hit_done and elapsed >= HIT_TIME:
+	if not hit_done and (player_base_anim.get_current_node() == current_weapon.attack_animation): 
 		hit_done = true
 		attack()
 
-	if elapsed >= ATTACK_TIME:
+	if hit_done and (player_base_anim.get_current_node() == "Idle"):
 		switch_state("idle")
 		return
 

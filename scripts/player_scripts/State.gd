@@ -15,6 +15,7 @@ var current_weapon: BaseWeapon = null
 var direction = Vector3.ZERO
 var player_hitbox: Area3D = null
 var ranged_hitbox: Area3D = null
+var seeds: Array[PlantBase] = []
 const lerp_speed = 10
 
 
