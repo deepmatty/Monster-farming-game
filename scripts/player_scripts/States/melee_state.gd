@@ -30,7 +30,7 @@ func process(delta: float):
 	#character.velocity.x = move_toward(character.velocity.x, 0, 20 * delta)
 	#character.velocity.z = move_toward(character.velocity.z, 0, 20 * delta)
 
-	if not hit_done and (player_base_anim.get_current_node() == current_weapon.attack_animation): #and (elapsed >= (player_base_anim.get_current_length() / 2)):
+	if not hit_done and (player_base_anim.get_current_node() == current_weapon.attack_animation): 
 		print("Hit done")
 		hit_done = true
 		attack()

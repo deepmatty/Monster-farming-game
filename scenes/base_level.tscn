@@ -51,6 +51,7 @@
 [ext_resource type="PackedScene" uid="uid://c80dv5qrw477y" path="res://assets/objects/other/Lantern by Kay Lousberg - CtHBJ1ufeW.glb" id="41_mmfka"]
 [ext_resource type="PackedScene" uid="uid://bsm0nvksw4vwo" path="res://assets/objects/other/Hanging Lantern by Kay Lousberg - 3jzk3YShv1.glb" id="42_kisg1"]
 [ext_resource type="PackedScene" uid="uid://j4mef8xudb8t" path="res://assets/objects/other/low_poly_well.glb" id="43_c7yt6"]
+[ext_resource type="PackedScene" uid="uid://dlrsoc8ke7js2" path="res://scenes/plant.tscn" id="48_s3nqp"]
 [ext_resource type="PackedScene" uid="uid://cpaglauyh7ay4" path="res://scenes/light_switch.tscn" id="49_kisg1"]
 [ext_resource type="Script" uid="uid://22ney5lgh8v6" path="res://scripts/day_night.gd" id="52_nfnvy"]
 
@@ -107,8 +108,8 @@ shader_parameter/cirrus_absorption = 2.0
 shader_parameter/cirrus_sky_tint_fade = 0.5
 shader_parameter/cirrus_size = 1.0
 shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
-shader_parameter/cirrus_position1 = Vector2(0.09133809, 0.09133809)
-shader_parameter/cirrus_position2 = Vector2(0.09133809, 0.09133809)
+shader_parameter/cirrus_position1 = Vector2(0.57850575, 0.57850575)
+shader_parameter/cirrus_position2 = Vector2(0.57850575, 0.57850575)
 shader_parameter/cirrus_texture = ExtResource("2_2jvb4")
 shader_parameter/cumulus_visible = true
 shader_parameter/cumulus_intensity = 0.6
@@ -118,7 +119,7 @@ shader_parameter/cumulus_absorption = 2.0
 shader_parameter/cumulus_noise_freq = 2.7
 shader_parameter/cumulus_sky_tint_fade = 0.0
 shader_parameter/cumulus_size = 0.5
-shader_parameter/cumulus_position = Vector2(0.45665383, 0.45665383)
+shader_parameter/cumulus_position = Vector2(2.8924272, 2.8924272)
 shader_parameter/cumulus_texture = ExtResource("3_kajfp")
 shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
 shader_parameter/cumulus_mie_intensity = 1.0
@@ -203,7 +204,7 @@ last_lod = 0
 last_shadow_lod = 0
 lod0_range = 128.0
 
-[sub_resource type="Image" id="Image_37q33"]
+[sub_resource type="Image" id="Image_s3nqp"]
 data = {
 "data": PackedByteArray(255, 0, 72, 146, 36, 73, 146, 36, 255, 123, 0, 0, 84, 85, 85, 85),
 "format": "DXT5 RGBA8",
@@ -213,7 +214,7 @@ data = {
 }
 
 [sub_resource type="ImageTexture" id="ImageTexture_68pmt"]
-image = SubResource("Image_37q33")
+image = SubResource("Image_s3nqp")
 
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_43oql"]
 name = "green_block_v4"
@@ -643,6 +644,9 @@ transform = Transform3D(0.93575734, 0, 0.35265133, 0, 1, 0, -0.35265133, 0, 0.93
 [node name="Soil" type="Node3D" parent="Stage" unique_id=777051015]
 transform = Transform3D(-0.57201326, 0, -0.82024443, 0, 1, 0, 0.82024443, 0, -0.57201326, -11.449514, 0, 24.433098)
 
+[node name="Plant1" parent="Stage/Soil" unique_id=1202770366 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.026751, 0, 1.1706682, 0, 3.2452557, 0, -1.1706682, 0, 3.026751, -23.758064, 8.0901504e-05, 5.9209146)
+
 [node name="Irrigated Soil Patch2" parent="Stage/Soil" unique_id=1569899584 instance=ExtResource("24_t3veo")]
 transform = Transform3D(3.0267496, 0, 1.1706676, 0, 3.2452543, 0, -1.1706676, 0, 3.0267496, -12.363306, 8.185518e-05, 6.3303356)
 
@@ -681,9 +685,6 @@ transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3
 
 [node name="Irrigated Soil Patch14" parent="Stage/Soil" unique_id=1021225378 instance=ExtResource("24_t3veo")]
 transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -17.620522, 8.185518e-05, 8.359032)
-
-[node name="Irrigated Soil Patch15" parent="Stage/Soil" unique_id=1862485841 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -21.154066, 8.185518e-05, 9.718933)
 
 [node name="Irrigated Soil Patch17" parent="Stage/Soil" unique_id=463506721 instance=ExtResource("24_t3veo")]
 transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -16.966318, 8.0901504e-05, 10.107615)
@@ -787,14 +788,14 @@ transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0,
 [node name="Irrigated Soil Patch40" parent="Stage/Soil" unique_id=1427015738 instance=ExtResource("24_t3veo")]
 transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -16.773144, 8.185518e-05, 15.977443)
 
-[node name="LightSwitch" parent="Stage" unique_id=1142041133 instance=ExtResource("49_kisg1")]
+[node name="LightSwitch" parent="Stage" unique_id=1142041133 node_paths=PackedStringArray("day_night", "plants") instance=ExtResource("49_kisg1")]
 transform = Transform3D(12.271625, 0, 0, 0, 12.271625, 0, 0, 0, 12.271625, -0.86667687, 1.4066567, -2.5776217)
-
-[node name="StaticBody3D" parent="Stage/LightSwitch" index="3" unique_id=520420861 node_paths=PackedStringArray("day_night")]
-day_night = NodePath("../../../Enviroment/DayNightController")
+day_night = NodePath("../../Enviroment/DayNightController")
+plants = [NodePath("../Soil/Plant1")]
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2092446445]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.544117, -0.05129361, 0.21932411)
+visible = false
 navigation_mesh = SubResource("NavigationMesh_ac0y4")
 
 [node name="Stage" type="Node3D" parent="NavigationRegion3D" unique_id=1698367260]

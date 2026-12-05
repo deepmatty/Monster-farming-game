@@ -21,6 +21,8 @@ func process(delta: float):
 		elif current_weapon.type == BaseWeapon.WeaponType.RANGED:
 			switch_state("ranged")
 			return
+		elif current_weapon.type == BaseWeapon.WeaponType.FARMING:
+			switch_state("farm")
 	
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
 	direction = lerp(direction, (character.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), delta * lerp_speed)
