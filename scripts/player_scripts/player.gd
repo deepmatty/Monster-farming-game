@@ -24,6 +24,9 @@ var active_state: PlayerState = null
 @export var weapons: Array[BaseWeapon] = [null, null, null, null]
 var current_weapon: BaseWeapon 
 
+# Plants
+@export var seeds: Array[PlantBase] = []
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		rotate_y(deg_to_rad(-event.relative.x*MOUSE_SENS))
@@ -39,7 +42,7 @@ func _input(event: InputEvent) -> void:
 			KEY_3: index = 2 # wand
 			KEY_4: index = 3 # farming
 		if index != -1:
-				equip(index)
+			equip(index)
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -54,6 +57,7 @@ func _ready() -> void:
 		state.player_base_anim = player_base_anim
 		state.player_hitbox = player_hitbox
 		state.ranged_hitbox = ranged_hitbox
+		state.seeds = seeds
 		state_name_dict[state.name] = state
 		state.equip(current_weapon)
 	active_state = states[0]
@@ -64,8 +68,9 @@ func switch_state(state_name: String):
 
 func _physics_process(delta: float) -> void:
 	
+	# TODO: maybe needs to be changed to state machine -> a bit awkward here
 	if ray.is_colliding():
-		var target = ray.get_collider()
+		var target = ray.get_collider().get_parent()
 		if target.has_method("interact"):
 			interactText.show()
 			if Input.is_action_just_pressed("interact_with_e"):
