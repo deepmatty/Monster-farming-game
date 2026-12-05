@@ -9,7 +9,6 @@ class_name Plant
 var days_since_plant: int
 var finished_growing: bool
 var is_planted := false
-
 var my_plant: PlantBase
 
 func plant(new_plant: PlantBase):
@@ -29,7 +28,6 @@ func new_day():
 		return
 	days_since_plant += 1
 	if days_since_plant >= my_plant.days_to_grow:
-		finished_growing = true
 		grow()
 
 func remove_plant():
@@ -39,8 +37,11 @@ func remove_plant():
 		child.queue_free()
 
 func grow():
+	if finished_growing:
+		return 
 	for child in plant_spot.get_children():
 		child.queue_free()
 	if my_plant and my_plant.grown_scene:
 		print("Plant grew")
 		plant_spot.add_child(my_plant.grown_scene.instantiate())
+		finished_growing = true

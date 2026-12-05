@@ -31,6 +31,7 @@ func process(delta: float):
 		switch_state("idle")
 		return
 
+# TODO: add harvesting here
 func plant():
 	print("plant()")
 	if seeds.is_empty():
