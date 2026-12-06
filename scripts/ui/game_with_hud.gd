@@ -4,6 +4,7 @@ const HUD_SCENE := preload("res://scenes/ui/hud/HUD.tscn")
 const STORE_SCENE := preload("res://scenes/ui/screens/store/store_menu.tscn")
 const DEATH_SCENE := preload("res://scenes/ui/screens/death/death_screen.tscn")
 const DAMAGE_NUMBERS_SCENE := preload("res://scenes/ui/damage_numbers.tscn")
+const BONUS_MAX_HEALTH_META := "bonus_max_health"
 const INITIAL_DAY := 1
 const INITIAL_HOUR := 8.0
 
@@ -58,6 +59,8 @@ func _collect_enemies(node: Node, result: Array[Node]) -> void:
 
 func _swap_ui() -> void:
 	var old_ui := level.get_node_or_null("UI")
+	if old_ui != null and old_ui.get_node_or_null("Hud") != null:
+		return
 	if old_ui != null:
 		old_ui.queue_free()
 	var hud := HUD_SCENE.instantiate()
@@ -67,15 +70,19 @@ func _swap_ui() -> void:
 func _setup_hud() -> void:
 	_hud = level.get_node_or_null("HUD")
 	if _hud == null:
+		_hud = level.get_node_or_null("UI/Hud")
+	if _hud == null:
 		return
 	_hud.call("set_time", INITIAL_DAY, INITIAL_HOUR)
 
 func _add_store() -> void:
-	_store = STORE_SCENE.instantiate()
+	_store = level.get_node_or_null("UI/StoreMenu")
+	if _store == null:
+		_store = STORE_SCENE.instantiate()
+		add_child(_store)
 	_store.coins_changed.connect(_on_store_coins_changed)
 	_store.coins_spent.connect(_on_store_coins_spent)
 	_store.upgrade_purchased.connect(_on_store_upgrade_purchased)
-	add_child(_store)
 
 func _add_death_screen() -> void:
 	_death_screen = DEATH_SCENE.instantiate()
@@ -187,12 +194,13 @@ func _read_player_health(player: Node, maximum: float) -> float:
 	return float(value)
 
 func _get_player_max_health(player: Node, fallback: float) -> float:
+	var maximum := maxf(fallback, 1.0)
 	var script = player.get_script()
 	if script != null:
 		var constants: Dictionary = script.get_script_constant_map()
 		if constants.has("FULL_HEATH"):
-			return float(constants["FULL_HEATH"])
-	return maxf(fallback, 1.0)
+			maximum = float(constants["FULL_HEATH"])
+	return maxf(maximum + float(player.get_meta(BONUS_MAX_HEALTH_META, 0)), 1.0)
 
 func _on_player_health_changed(current: float, maximum: float) -> void:
 	if _hud != null:

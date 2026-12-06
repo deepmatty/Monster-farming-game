@@ -1,31 +1,24 @@
-[gd_scene format=3 uid="uid://cgyvm54tnsxyk"]
+[gd_scene load_steps=3 format=3 uid="uid://cgyvm54tnsxyk"]
 
-[ext_resource type="Texture2D" uid="uid://bkjj18tkkrkeu" path="res://assets/UI/hearts/heart_full.png" id="1_nt7q6"]
+[ext_resource type="Script" path="res://scripts/ui/base_ui_bridge.gd" id="1_bridge"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud/HUD.tscn" id="2_hud"]
 
 [node name="UI" type="Control" unique_id=1009944792]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 3.0
-offset_bottom = -3.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_bridge")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1602053225]
+[node name="Hud" parent="." instance=ExtResource("2_hud")]
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1032342408]
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="Heart" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=2022417473]
-layout_mode = 2
-texture = ExtResource("1_nt7q6")
-
-[node name="Heart2" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=281617923]
-layout_mode = 2
-texture = ExtResource("1_nt7q6")
-
-[node name="Heart3" type="TextureRect" parent="CanvasLayer/HBoxContainer" unique_id=1348351296]
-layout_mode = 2
-texture = ExtResource("1_nt7q6")
+[node name="InteractionLabel" type="Label" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+offset_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
