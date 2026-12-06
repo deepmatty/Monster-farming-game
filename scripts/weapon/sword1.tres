@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://oiycv7j8cqmg" path="res://assets/weapons/sword_A.gltf" id="1_8f42j"]
 [ext_resource type="Script" uid="uid://dtqtu54fhms23" path="res://scripts/weapon/base_weapon.gd" id="1_nshpv"]
+[ext_resource type="AudioStream" uid="uid://dudrqvrsr0ark" path="res://assets/sounds/sword_clash.wav" id="3_11uy5"]
 
 [resource]
 script = ExtResource("1_nshpv")
@@ -9,3 +10,4 @@ name = "sword1"
 scene = ExtResource("1_8f42j")
 damage = 3
 attack_animation = &"Slice"
+sound = ExtResource("3_11uy5")

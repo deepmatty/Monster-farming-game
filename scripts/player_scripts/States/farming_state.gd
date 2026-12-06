@@ -4,7 +4,6 @@ const name: String = "farm"
 
 var elapsed := 0.0
 var hit_done: bool
-# TODO: make farming state
 
 func enter():
 	print("Enter Farming")
@@ -25,21 +24,21 @@ func process(delta: float):
 	if not hit_done and (player_base_anim.get_current_node() == "Use_Item"): 
 		print("Plant done")
 		hit_done = true
-		plant()
+		plant_or_harvest()
 
 	if hit_done and (player_base_anim.get_current_node() == "Idle"):
 		switch_state("idle")
 		return
 
 # TODO: add harvesting here
-func plant():
+func plant_or_harvest():
 	print("plant()")
 	if seeds.is_empty():
 		print("No seeds available!")
 		return
 	for area in player_hitbox.get_overlapping_areas():
 		var soil = area.get_parent()
-		if soil is Plant and soil.plant(seeds[0]):
+		if soil is Plant and soil.plant_or_harvest(seeds[0]):
 			seeds.pop_front()
 			return
 	

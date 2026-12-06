@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://08mhkba6b4rw"]
+
+[ext_resource type="Script" uid="uid://y8sv05wsuol6" path="res://audio_design.gd" id="1_4ex11"]
+
+[node name="AudioDesign" type="Node3D" unique_id=19334884]
+script = ExtResource("1_4ex11")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=858861857]
