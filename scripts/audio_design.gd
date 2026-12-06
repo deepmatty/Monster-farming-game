@@ -6,6 +6,8 @@ class_name AudioManager
 @onready var foot_step_timer: Timer = $FootSteps/FootStepTimer
 @onready var foot_steps_player: AudioStreamPlayer3D = $FootSteps/FootStepsPlayer
 
+const WALK_TIME := 0.6
+const RUN_TIME := 0.2
 
 func _ready() -> void:
 	sfx_player.bus = "SoundEffect"
@@ -23,10 +25,15 @@ func change_music(new_music: AudioStream):
 	music_player.stream = new_music
 	music_player.play()
 
-func play_footsteps():
+
+func play_footsteps(running: bool = false):
+	var interval := RUN_TIME if running else WALK_TIME
+	
 	if foot_step_timer.is_stopped():
 		foot_steps_player.play() 
-		foot_step_timer.start()
+		foot_step_timer.start(interval)
+	else:
+		foot_step_timer.wait_time = interval 
 		
 func stop_footsteps():
 	foot_step_timer.stop()

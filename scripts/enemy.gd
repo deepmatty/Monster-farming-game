@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 # TODO: changed so that enemies stop attacking once player is dying or dead
+# TODO: add hitback if hit 
 
 signal health_changed(current: int, maximum: int)
 signal died
@@ -20,6 +21,9 @@ signal died
 @onready var agent: NavigationAgent3D = $NavigationAgent3D
 @onready var hitbox: Area3D = $Hitbox
 @onready var health := max_health
+@onready var audio_design_enemy: AudioManagerEnemy = $AudioDesignEnemy
+
+
 var player: Node3D
 var is_hit: bool = false
 var is_dead: bool = false
@@ -82,6 +86,7 @@ func play_state_animation() -> void:
 		State.ChaseState:
 			anim.play("warrior/Running_B")
 		State.AttackState:
+			audio_design_enemy.play_fight()
 			anim.play("warrior/Melee_1H_Attack_Chop")
 			_swing()
 

@@ -7,7 +7,7 @@ const RUNNING_SPEED = 6.0
 func enter():
 	print("Enter Running")
 	player_base_anim.travel("Running")
-	audio_manager.play_footsteps()
+	audio_manager.play_footsteps(true)
 	
 func exit():
 	audio_manager.stop_footsteps()
