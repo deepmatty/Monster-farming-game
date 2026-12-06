@@ -1,19 +1,51 @@
 extends CanvasLayer
 
+const WeaponPreviewScript := preload("res://scripts/ui/hud/weapon_preview.gd")
+
 @onready var health_bar = $Root/HealthBar
 @onready var day_night_sign = $Root/DayNightSign
 @onready var currency_counter = $Root/CurrencyCounter
 @onready var monster_counter = $Root/MonsterCounter
 @onready var interaction_prompt: PanelContainer = $Root/InteractionPrompt
 @onready var interaction_label: Label = $Root/InteractionPrompt/InteractionLabel
-@onready var melee_label: Label = $Root/WeaponSlots/MeleeSlot/MeleeLabel
-@onready var ranged_label: Label = $Root/WeaponSlots/RangedSlot/RangedLabel
+@onready var slot_panels: Array[PanelContainer] = [
+	$Root/WeaponSlots/Slot1,
+	$Root/WeaponSlots/Slot2,
+	$Root/WeaponSlots/Slot3,
+	$Root/WeaponSlots/Slot4,
+]
+@onready var slot_labels: Array[Label] = [
+	$Root/WeaponSlots/Slot1/VBox/Item,
+	$Root/WeaponSlots/Slot2/VBox/Item,
+	$Root/WeaponSlots/Slot3/VBox/Item,
+	$Root/WeaponSlots/Slot4/VBox/Item,
+]
+
+const FALLBACK_SLOT_NAMES := ["Fists", "Sword", "Wand", "Shovel"]
+const WEAPON_NAMES := {
+	"fist": "Fists",
+	"sword1": "Sword",
+	"sword2": "Iron Sword",
+	"sword3": "Steel Sword",
+	"sword4": "Knight Sword",
+	"wand1": "Wand",
+	"wand2": "Oak Wand",
+	"wand3": "Runed Staff",
+	"wand4": "Arcane Staff",
+	"farming1": "Shovel",
+}
 
 var _events = null
+var _player: Node = null
+var _selected_slot := -2
+var _weapon_previews: Array = []
+var _slot_weapons: Array = [null, null, null, null]
 
 func _ready() -> void:
 	interaction_prompt.hide()
 	monster_counter.hide()
+	_setup_weapon_previews()
+	_sync_weapon_slots()
 	_events = get_node_or_null("/root/Events")
 	if _events == null:
 		return
@@ -23,7 +55,9 @@ func _ready() -> void:
 	_events.monsters_remaining_changed.connect(_on_monsters_remaining_changed)
 	_events.interaction_prompt_requested.connect(_on_interaction_prompt_requested)
 	_events.interaction_prompt_hidden.connect(_on_interaction_prompt_hidden)
-	_events.weapon_slot_changed.connect(_on_weapon_slot_changed)
+
+func _process(_delta: float) -> void:
+	_sync_weapon_slots()
 
 func _exit_tree() -> void:
 	if _events == null:
@@ -34,7 +68,6 @@ func _exit_tree() -> void:
 	_disconnect_event(_events.monsters_remaining_changed, _on_monsters_remaining_changed)
 	_disconnect_event(_events.interaction_prompt_requested, _on_interaction_prompt_requested)
 	_disconnect_event(_events.interaction_prompt_hidden, _on_interaction_prompt_hidden)
-	_disconnect_event(_events.weapon_slot_changed, _on_weapon_slot_changed)
 
 func _disconnect_event(event: Signal, callback: Callable) -> void:
 	if event.is_connected(callback):
@@ -61,14 +94,59 @@ func show_interaction_prompt(text: String, _icon: Texture2D = null) -> void:
 func hide_interaction_prompt() -> void:
 	interaction_prompt.hide()
 
-func set_weapon_slot(slot: StringName, weapon: Resource) -> void:
-	var label := melee_label if slot == &"melee" else ranged_label
-	var display := "Empty"
-	if weapon != null:
-		var display_name = weapon.get("display_name")
-		if display_name != null:
-			display = str(display_name)
-	label.text = display
+func _setup_weapon_previews() -> void:
+	if not _weapon_previews.is_empty():
+		return
+	for slot in slot_panels:
+		var vbox := slot.get_node_or_null("VBox")
+		if vbox == null:
+			continue
+		var preview = WeaponPreviewScript.new()
+		vbox.add_child(preview)
+		vbox.move_child(preview, 1)
+		_weapon_previews.append(preview)
+
+func _sync_weapon_slots() -> void:
+	if _player == null or not is_instance_valid(_player):
+		_player = get_tree().get_first_node_in_group("player")
+	if _player == null:
+		return
+	var weapons = _player.get("weapons")
+	if not (weapons is Array):
+		return
+	var current = _player.get("current_weapon")
+	var selected := -1
+	for i in range(slot_labels.size()):
+		var weapon: Resource = null
+		if i < weapons.size():
+			weapon = weapons[i] as Resource
+		var display := _weapon_display_name(weapon, i)
+		if slot_labels[i].text != display:
+			slot_labels[i].text = display
+		if i < _weapon_previews.size() and i < _slot_weapons.size() and _slot_weapons[i] != weapon:
+			_slot_weapons[i] = weapon
+			_weapon_previews[i].set_weapon(weapon)
+		if weapon != null and weapon == current:
+			selected = i
+	if selected == _selected_slot:
+		return
+	_selected_slot = selected
+	for i in range(slot_panels.size()):
+		var variation: StringName = &"SlotPanelSelected" if i == selected else &"SlotPanel"
+		slot_panels[i].theme_type_variation = variation
+
+func _weapon_display_name(weapon: Resource, index: int) -> String:
+	if weapon == null:
+		return "Empty"
+	var raw_value = weapon.get("name")
+	var raw := "" if raw_value == null else str(raw_value)
+	if raw.is_empty() and not weapon.resource_path.is_empty():
+		raw = weapon.resource_path.get_file().get_basename()
+	if raw.is_empty():
+		return FALLBACK_SLOT_NAMES[index] if index < FALLBACK_SLOT_NAMES.size() else "Item"
+	if WEAPON_NAMES.has(raw):
+		return str(WEAPON_NAMES[raw])
+	return raw.capitalize()
 
 func _on_health_changed(current: float, maximum: float) -> void:
 	set_health(current, maximum)
@@ -87,6 +165,3 @@ func _on_interaction_prompt_requested(text: String, icon: Texture2D) -> void:
 
 func _on_interaction_prompt_hidden() -> void:
 	hide_interaction_prompt()
-
-func _on_weapon_slot_changed(slot: StringName, weapon: Resource) -> void:
-	set_weapon_slot(slot, weapon)
