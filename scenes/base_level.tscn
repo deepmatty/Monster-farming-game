@@ -107,8 +107,8 @@ shader_parameter/cirrus_absorption = 2.0
 shader_parameter/cirrus_sky_tint_fade = 0.5
 shader_parameter/cirrus_size = 1.0
 shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
-shader_parameter/cirrus_position1 = Vector2(0.73520106, 0.73520106)
-shader_parameter/cirrus_position2 = Vector2(0.73520106, 0.73520106)
+shader_parameter/cirrus_position1 = Vector2(0.15314816, 0.15314816)
+shader_parameter/cirrus_position2 = Vector2(0.15314816, 0.15314816)
 shader_parameter/cirrus_texture = ExtResource("2_2jvb4")
 shader_parameter/cumulus_visible = true
 shader_parameter/cumulus_intensity = 0.6
@@ -118,7 +118,7 @@ shader_parameter/cumulus_absorption = 2.0
 shader_parameter/cumulus_noise_freq = 2.7
 shader_parameter/cumulus_sky_tint_fade = 0.0
 shader_parameter/cumulus_size = 0.5
-shader_parameter/cumulus_position = Vector2(8.678454, 8.678454)
+shader_parameter/cumulus_position = Vector2(0.7656261, 0.7656261)
 shader_parameter/cumulus_texture = ExtResource("3_kajfp")
 shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
 shader_parameter/cumulus_mie_intensity = 1.0
@@ -808,7 +808,7 @@ sides = 16
 
 [node name="UI" parent="." unique_id=1009944792 instance=ExtResource("2_dbkse")]
 
-[node name="InteractionLabel" type="Label" parent="UI" unique_id=1864505980]
+[node name="InteractionLabel2" type="Label" parent="UI" unique_id=1864505980]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.43939394

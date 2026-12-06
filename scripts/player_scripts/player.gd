@@ -13,9 +13,8 @@ const ITEM_EQUIP = preload("uid://cul4rt40dfxxa")
 @onready var player_hitbox: Area3D = $MeleeHitbox
 @onready var ranged_hitbox: Area3D = $RangedHitbox
 @onready var weapon: BoneAttachment3D = $Rig_Medium/Skeleton3D/Weapon
-@onready var ray: RayCast3D = $Head/PlayerCamera/InteractCast
-@onready var interactText: Label = get_node_or_null("/root/Main/UI/InteractionLabel")
 @onready var audio_design: AudioManager = $AudioDesign
+@onready var interact_ray: InteractRay = $MeleeHitbox/CollisionShape3D/InteractRay
 
 
 # States
@@ -60,6 +59,7 @@ func _ready() -> void:
 		state.player_base_anim = player_base_anim
 		state.player_hitbox = player_hitbox
 		state.ranged_hitbox = ranged_hitbox
+		state.interact_ray = interact_ray
 		state.seeds = seeds
 		state.audio_manager = audio_design
 		state_name_dict[state.name] = state
@@ -71,19 +71,7 @@ func switch_state(state_name: String):
 	active_state = state_name_dict[state_name]
 
 func _physics_process(delta: float) -> void:
-	
-	# TODO: maybe needs to be changed to state machine -> a bit awkward here
-	if ray.is_colliding():
-		var target = ray.get_collider().get_parent()
-		if target.has_method("interact"):
-			interactText.show()
-			if Input.is_action_just_pressed("interact_with_e"):
-				print("E pressed on: ", target)
-				target.interact()
-		else:
-			interactText.hide()
-	else:
-		interactText.hide()
+
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta

@@ -16,6 +16,7 @@ var direction = Vector3.ZERO
 var player_hitbox: Area3D = null
 var ranged_hitbox: Area3D = null
 var seeds: Array[PlantBase] = []
+var interact_ray: InteractRay = null
 var audio_manager: AudioManager = null
 const lerp_speed = 10
 
@@ -36,6 +37,8 @@ func take_hit(damage := 1) -> void:
 	switch_state("hurt")
 	return
 	
+
+
 func switch_state(state_name: String):
 	if character:
 		if character.active_state.name != state_name:
