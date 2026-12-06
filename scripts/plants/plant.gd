@@ -5,20 +5,25 @@ class_name Plant
 
 @onready var plant_spot: Marker3D = $Soil_Patch/Plant_Spot
 
+# result if we planted ot harvested
+enum Result { NOTHING, PLANTED, HARVESTED }
+
 # the same for each plant
 var days_since_plant: int
 var finished_growing: bool
 var is_planted := false
 var my_plant: PlantBase
 
-func plant_or_harvest(new_plant: PlantBase):
-	if is_planted && not finished_growing:
-		return
-	# harvesting
+func plant_or_harvest(new_plant: PlantBase) -> Result:
+	if is_planted and not finished_growing:
+		return Result.NOTHING
 	if is_planted:
 		harvest()
-	else:
-		plant(new_plant)
+		return Result.HARVESTED
+	if new_plant == null:
+		return Result.NOTHING
+	plant(new_plant)
+	return Result.PLANTED
 	
 func new_day():
 	if my_plant == null or is_planted == false:
