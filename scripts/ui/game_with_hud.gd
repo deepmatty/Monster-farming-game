@@ -3,12 +3,14 @@ extends Node
 const HUD_SCENE := preload("res://scenes/ui/hud/HUD.tscn")
 const STORE_SCENE := preload("res://scenes/ui/screens/store/store_menu.tscn")
 const DEATH_SCENE := preload("res://scenes/ui/screens/death/death_screen.tscn")
+const DAMAGE_NUMBERS_SCENE := preload("res://scenes/ui/damage_numbers.tscn")
 const INITIAL_DAY := 1
 const INITIAL_HOUR := 8.0
 
 var _hud = null
 var _store = null
 var _death_screen = null
+var _damage_numbers = null
 var _events = null
 var _player = null
 var _alive_enemies := 0
@@ -33,6 +35,7 @@ func _ready() -> void:
 	_wire_enemy_count(enemies)
 	_add_store()
 	_add_death_screen()
+	_add_damage_numbers(enemies)
 	_connect_world_events()
 
 func _process(delta: float) -> void:
@@ -77,6 +80,11 @@ func _add_store() -> void:
 func _add_death_screen() -> void:
 	_death_screen = DEATH_SCENE.instantiate()
 	add_child(_death_screen)
+
+func _add_damage_numbers(enemies: Array[Node]) -> void:
+	_damage_numbers = DAMAGE_NUMBERS_SCENE.instantiate()
+	level.add_child(_damage_numbers)
+	_damage_numbers.call("track_enemies", enemies)
 
 func _on_store_coins_changed(amount: int) -> void:
 	if _hud != null:

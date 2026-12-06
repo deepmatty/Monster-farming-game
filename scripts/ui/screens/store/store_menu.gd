@@ -245,6 +245,7 @@ func _on_buy_pressed(id: String) -> void:
 	_coins -= cost
 	_levels[id] = level + 1
 	status_label.text = "%s upgraded to Lv. %d." % [upgrade["name"], _levels[id]]
+	_update_coin_label()
 	_refresh_all()
 	_flash_card(id)
 	coins_changed.emit(_coins)
