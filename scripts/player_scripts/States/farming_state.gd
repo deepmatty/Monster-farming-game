@@ -10,6 +10,7 @@ func enter():
 	player_hitbox.monitoring = true
 	hit_done = false
 	player_base_anim.travel("Use_Item")
+	audio_manager.play_sfx_at_player(current_weapon.sound)
 
 func exit():
 	player_hitbox.monitoring = false

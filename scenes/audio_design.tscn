@@ -1,8 +1,32 @@
 [gd_scene format=3 uid="uid://08mhkba6b4rw"]
 
-[ext_resource type="Script" uid="uid://y8sv05wsuol6" path="res://audio_design.gd" id="1_4ex11"]
+[ext_resource type="Script" uid="uid://y8sv05wsuol6" path="res://scripts/audio_design.gd" id="1_4ex11"]
+[ext_resource type="AudioStream" uid="uid://cvnr044ab7aml" path="res://assets/sounds/foley_footstep_gravel_1.wav" id="2_86277"]
+[ext_resource type="AudioStream" uid="uid://das6hygkp6wm1" path="res://assets/sounds/foley_footstep_gravel_2.wav" id="3_251ql"]
+[ext_resource type="AudioStream" uid="uid://cgsyud15iji4y" path="res://assets/sounds/foley_footstep_gravel_3.wav" id="4_hdtka"]
+[ext_resource type="AudioStream" uid="uid://cnacbc21i6uqc" path="res://assets/sounds/foley_footstep_gravel_4.wav" id="5_4ft8g"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4hy65"]
+random_pitch = 1.0116194
+random_volume_offset_db = 0.3
+streams_count = 4
+stream_0/stream = ExtResource("2_86277")
+stream_1/stream = ExtResource("3_251ql")
+stream_2/stream = ExtResource("4_hdtka")
+stream_3/stream = ExtResource("5_4ft8g")
 
 [node name="AudioDesign" type="Node3D" unique_id=19334884]
 script = ExtResource("1_4ex11")
 
-[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=858861857]
+[node name="SFXPlayer" type="AudioStreamPlayer3D" parent="." unique_id=858861857]
+
+[node name="MusicPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1287853888]
+
+[node name="FootSteps" type="Node3D" parent="." unique_id=141976246]
+
+[node name="FootStepTimer" type="Timer" parent="FootSteps" unique_id=453623101]
+
+[node name="FootStepsPlayer" type="AudioStreamPlayer3D" parent="FootSteps" unique_id=346589676]
+stream = SubResource("AudioStreamRandomizer_4hy65")
+attenuation_model = 2
+playback_type = 2

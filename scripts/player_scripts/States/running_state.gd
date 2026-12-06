@@ -7,9 +7,10 @@ const RUNNING_SPEED = 6.0
 func enter():
 	print("Enter Running")
 	player_base_anim.travel("Running")
+	audio_manager.play_footsteps()
 	
 func exit():
-	pass
+	audio_manager.stop_footsteps()
 	
 func process(delta: float):
 	if Input.is_action_just_pressed("jump") and character.is_on_floor():
