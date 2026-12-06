@@ -3,8 +3,28 @@ extends CanvasLayer
 signal coins_changed(amount: int)
 signal coins_spent(amount: int)
 signal upgrade_purchased(upgrade_id: String, level: int)
+signal seed_purchased(seed: PlantBase)
 
 const COIN_ICON := preload("res://assets/UI/icons/CoinIcon_v1.png")
+const CABBAGE_SEED := preload("res://scripts/plants/plant1.tres")
+const TRADER_UNAVAILABLE_MESSAGE := "The trader hasn't arrived yet. Come back during the day."
+const TRADER_MESSAGE_SECONDS := 2.4
+const MELEE_WEAPON_SLOT := 1
+const RANGED_WEAPON_SLOT := 2
+const HEALTH_BONUS_PER_LEVEL := 50
+const HARVEST_BONUS_PER_LEVEL := 15
+const BONUS_MAX_HEALTH_META := "bonus_max_health"
+const HARVEST_BONUS_META := "harvest_bonus"
+const MELEE_WEAPON_TIERS := [
+	preload("res://scripts/weapon/sword2.tres"),
+	preload("res://scripts/weapon/sword3.tres"),
+	preload("res://scripts/weapon/sword4.tres"),
+]
+const RANGED_WEAPON_TIERS := [
+	preload("res://scripts/weapon/wand2.tres"),
+	preload("res://scripts/weapon/wand3.tres"),
+	preload("res://scripts/weapon/wand4.tres"),
+]
 
 const UPGRADES := [
 	{
@@ -26,7 +46,7 @@ const UPGRADES := [
 	{
 		"id": "health",
 		"name": "Reinforced Heart",
-		"description": "Raises the player's maximum health.",
+		"description": "+50 max health per level.",
 		"base_cost": 45,
 		"cost_step": 30,
 		"max_level": 3,
@@ -34,10 +54,19 @@ const UPGRADES := [
 	{
 		"id": "harvest",
 		"name": "Harvest Charm",
-		"description": "Improves the value of future crops.",
+		"description": "+15 coins per harvest, per level.",
 		"base_cost": 70,
 		"cost_step": 45,
 		"max_level": 3,
+	},
+	{
+		"id": "seed_cabbage",
+		"name": "Cabbage Seeds",
+		"description": "Plant them in the soil. Harvest after three day/night cycles for coins.",
+		"base_cost": 25,
+		"cost_step": 0,
+		"max_level": 0,
+		"seed": true,
 	},
 ]
 
@@ -51,6 +80,9 @@ const UPGRADES := [
 
 var _coins := 0
 var _events = null
+var _hud: CanvasLayer = null
+var _message_label: Label = null
+var _message_tween: Tween = null
 var _upgrades := {}
 var _levels := {}
 var _buttons := {}
@@ -90,18 +122,79 @@ func _input(event: InputEvent) -> void:
 func open() -> void:
 	if root.visible:
 		return
+	if not _is_daytime():
+		_show_trader_message()
+		return
+	if _message_tween != null and _message_tween.is_valid():
+		_message_tween.kill()
+	_hide_trader_message()
 	root.visible = true
+	_set_hud_visible(false)
 	get_tree().paused = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	_refresh_all()
 	close_button.grab_focus()
 
+func _is_daytime() -> bool:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return true
+	var controller := scene.find_child("DayNightController", true, false)
+	if controller == null:
+		return true
+	var value = controller.get("is_daytime")
+	return true if value == null else bool(value)
+
+func _show_trader_message() -> void:
+	if _message_label == null or not is_instance_valid(_message_label):
+		_message_label = Label.new()
+		_message_label.name = "TraderMessage"
+		_message_label.visible = false
+		_message_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_message_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_message_label.anchor_left = 0.5
+		_message_label.anchor_right = 0.5
+		_message_label.offset_left = -360.0
+		_message_label.offset_right = 360.0
+		_message_label.offset_top = 96.0
+		_message_label.offset_bottom = 144.0
+		_message_label.theme = root.theme
+		_message_label.add_theme_font_size_override("font_size", 24)
+		_message_label.add_theme_color_override("font_color", Color(1.0, 0.92, 0.72, 1.0))
+		_message_label.add_theme_color_override("font_outline_color", Color(0.08, 0.05, 0.03, 1.0))
+		_message_label.add_theme_constant_override("outline_size", 8)
+		add_child(_message_label)
+	_message_label.text = TRADER_UNAVAILABLE_MESSAGE
+	_message_label.modulate = Color.WHITE
+	_message_label.visible = true
+	if _message_tween != null and _message_tween.is_valid():
+		_message_tween.kill()
+	_message_tween = create_tween()
+	_message_tween.tween_interval(TRADER_MESSAGE_SECONDS)
+	_message_tween.tween_property(_message_label, "modulate:a", 0.0, 0.25)
+	_message_tween.tween_callback(_hide_trader_message)
+
+func _hide_trader_message() -> void:
+	if _message_label != null and is_instance_valid(_message_label):
+		_message_label.visible = false
+		_message_label.modulate = Color.WHITE
+
 func close() -> void:
 	if not root.visible:
 		return
 	root.visible = false
+	_set_hud_visible(true)
 	get_tree().paused = false
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+func _set_hud_visible(is_visible: bool) -> void:
+	if _hud == null or not is_instance_valid(_hud):
+		var scene := get_tree().current_scene
+		if scene != null:
+			_hud = scene.find_child("Hud", true, false) as CanvasLayer
+	if _hud != null and is_instance_valid(_hud):
+		_hud.visible = is_visible
 
 func set_coins(amount: int) -> void:
 	_coins = maxi(amount, 0)
@@ -110,6 +203,12 @@ func set_coins(amount: int) -> void:
 
 func get_coins() -> int:
 	return _coins
+
+func add_coins(amount: int) -> void:
+	if amount <= 0:
+		return
+	set_coins(_coins + amount)
+	coins_changed.emit(_coins)
 
 func get_level(upgrade_id: String) -> int:
 	return int(_levels.get(upgrade_id, 0))
@@ -135,7 +234,7 @@ func _build_card(upgrade: Dictionary) -> void:
 	var card := PanelContainer.new()
 	card.custom_minimum_size = Vector2(350, 190)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.add_theme_stylebox_override("panel", _make_card_style())
+	card.theme_type_variation = &"CardPanel"
 
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 10)
@@ -190,7 +289,6 @@ func _build_card(upgrade: Dictionary) -> void:
 	var buy_button := Button.new()
 	buy_button.custom_minimum_size = Vector2(112, 44)
 	buy_button.add_theme_font_size_override("font_size", 18)
-	_apply_button_styles(buy_button)
 	buy_button.pressed.connect(_on_buy_pressed.bind(id))
 	footer.add_child(buy_button)
 
@@ -207,14 +305,18 @@ func _refresh_all() -> void:
 func _refresh_card(id: String) -> void:
 	var upgrade: Dictionary = _upgrades[id]
 	var level: int = _levels[id]
+	var is_seed := bool(upgrade.get("seed", false))
 	var max_level: int = upgrade["max_level"]
-	var maxed := level >= max_level
 	var cost := _cost_for(id)
 	var button: Button = _buttons[id]
 	var cost_label: Label = _cost_labels[id]
-	_level_labels[id].text = "Lv. %d / %d" % [level, max_level]
 
-	if maxed:
+	if is_seed:
+		_level_labels[id].text = "Bought x%d" % level
+	else:
+		_level_labels[id].text = "Lv. %d / %d" % [level, max_level]
+
+	if not is_seed and level >= max_level:
 		button.text = "Maxed"
 		button.disabled = true
 		cost_label.text = "Owned"
@@ -237,20 +339,105 @@ func _on_buy_pressed(id: String) -> void:
 	if upgrade.is_empty():
 		return
 	var level: int = _levels[id]
-	if level >= int(upgrade["max_level"]):
+	var is_seed := bool(upgrade.get("seed", false))
+	if not is_seed and level >= int(upgrade["max_level"]):
 		return
 	var cost := _cost_for(id)
 	if _coins < cost:
 		return
 	_coins -= cost
 	_levels[id] = level + 1
-	status_label.text = "%s upgraded to Lv. %d." % [upgrade["name"], _levels[id]]
+	if is_seed:
+		_grant_seed()
+		status_label.text = "Bought %s." % upgrade["name"]
+	else:
+		status_label.text = "%s upgraded to Lv. %d." % [upgrade["name"], _levels[id]]
+		_apply_weapon_upgrade(id, _levels[id])
+		_apply_stat_upgrade(id, _levels[id])
 	_update_coin_label()
 	_refresh_all()
 	_flash_card(id)
 	coins_changed.emit(_coins)
 	coins_spent.emit(cost)
-	upgrade_purchased.emit(id, _levels[id])
+	if is_seed:
+		seed_purchased.emit(CABBAGE_SEED)
+	else:
+		upgrade_purchased.emit(id, _levels[id])
+
+func _apply_stat_upgrade(id: String, level: int) -> void:
+	match id:
+		"health":
+			_apply_health_upgrade(level)
+		"harvest":
+			_apply_harvest_upgrade(level)
+
+func _apply_health_upgrade(level: int) -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	if player == null:
+		return
+	var previous := int(player.get_meta(BONUS_MAX_HEALTH_META, 0))
+	var target := level * HEALTH_BONUS_PER_LEVEL
+	var delta := target - previous
+	if delta == 0:
+		return
+	player.set_meta(BONUS_MAX_HEALTH_META, target)
+	var states = player.get("states")
+	if not (states is Array):
+		return
+	for state in states:
+		if state == null:
+			continue
+		var current = state.get("current_health")
+		if current != null:
+			state.set("current_health", float(current) + float(delta))
+
+func _apply_harvest_upgrade(level: int) -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	if player == null:
+		return
+	player.set_meta(HARVEST_BONUS_META, level * HARVEST_BONUS_PER_LEVEL)
+
+func _apply_weapon_upgrade(id: String, level: int) -> void:
+	var tiers: Array
+	var slot := -1
+	match id:
+		"melee":
+			tiers = MELEE_WEAPON_TIERS
+			slot = MELEE_WEAPON_SLOT
+		"ranged":
+			tiers = RANGED_WEAPON_TIERS
+			slot = RANGED_WEAPON_SLOT
+		_:
+			return
+	if tiers.is_empty():
+		return
+	var player := get_tree().get_first_node_in_group("player")
+	if player == null:
+		return
+	var weapons = player.get("weapons")
+	if not (weapons is Array) or slot >= weapons.size():
+		return
+	var new_weapon: BaseWeapon = tiers[clampi(level - 1, 0, tiers.size() - 1)]
+	var previous = weapons[slot]
+	if previous == new_weapon:
+		return
+	weapons[slot] = new_weapon
+	if player.get("current_weapon") == previous:
+		player.call("equip", slot)
+
+func _grant_seed() -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	if player == null:
+		return
+	var seeds = player.get("seeds")
+	if not (seeds is Array):
+		return
+	seeds.append(CABBAGE_SEED)
+	var states = player.get("states")
+	if states is Array:
+		for state in states:
+			if state != null:
+				state.set("seeds", seeds)
 
 func _update_coin_label() -> void:
 	coin_label.text = str(_coins)
@@ -262,58 +449,6 @@ func _flash_card(id: String) -> void:
 	card.modulate = Color(0.72, 1.0, 0.72, 1.0)
 	var tween := create_tween()
 	tween.tween_property(card, "modulate", Color.WHITE, 0.35)
-
-func _make_card_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.09, 0.11, 0.15, 1.0)
-	style.border_width_left = 1
-	style.border_width_top = 1
-	style.border_width_right = 1
-	style.border_width_bottom = 1
-	style.border_color = Color(0.25, 0.5, 0.8, 0.35)
-	style.corner_radius_top_left = 12
-	style.corner_radius_top_right = 12
-	style.corner_radius_bottom_right = 12
-	style.corner_radius_bottom_left = 12
-	style.content_margin_left = 20.0
-	style.content_margin_top = 18.0
-	style.content_margin_right = 20.0
-	style.content_margin_bottom = 18.0
-	return style
-
-func _apply_button_styles(button: Button) -> void:
-	button.add_theme_stylebox_override("normal", _make_button_style(Color(0.12, 0.14, 0.18, 1.0)))
-	button.add_theme_stylebox_override("hover", _make_button_style(Color(0.16, 0.3, 0.48, 1.0)))
-	button.add_theme_stylebox_override("pressed", _make_button_style(Color(0.1, 0.2, 0.34, 1.0)))
-	button.add_theme_stylebox_override("focus", _make_focus_style())
-	button.add_theme_stylebox_override("disabled", _make_button_style(Color(0.09, 0.1, 0.13, 1.0)))
-
-func _make_button_style(color: Color) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = color
-	style.corner_radius_top_left = 8
-	style.corner_radius_top_right = 8
-	style.corner_radius_bottom_right = 8
-	style.corner_radius_bottom_left = 8
-	style.content_margin_left = 16.0
-	style.content_margin_top = 10.0
-	style.content_margin_right = 16.0
-	style.content_margin_bottom = 10.0
-	return style
-
-func _make_focus_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0, 0, 0, 0)
-	style.border_width_left = 2
-	style.border_width_top = 2
-	style.border_width_right = 2
-	style.border_width_bottom = 2
-	style.border_color = Color(0.35, 0.65, 1.0, 1.0)
-	style.corner_radius_top_left = 8
-	style.corner_radius_top_right = 8
-	style.corner_radius_bottom_right = 8
-	style.corner_radius_bottom_left = 8
-	return style
 
 func _on_close_pressed() -> void:
 	close()

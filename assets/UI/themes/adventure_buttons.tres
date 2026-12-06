@@ -1,0 +1,185 @@
+[gd_resource type="Theme" load_steps=24 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/UI/textures/buttons/button_brown.png" id="1_brown"]
+[ext_resource type="Texture2D" path="res://assets/UI/textures/buttons/button_grey.png" id="2_grey"]
+[ext_resource type="Texture2D" path="res://assets/UI/textures/panels/panel_brown_dark.png" id="3_panel"]
+[ext_resource type="Texture2D" path="res://assets/UI/textures/panels/panel_grey_dark.png" id="4_panel_grey"]
+[ext_resource type="Texture2D" path="res://assets/UI/textures/panels/panel_grey_bolts_red.png" id="5_panel_red"]
+[ext_resource type="Texture2D" path="res://assets/UI/textures/panels/panel_grey_bolts_dark.png" id="6_panel_bolts"]
+[ext_resource type="Texture2D" path="res://assets/UI/textures/checkboxes/checkbox_brown_checked.png" id="7_check"]
+[ext_resource type="Texture2D" path="res://assets/UI/textures/checkboxes/checkbox_brown_empty.png" id="8_uncheck"]
+[ext_resource type="Texture2D" path="res://assets/UI/textures/panels/panel_brown_dark_corners_b.png" id="10_corners_b"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_normal"]
+texture = ExtResource("1_brown")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+content_margin_left = 26.0
+content_margin_top = 10.0
+content_margin_right = 26.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hover"]
+texture = ExtResource("1_brown")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+content_margin_left = 26.0
+content_margin_top = 10.0
+content_margin_right = 26.0
+content_margin_bottom = 10.0
+modulate_color = Color(1.12, 1.12, 1.12, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pressed"]
+texture = ExtResource("1_brown")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+content_margin_left = 26.0
+content_margin_top = 10.0
+content_margin_right = 26.0
+content_margin_bottom = 10.0
+modulate_color = Color(0.82, 0.82, 0.82, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_disabled"]
+texture = ExtResource("2_grey")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+content_margin_left = 26.0
+content_margin_top = 10.0
+content_margin_right = 26.0
+content_margin_bottom = 10.0
+modulate_color = Color(0.72, 0.72, 0.72, 0.75)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_focus"]
+texture = ExtResource("2_grey")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+draw_center = false
+modulate_color = Color(1, 1, 1, 0.85)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_panel"]
+texture = ExtResource("3_panel")
+texture_margin_left = 24.0
+texture_margin_top = 24.0
+texture_margin_right = 24.0
+texture_margin_bottom = 24.0
+content_margin_left = 40.0
+content_margin_top = 32.0
+content_margin_right = 40.0
+content_margin_bottom = 32.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_background"]
+texture = ExtResource("10_corners_b")
+texture_margin_left = 32.0
+texture_margin_top = 32.0
+texture_margin_right = 32.0
+texture_margin_bottom = 32.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_prompt"]
+texture = ExtResource("3_panel")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 20.0
+content_margin_top = 8.0
+content_margin_right = 20.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card"]
+texture = ExtResource("4_panel_grey")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 20.0
+content_margin_top = 18.0
+content_margin_right = 20.0
+content_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_stats"]
+texture = ExtResource("4_panel_grey")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0
+content_margin_left = 28.0
+content_margin_top = 20.0
+content_margin_right = 28.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_coin"]
+texture = ExtResource("6_panel_bolts")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_slot"]
+texture = ExtResource("4_panel_grey")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+modulate_color = Color(1, 1, 1, 0.7)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_slot_selected"]
+texture = ExtResource("5_panel_red")
+texture_margin_left = 16.0
+texture_margin_top = 16.0
+texture_margin_right = 16.0
+texture_margin_bottom = 16.0
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+modulate_color = Color(1, 1, 1, 0.9)
+
+[resource]
+Button/colors/font_color = Color(0.22, 0.14, 0.08, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.45, 0.45, 1)
+Button/colors/font_focus_color = Color(0.22, 0.14, 0.08, 1)
+Button/colors/font_hover_color = Color(0.16, 0.1, 0.05, 1)
+Button/colors/font_pressed_color = Color(1, 0.96, 0.88, 1)
+Button/styles/disabled = SubResource("StyleBoxTexture_disabled")
+Button/styles/focus = SubResource("StyleBoxTexture_focus")
+Button/styles/hover = SubResource("StyleBoxTexture_hover")
+Button/styles/normal = SubResource("StyleBoxTexture_normal")
+Button/styles/pressed = SubResource("StyleBoxTexture_pressed")
+CardPanel/base_type = &"PanelContainer"
+CardPanel/styles/panel = SubResource("StyleBoxTexture_card")
+CheckBox/icons/checked = ExtResource("7_check")
+CheckBox/icons/checked_disabled = ExtResource("7_check")
+CheckBox/icons/unchecked = ExtResource("8_uncheck")
+CheckBox/icons/unchecked_disabled = ExtResource("8_uncheck")
+CoinPanel/base_type = &"PanelContainer"
+CoinPanel/styles/panel = SubResource("StyleBoxTexture_coin")
+Panel/styles/panel = SubResource("StyleBoxTexture_panel")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_panel")
+PromptPanel/base_type = &"PanelContainer"
+PromptPanel/styles/panel = SubResource("StyleBoxTexture_prompt")
+ScreenBackground/base_type = &"Panel"
+ScreenBackground/styles/panel = SubResource("StyleBoxTexture_background")
+SlotPanel/base_type = &"PanelContainer"
+SlotPanel/styles/panel = SubResource("StyleBoxTexture_slot")
+SlotPanelSelected/base_type = &"PanelContainer"
+SlotPanelSelected/styles/panel = SubResource("StyleBoxTexture_slot_selected")
+StatsPanel/base_type = &"PanelContainer"
+StatsPanel/styles/panel = SubResource("StyleBoxTexture_stats")

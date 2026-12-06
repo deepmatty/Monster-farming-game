@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BaseWeapon" format=3]
+
+[ext_resource type="Script" path="res://scripts/weapon/base_weapon.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/weapons/staff_A.gltf" id="2_scene"]
+
+[resource]
+script = ExtResource("1_script")
+name = "wand2"
+type = 1
+scene = ExtResource("2_scene")
+damage = 3
+attack_animation = &"Use_Item"
