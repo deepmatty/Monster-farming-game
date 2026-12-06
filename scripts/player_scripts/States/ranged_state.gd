@@ -18,6 +18,7 @@ func enter():
 	ranged_hitbox.monitoring = true
 	print("Do animation " + str(current_weapon.attack_animation))
 	player_base_anim.travel(current_weapon.attack_animation)
+	audio_manager.play_sfx_at_player(current_weapon.sound)
 	
 func exit():
 	ranged_hitbox.monitoring = false

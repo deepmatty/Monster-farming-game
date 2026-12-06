@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://c0wp7jt42t103"]
+
+[ext_resource type="Script" uid="uid://ds6re02dol76h" path="res://scripts/audio_design_enemy.gd" id="1_237yl"]
+[ext_resource type="AudioStream" uid="uid://cljju6g3fc6gm" path="res://assets/sounds/slide_and_click.wav" id="2_qwtin"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_237yl"]
+random_pitch = 1.0174797
+random_volume_offset_db = 0.3
+streams_count = 1
+stream_0/stream = ExtResource("2_qwtin")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qwtin"]
+
+[node name="AudioDesignEnemy" type="Node3D" unique_id=1083944182]
+script = ExtResource("1_237yl")
+
+[node name="FightingPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1235120157]
+stream = SubResource("AudioStreamRandomizer_237yl")
+volume_db = 0.1
+bus = &"SoundEffect"
+
+[node name="GeneralPlayer" type="AudioStreamPlayer3D" parent="." unique_id=664171419]
+stream = SubResource("AudioStreamRandomizer_qwtin")
+bus = &"Background"

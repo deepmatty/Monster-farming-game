@@ -16,6 +16,7 @@ var direction = Vector3.ZERO
 var player_hitbox: Area3D = null
 var ranged_hitbox: Area3D = null
 var seeds: Array[PlantBase] = []
+var audio_manager: AudioManager = null
 const lerp_speed = 10
 
 
@@ -47,8 +48,3 @@ func equip(new_weapon: BaseWeapon):
 	print("I equipped current_weapon")#+ "and i equipped" + str(current_weapon))
 	current_weapon = new_weapon
 	
-func change_head_height(delta: float, new_head_height: float):
-	# changing height of camera/head depending on the bone
-	bone_global = skeleton_3d.global_transform * skeleton_3d.get_bone_global_pose(bone_head)
-	#target_head_position = to_local(bone_global.origin) + head_offset
-	#head.position = lerp(head.position, target_head_position, lerp_speed * delta)

@@ -38,7 +38,6 @@
 [ext_resource type="PackedScene" uid="uid://dvtq2jrw0135u" path="res://assets/objects/farming/Wooden Fence Corner.glb" id="22_reqdo"]
 [ext_resource type="PackedScene" uid="uid://clywq014oksj2" path="res://assets/objects/farming/Wooden Fence Straight.glb" id="23_1pcxl"]
 [ext_resource type="PackedScene" uid="uid://cswrqs3pfpny4" path="res://assets/objects/nature/Rock_3_I_Color1.gltf" id="23_bcnlg"]
-[ext_resource type="PackedScene" uid="uid://ur6moa0kteg4" path="res://assets/objects/farming/Irrigated Soil Patch.glb" id="24_t3veo"]
 [ext_resource type="PackedScene" uid="uid://bcaje5itsxtr1" path="res://assets/objects/nature/Rock_3_K_Color1.gltf" id="27_f78dc"]
 [ext_resource type="PackedScene" uid="uid://myw56a7jfd4t" path="res://assets/objects/nature/Rock_3_L_Color1.gltf" id="28_id78t"]
 [ext_resource type="PackedScene" uid="uid://cy1tyu2le6um3" path="res://assets/objects/nature/Rock_3_M_Color1.gltf" id="29_n074y"]
@@ -108,8 +107,8 @@ shader_parameter/cirrus_absorption = 2.0
 shader_parameter/cirrus_sky_tint_fade = 0.5
 shader_parameter/cirrus_size = 1.0
 shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
-shader_parameter/cirrus_position1 = Vector2(0.57850575, 0.57850575)
-shader_parameter/cirrus_position2 = Vector2(0.57850575, 0.57850575)
+shader_parameter/cirrus_position1 = Vector2(0.3155705, 0.3155705)
+shader_parameter/cirrus_position2 = Vector2(0.3155705, 0.3155705)
 shader_parameter/cirrus_texture = ExtResource("2_2jvb4")
 shader_parameter/cumulus_visible = true
 shader_parameter/cumulus_intensity = 0.6
@@ -119,7 +118,7 @@ shader_parameter/cumulus_absorption = 2.0
 shader_parameter/cumulus_noise_freq = 2.7
 shader_parameter/cumulus_sky_tint_fade = 0.0
 shader_parameter/cumulus_size = 0.5
-shader_parameter/cumulus_position = Vector2(2.8924272, 2.8924272)
+shader_parameter/cumulus_position = Vector2(1.5778247, 1.5778247)
 shader_parameter/cumulus_texture = ExtResource("3_kajfp")
 shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
 shader_parameter/cumulus_mie_intensity = 1.0
@@ -204,7 +203,7 @@ last_lod = 0
 last_shadow_lod = 0
 lod0_range = 128.0
 
-[sub_resource type="Image" id="Image_s3nqp"]
+[sub_resource type="Image" id="Image_37q33"]
 data = {
 "data": PackedByteArray(255, 0, 72, 146, 36, 73, 146, 36, 255, 123, 0, 0, 84, 85, 85, 85),
 "format": "DXT5 RGBA8",
@@ -214,7 +213,7 @@ data = {
 }
 
 [sub_resource type="ImageTexture" id="ImageTexture_68pmt"]
-image = SubResource("Image_s3nqp")
+image = SubResource("Image_37q33")
 
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_43oql"]
 name = "green_block_v4"
@@ -645,148 +644,10 @@ transform = Transform3D(0.93575734, 0, 0.35265133, 0, 1, 0, -0.35265133, 0, 0.93
 transform = Transform3D(-0.57201326, 0, -0.82024443, 0, 1, 0, 0.82024443, 0, -0.57201326, -11.449514, 0, 24.433098)
 
 [node name="Plant1" parent="Stage/Soil" unique_id=1202770366 instance=ExtResource("48_s3nqp")]
-transform = Transform3D(3.026751, 0, 1.1706682, 0, 3.2452557, 0, -1.1706682, 0, 3.026751, -23.758064, 8.0901504e-05, 5.9209146)
+transform = Transform3D(3.0267518, 0, 1.1706684, 0, 3.2452557, 0, -1.1706684, 0, 3.0267518, -18.224066, 8.0901504e-05, 13.85646)
 
-[node name="Irrigated Soil Patch2" parent="Stage/Soil" unique_id=1569899584 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267496, 0, 1.1706676, 0, 3.2452543, 0, -1.1706676, 0, 3.0267496, -12.363306, 8.185518e-05, 6.3303356)
-
-[node name="Irrigated Soil Patch3" parent="Stage/Soil" unique_id=1956887171 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267496, 0, 1.1706676, 0, 3.2452543, 0, -1.1706676, 0, 3.0267496, -15.896849, 8.185518e-05, 7.690236)
-
-[node name="Irrigated Soil Patch4" parent="Stage/Soil" unique_id=961875008 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267496, 0, 1.1706676, 0, 3.2452543, 0, -1.1706676, 0, 3.0267496, -14.153814, 8.185518e-05, 6.99988)
-
-[node name="Irrigated Soil Patch5" parent="Stage/Soil" unique_id=72996122 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -10.402151, 8.280885e-05, 11.519813)
-
-[node name="Irrigated Soil Patch6" parent="Stage/Soil" unique_id=1164340591 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -13.935695, 8.280885e-05, 12.879714)
-
-[node name="Irrigated Soil Patch7" parent="Stage/Soil" unique_id=1746025266 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -12.192659, 8.280885e-05, 12.189357)
-
-[node name="Irrigated Soil Patch8" parent="Stage/Soil" unique_id=1983263920 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -11.082492, 8.0901504e-05, 9.770185)
-
-[node name="Irrigated Soil Patch9" parent="Stage/Soil" unique_id=1899543023 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -14.616035, 8.0901504e-05, 11.130086)
-
-[node name="Irrigated Soil Patch10" parent="Stage/Soil" unique_id=845340723 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -12.873, 8.0901504e-05, 10.43973)
-
-[node name="Irrigated Soil Patch11" parent="Stage/Soil" unique_id=1473219864 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -11.709105, 8.0901504e-05, 8.07892)
-
-[node name="Irrigated Soil Patch12" parent="Stage/Soil" unique_id=941309411 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -15.242648, 8.0901504e-05, 9.43882)
-
-[node name="Irrigated Soil Patch13" parent="Stage/Soil" unique_id=2007117237 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -13.499613, 8.0901504e-05, 8.748465)
-
-[node name="Irrigated Soil Patch14" parent="Stage/Soil" unique_id=1021225378 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -17.620522, 8.185518e-05, 8.359032)
-
-[node name="Irrigated Soil Patch17" parent="Stage/Soil" unique_id=463506721 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -16.966318, 8.0901504e-05, 10.107615)
-
-[node name="Irrigated Soil Patch18" parent="Stage/Soil" unique_id=536110606 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -20.499863, 8.0901504e-05, 11.467516)
-
-[node name="Irrigated Soil Patch19" parent="Stage/Soil" unique_id=26138311 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -18.756826, 8.0901504e-05, 10.77716)
-
-[node name="Irrigated Soil Patch20" parent="Stage/Soil" unique_id=1109267618 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -16.339706, 8.0901504e-05, 11.798882)
-
-[node name="Irrigated Soil Patch21" parent="Stage/Soil" unique_id=249072937 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -19.873251, 8.0901504e-05, 13.158783)
-
-[node name="Irrigated Soil Patch22" parent="Stage/Soil" unique_id=1679012150 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -18.130217, 8.0901504e-05, 12.468427)
-
-[node name="Irrigated Soil Patch23" parent="Stage/Soil" unique_id=567218818 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267496, 0, 1.1706678, 0, 3.245254, 0, -1.1706678, 0, 3.0267496, -15.6593685, 8.280885e-05, 13.548508)
-
-[node name="Irrigated Soil Patch24" parent="Stage/Soil" unique_id=625317028 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267496, 0, 1.1706678, 0, 3.245254, 0, -1.1706678, 0, 3.0267496, -19.192911, 8.280885e-05, 14.908408)
-
-[node name="Irrigated Soil Patch25" parent="Stage/Soil" unique_id=1770893612 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267496, 0, 1.1706678, 0, 3.245254, 0, -1.1706678, 0, 3.0267496, -17.449875, 8.280885e-05, 14.218053)
-
-[node name="Irrigated Soil Patch26" parent="Stage/Soil" unique_id=1251266 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -9.72542, 8.185518e-05, 13.279202)
-
-[node name="Irrigated Soil Patch27" parent="Stage/Soil" unique_id=1169425310 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -13.258965, 8.185518e-05, 14.639104)
-
-[node name="Irrigated Soil Patch29" parent="Stage/Soil" unique_id=1567451024 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -9.071217, 8.0901504e-05, 15.027786)
-
-[node name="Irrigated Soil Patch30" parent="Stage/Soil" unique_id=1913026108 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -12.604759, 8.0901504e-05, 16.387688)
-
-[node name="Irrigated Soil Patch31" parent="Stage/Soil" unique_id=410748846 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -10.861724, 8.0901504e-05, 15.69733)
-
-[node name="Irrigated Soil Patch32" parent="Stage/Soil" unique_id=1624980209 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -8.444605, 8.0901504e-05, 16.719053)
-
-[node name="Irrigated Soil Patch33" parent="Stage/Soil" unique_id=1756135238 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -11.978149, 8.0901504e-05, 18.078953)
-
-[node name="Irrigated Soil Patch34" parent="Stage/Soil" unique_id=517050510 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -10.235113, 8.0901504e-05, 17.388597)
-
-[node name="Irrigated Soil Patch35" parent="Stage/Soil" unique_id=282435434 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -7.764263, 8.280885e-05, 18.468681)
-
-[node name="Irrigated Soil Patch36" parent="Stage/Soil" unique_id=1678388812 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -11.297808, 8.280885e-05, 19.828583)
-
-[node name="Irrigated Soil Patch37" parent="Stage/Soil" unique_id=1222633771 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -9.554771, 8.280885e-05, 19.138226)
-
-[node name="Irrigated Soil Patch28" parent="Stage/Soil" unique_id=1199234786 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -11.515928, 8.185518e-05, 13.948747)
-
-[node name="Irrigated Soil Patch16" parent="Stage/Soil" unique_id=207374028 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -19.41103, 8.185518e-05, 9.028576)
-
-[node name="Irrigated Soil Patch38" parent="Stage/Soil" unique_id=2072581244 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -14.982634, 8.185518e-05, 15.307898)
-
-[node name="Irrigated Soil Patch39" parent="Stage/Soil" unique_id=2019923090 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -18.516178, 8.185518e-05, 16.667797)
-
-[node name="Irrigated Soil Patch41" parent="Stage/Soil" unique_id=1840381275 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -14.328434, 8.0901504e-05, 17.056484)
-
-[node name="Irrigated Soil Patch42" parent="Stage/Soil" unique_id=1221160851 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -17.861977, 8.0901504e-05, 18.416386)
-
-[node name="Irrigated Soil Patch43" parent="Stage/Soil" unique_id=608191040 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -16.118942, 8.0901504e-05, 17.726028)
-
-[node name="Irrigated Soil Patch44" parent="Stage/Soil" unique_id=1659235498 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -13.70182, 8.0901504e-05, 18.74775)
-
-[node name="Irrigated Soil Patch45" parent="Stage/Soil" unique_id=154832688 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -17.235363, 8.0901504e-05, 20.10765)
-
-[node name="Irrigated Soil Patch46" parent="Stage/Soil" unique_id=731250317 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -15.492328, 8.0901504e-05, 19.417294)
-
-[node name="Irrigated Soil Patch47" parent="Stage/Soil" unique_id=104078521 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -13.021479, 8.280885e-05, 20.49738)
-
-[node name="Irrigated Soil Patch48" parent="Stage/Soil" unique_id=1382130149 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -16.555023, 8.280885e-05, 21.857279)
-
-[node name="Irrigated Soil Patch49" parent="Stage/Soil" unique_id=2114373276 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.0267503, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.0267503, -14.811988, 8.280885e-05, 21.166924)
-
-[node name="Irrigated Soil Patch40" parent="Stage/Soil" unique_id=1427015738 instance=ExtResource("24_t3veo")]
-transform = Transform3D(3.02675, 0, 1.1706679, 0, 3.2452543, 0, -1.1706679, 0, 3.02675, -16.773144, 8.185518e-05, 15.977443)
+[node name="Plant2" parent="Stage/Soil" unique_id=1485501048 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267532, 0, 1.1706688, 0, 3.2452557, 0, -1.1706688, 0, 3.0267532, -17.607384, 8.0901504e-05, 15.73871)
 
 [node name="LightSwitch" parent="Stage" unique_id=1142041133 node_paths=PackedStringArray("day_night", "plants") instance=ExtResource("49_kisg1")]
 transform = Transform3D(12.271625, 0, 0, 0, 12.271625, 0, 0, 0, 12.271625, -0.86667687, 1.4066567, -2.5776217)

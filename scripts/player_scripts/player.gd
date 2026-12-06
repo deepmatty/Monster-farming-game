@@ -3,6 +3,8 @@ extends CharacterBody3D
 const MOUSE_SENS = 0.2
 const FULL_HEATH := 300
 
+const ITEM_EQUIP = preload("uid://cul4rt40dfxxa")
+
 @onready var head: Node3D = $Head
 @onready var skeleton_3d: Skeleton3D = $Rig_Medium/Skeleton3D
 @onready var bone_head: int = skeleton_3d.find_bone("head")
@@ -13,6 +15,7 @@ const FULL_HEATH := 300
 @onready var weapon: BoneAttachment3D = $Rig_Medium/Skeleton3D/Weapon
 @onready var ray: RayCast3D = $Head/PlayerCamera/InteractCast
 @onready var interactText: Label = get_node_or_null("/root/Main/UI/InteractionLabel")
+@onready var audio_design: AudioManager = $AudioDesign
 
 
 # States
@@ -58,6 +61,7 @@ func _ready() -> void:
 		state.player_hitbox = player_hitbox
 		state.ranged_hitbox = ranged_hitbox
 		state.seeds = seeds
+		state.audio_manager = audio_design
 		state_name_dict[state.name] = state
 		state.equip(current_weapon)
 	active_state = states[0]
@@ -107,3 +111,5 @@ func equip(i: int):
 		weapon.add_child(current_weapon.scene.instantiate())
 	for state in states:
 		state.equip(current_weapon)
+	audio_design.play_sfx_at_player(ITEM_EQUIP)
+	

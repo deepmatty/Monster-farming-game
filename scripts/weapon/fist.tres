@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="BaseWeapon" format=3 uid="uid://88kyxa5aun6x"]
 
 [ext_resource type="Script" uid="uid://dtqtu54fhms23" path="res://scripts/weapon/base_weapon.gd" id="1_w2pp6"]
+[ext_resource type="AudioStream" uid="uid://3w045pmbdtoh" path="res://assets/sounds/punch.wav" id="2_6c7ae"]
 
 [resource]
 script = ExtResource("1_w2pp6")
 name = "fist"
 attack_animation = &"Punch"
+sound = ExtResource("2_6c7ae")
 metadata/_custom_type_script = "uid://dtqtu54fhms23"

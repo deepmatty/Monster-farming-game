@@ -11,6 +11,7 @@
 [ext_resource type="Animation" uid="uid://codmrnt7rtovy" path="res://assets/animation/Rig_Medium_Animation/Animations/Hit_B.res" id="9_hitb"]
 [ext_resource type="PackedScene" uid="uid://dbn0t4vi00t08" path="res://scenes/particles.tscn" id="12_sifpr"]
 [ext_resource type="PackedScene" uid="uid://c0xka7knlvbs7" path="res://scenes/spark.tscn" id="13_8f5at"]
+[ext_resource type="PackedScene" uid="uid://c0wp7jt42t103" path="res://scenes/audio_design_enemy.tscn" id="14_8f5at"]
 [ext_resource type="Script" uid="uid://ce6gol7a5aq3h" path="res://scripts/attack_relay.gd" id="98_relay"]
 [ext_resource type="Animation" uid="uid://dp85axa8b0xcy" path="res://assets/animation/Rig_Medium_Animation/Animations/Death_A.res" id="99_death"]
 
@@ -127,5 +128,7 @@ shape = SubResource("BoxShape3D_hitbox")
 [node name="RangedParticles" parent="." unique_id=968144884 instance=ExtResource("12_sifpr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.023667544, 0.7099719, -0.27201253)
 spark_line = ExtResource("13_8f5at")
+
+[node name="AudioDesignEnemy" parent="." unique_id=1083944182 instance=ExtResource("14_8f5at")]
 
 [editable path="Skeleton_Minion"]

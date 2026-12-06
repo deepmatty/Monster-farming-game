@@ -18,7 +18,7 @@ func enter():
 	hit_bodies.clear()
 	player_hitbox.monitoring = true
 	player_base_anim.travel(current_weapon.attack_animation)
-	print("Do animation " + str(current_weapon.attack_animation))
+	audio_manager.play_sfx_at_player(current_weapon.sound)
 
 func exit():
 	player_hitbox.monitoring = false

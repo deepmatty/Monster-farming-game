@@ -11,17 +11,14 @@ var finished_growing: bool
 var is_planted := false
 var my_plant: PlantBase
 
-func plant(new_plant: PlantBase):
-	print("got plant: " + new_plant.plant_name)
-	if is_planted:
+func plant_or_harvest(new_plant: PlantBase):
+	if is_planted && not finished_growing:
 		return
-	days_since_plant = 0
-	finished_growing = false
-	my_plant = new_plant
-	if my_plant and my_plant.plant_scene:
-		print("Tried planting a plant")
-		plant_spot.add_child(my_plant.plant_scene.instantiate())
-	is_planted = true
+	# harvesting
+	if is_planted:
+		harvest()
+	else:
+		plant(new_plant)
 	
 func new_day():
 	if my_plant == null or is_planted == false:
@@ -30,7 +27,17 @@ func new_day():
 	if days_since_plant >= my_plant.days_to_grow:
 		grow()
 
-func remove_plant():
+func plant(new_plant: PlantBase):
+	days_since_plant = 0
+	finished_growing = false
+	my_plant = new_plant
+	if my_plant and my_plant.plant_scene:
+		print("Tried planting a plant")
+		plant_spot.add_child(my_plant.plant_scene.instantiate())
+	is_planted = true
+
+func harvest():
+	# TODO: get money
 	is_planted = false
 	my_plant = null
 	for child in plant_spot.get_children():
@@ -45,3 +52,4 @@ func grow():
 		print("Plant grew")
 		plant_spot.add_child(my_plant.grown_scene.instantiate())
 		finished_growing = true
+		
