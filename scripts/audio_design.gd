@@ -1,8 +1,6 @@
 extends Node3D
 class_name AudioManager 
 
-
-
 @onready var sfx_player: AudioStreamPlayer3D = $SFXPlayer
 @onready var music_player: AudioStreamPlayer3D = $MusicPlayer
 @onready var foot_step_timer: Timer = $FootSteps/FootStepTimer
