@@ -1,7 +1,8 @@
-[gd_resource type="Resource" script_class="BaseWeapon" format=3]
+[gd_resource type="Resource" script_class="BaseWeapon" format=3 uid="uid://4uykvvfvuxsu"]
 
-[ext_resource type="Script" path="res://scripts/weapon/base_weapon.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://assets/weapons/staff_B.gltf" id="2_scene"]
+[ext_resource type="Script" uid="uid://dtqtu54fhms23" path="res://scripts/weapon/base_weapon.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://dynh7ppvucx1x" path="res://assets/weapons/staff_B.gltf" id="2_scene"]
+[ext_resource type="AudioStream" uid="uid://5vxpdyd60iwd" path="res://assets/sounds/light_match.wav" id="3_w7u6w"]
 
 [resource]
 script = ExtResource("1_script")
@@ -10,3 +11,4 @@ type = 1
 scene = ExtResource("2_scene")
 damage = 5
 attack_animation = &"Use_Item"
+sound = ExtResource("3_w7u6w")

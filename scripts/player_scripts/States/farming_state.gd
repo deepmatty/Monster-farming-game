@@ -31,15 +31,16 @@ func process(delta: float):
 		switch_state("idle")
 		return
 
-# TODO: add harvesting here
-func plant_or_harvest():
-	print("plant()")
-	if seeds.is_empty():
-		print("No seeds available!")
-		return
+func plant_or_harvest() -> void:
 	for area in player_hitbox.get_overlapping_areas():
 		var soil = area.get_parent()
-		if soil is Plant and soil.plant_or_harvest(seeds[0]):
-			seeds.pop_front()
-			return
+		if soil is Plant:
+			var seed = seeds[0] if not seeds.is_empty() else null
+			var result = soil.plant_or_harvest(seed)
+			if result == Plant.Result.PLANTED:
+				seeds.pop_front()
+			if result != Plant.Result.NOTHING:
+				return
+	if seeds.is_empty():
+		print("No seeds available!")
 	
