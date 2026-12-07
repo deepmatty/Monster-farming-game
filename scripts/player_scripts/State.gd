@@ -2,12 +2,7 @@
 extends Resource
 class_name PlayerState
 
-# MERGE-NOTE(wavesystem): bkranz2-uni - current_health was per state, now proxies player.health (UI/store updated too)
-# Shared via the player so every state sees the same health
-var current_health: int:
-	get: return character.health if character else 0
-	set(value):
-		if character: character.health = value
+var current_health: int
 
 var character: CharacterBody3D = null
 var head: Node3D = null
@@ -32,7 +27,6 @@ func enter()
 func exit()
 
 func take_hit(damage := 1) -> void:
-	current_health = current_health - damage
 	print("current_health: " + str(current_health))
 	if current_health <= 0:
 		print("Tried entering dying")

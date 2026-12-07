@@ -2,11 +2,12 @@ extends CharacterBody3D
  
 const MOUSE_SENS = 0.2
 const FULL_HEATH := 300
-
-# MERGE-NOTE(wavesystem): bkranz2-uni - single shared health, see State.current_health
-var health: int = FULL_HEATH
-
 const ITEM_EQUIP = preload("uid://cul4rt40dfxxa")
+
+# everything to do with UI
+
+var current_health: int = FULL_HEATH
+
 
 @onready var head: Node3D = $Head
 @onready var skeleton_3d: Skeleton3D = $Rig_Medium/Skeleton3D
@@ -51,6 +52,10 @@ func _input(event: InputEvent) -> void:
 			equip(index)
 
 func _ready() -> void:
+	# set ui for health 
+	Events.health_changed.emit.call_deferred(current_health, FULL_HEATH)
+	# set ui for weapons
+	
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	current_weapon = weapons[0]
 	for state in states:
@@ -58,7 +63,7 @@ func _ready() -> void:
 		state.head = head
 		state.skeleton_3d = skeleton_3d
 		state.bone_head = bone_head
-		state.current_health = FULL_HEATH
+		state.current_health = current_health
 		state.player_animation_tree = player_animation_tree
 		state.player_base_anim = player_base_anim
 		state.player_hitbox = player_hitbox
@@ -106,6 +111,10 @@ func take_hit(damage:= 1):
 		return
 	_invincible_until = Time.get_ticks_msec() + HIT_INVINCIBLE_MS
 	print("take hit")
+	current_health = max(current_health - damage, 0)
+	Events.health_changed.emit(current_health, FULL_HEATH)
+	for state in states:
+		state.current_health = current_health
 	active_state.take_hit(damage)
 
 # equip current weapon

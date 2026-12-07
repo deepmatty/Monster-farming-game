@@ -138,9 +138,9 @@ func _sync_health(force := false) -> void:
 	_last_max_health = maximum
 	hud.set_health(current, maximum)
 
-# MERGE-NOTE(wavesystem): jorge - reads player.health now; old per-state sum removed
+# MERGE-NOTE(wavesystem): jorge - reads player.current_health (bkranz2-uni's health fix); old per-state sum removed
 func _read_player_health(player: Node, _maximum: float) -> float:
-	var health = player.get("health")
+	var health = player.get("current_health")
 	if health != null:
 		return float(health)
 	var active_state = player.get("active_state")
