@@ -27,14 +27,12 @@ func enter()
 func exit()
 
 func take_hit(damage := 1) -> void:
-	current_health = current_health - damage
 	print("current_health: " + str(current_health))
 	if current_health <= 0:
 		print("Tried entering dying")
 		switch_state("dying")
 		return
-	switch_state("hurt")
-	return
+	# MERGE-NOTE(wavesystem): bkranz2-uni - removed switch_state("hurt"): no player stagger, attacks keep going
 	
 func switch_state(state_name: String):
 	if character:
@@ -48,3 +46,10 @@ func equip(new_weapon: BaseWeapon):
 	print("I equipped current_weapon")#+ "and i equipped" + str(current_weapon))
 	current_weapon = new_weapon
 	
+
+# MERGE-NOTE(wavesystem): bkranz2-uni - added: steer while attacking, brake when there is no input
+func move_with_input(delta: float, speed: float) -> void:
+	var input_dir := Input.get_vector("left", "right", "forward", "backward")
+	direction = lerp(direction, (character.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), delta * lerp_speed)
+	character.velocity.x = direction.x * speed
+	character.velocity.z = direction.z * speed

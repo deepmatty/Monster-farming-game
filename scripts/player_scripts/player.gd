@@ -2,8 +2,12 @@ extends CharacterBody3D
  
 const MOUSE_SENS = 0.2
 const FULL_HEATH := 300
-
 const ITEM_EQUIP = preload("uid://cul4rt40dfxxa")
+
+# everything to do with UI
+
+var current_health: int = FULL_HEATH
+
 
 @onready var head: Node3D = $Head
 @onready var skeleton_3d: Skeleton3D = $Rig_Medium/Skeleton3D
@@ -48,6 +52,10 @@ func _input(event: InputEvent) -> void:
 			equip(index)
 
 func _ready() -> void:
+	# set ui for health 
+	Events.health_changed.emit.call_deferred(current_health, FULL_HEATH)
+	# set ui for weapons
+	
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	current_weapon = weapons[0]
 	for state in states:
@@ -55,7 +63,7 @@ func _ready() -> void:
 		state.head = head
 		state.skeleton_3d = skeleton_3d
 		state.bone_head = bone_head
-		state.current_health = FULL_HEATH
+		state.current_health = current_health
 		state.player_animation_tree = player_animation_tree
 		state.player_base_anim = player_base_anim
 		state.player_hitbox = player_hitbox
@@ -92,12 +100,21 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-# invincible during hurt or dying
+# MERGE-NOTE(wavesystem): bkranz2-uni - hurt state no longer used, short invincibility after a hit instead
+const HIT_INVINCIBLE_MS := 400
+var _invincible_until := 0
+
+# invincible right after a hit or while dying
 func take_hit(damage:= 1):
-	if active_state.name == "hurt" || active_state.name == "dying" || active_state.name == "dead":
+	if Time.get_ticks_msec() < _invincible_until || active_state.name == "dying" || active_state.name == "dead":
 		print("did not enter take_hit")
 		return
+	_invincible_until = Time.get_ticks_msec() + HIT_INVINCIBLE_MS
 	print("take hit")
+	current_health = max(current_health - damage, 0)
+	Events.health_changed.emit(current_health, FULL_HEATH)
+	for state in states:
+		state.current_health = current_health
 	active_state.take_hit(damage)
 
 # equip current weapon

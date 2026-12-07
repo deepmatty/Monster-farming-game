@@ -31,6 +31,11 @@ var retarget_timer := 0.0
 
 const HIT_TIME = 0.4
 
+# knock back when hit by ranged attack
+var knock_back = Vector3.ZERO
+var knock_time = 50.0
+var knock_strength := 4.0
+
 enum State {
 	ChaseState,
 	AttackState
@@ -51,6 +56,10 @@ func _physics_process(delta: float) -> void:
 		return
 	if player == null:
 		return
+	
+	knock_back = knock_back.move_toward(Vector3.ZERO, knock_time * delta)
+	
+	
 	retarget_timer -= delta
 	if retarget_timer <= 0.0:
 		agent.target_position = player.global_position
@@ -68,9 +77,14 @@ func _physics_process(delta: float) -> void:
 		if dir.length() > 0.01:
 			var target_velocity := dir.normalized() * speed
 			var horizontal := Vector2(velocity.x, velocity.z).move_toward(Vector2(target_velocity.x, target_velocity.z), acceleration * delta)
-			velocity.x = horizontal.x
-			velocity.z = horizontal.y
+			velocity.x = horizontal.x + knock_back[0]
+			# MERGE-NOTE(wavesystem): bkranz2-uni - knock_back[1] was the y axis, should be z
+			velocity.z = horizontal.y + knock_back.z
 			rotation.y = lerp_angle(rotation.y, atan2(-dir.x, -dir.z), turn_speed * delta)
+	# MERGE-NOTE(wavesystem): bkranz2-uni - added: use knockback velocity while staggered
+	if is_hit:
+		velocity.x = knock_back.x
+		velocity.z = knock_back.z
 	if not is_on_floor():
 		velocity.y -= 9.8 * delta
 	move_and_slide()
@@ -82,6 +96,9 @@ func set_state(new_state: State) -> void:
 	play_state_animation()
 
 func play_state_animation() -> void:
+	# MERGE-NOTE(wavesystem): bkranz2-uni - added: keep the hit animation from being overwritten
+	if is_hit:
+		return
 	match state:
 		State.ChaseState:
 			anim.play("warrior/Running_B")
@@ -110,7 +127,7 @@ func attack() -> void:
 		if body.is_in_group("player") and body.has_method("take_hit"):
 			body.take_hit(damage)
 			
-func take_ranged_hit(patient_place: Vector3,amount := 1): # TODO: sparkles launched from here
+func take_ranged_hit(player_place: Vector3, amount := 1): # TODO: sparkles launched from here
 	if is_dead:
 		return
 	health = max(health - amount, 0)
@@ -118,15 +135,22 @@ func take_ranged_hit(patient_place: Vector3,amount := 1): # TODO: sparkles launc
 	
 	# launch attack particles
 	if ranged_particles != null:
-		ranged_particles.launch(patient_place, global_position)
+		ranged_particles.launch(player_place, global_position)
 	
 	if health == 0:
 		die()
 		return
 	is_hit = true
-	anim.play("warrior/Hit_A")
+	anim.play("warrior/Hit_B")
+	
+	var dir := (global_position - player_place).normalized()
+	knock_back = dir * knock_strength
+	
 	await anim.animation_finished
+	# MERGE-NOTE(wavesystem): bkranz2-uni - added: resume move/attack animation after hit
 	is_hit = false
+	if not is_dead:
+		play_state_animation()
 			
 func take_hit(amount := 1) -> void:
 	if is_dead:
@@ -140,6 +164,9 @@ func take_hit(amount := 1) -> void:
 	anim.play("warrior/Hit_B")
 	await anim.animation_finished
 	is_hit = false
+	# MERGE-NOTE(wavesystem): bkranz2-uni - added: resume move/attack animation after hit
+	if not is_dead:
+		play_state_animation()
 
 func die() -> void:
 	is_dead = true

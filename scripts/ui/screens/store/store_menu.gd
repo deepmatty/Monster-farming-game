@@ -381,15 +381,14 @@ func _apply_health_upgrade(level: int) -> void:
 	if delta == 0:
 		return
 	player.set_meta(BONUS_MAX_HEALTH_META, target)
-	var states = player.get("states")
-	if not (states is Array):
+	# MERGE-NOTE(wavesystem): jorge - adds to player.current_health (bkranz2-uni's health fix) and syncs the states
+	var current = player.get("current_health")
+	if current == null:
 		return
-	for state in states:
-		if state == null:
-			continue
-		var current = state.get("current_health")
-		if current != null:
-			state.set("current_health", float(current) + float(delta))
+	player.set("current_health", int(current + delta))
+	for state in player.get("states"):
+		if state != null:
+			state.set("current_health", int(current + delta))
 
 func _apply_harvest_upgrade(level: int) -> void:
 	var player := get_tree().get_first_node_in_group("player")

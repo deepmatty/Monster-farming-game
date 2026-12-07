@@ -19,6 +19,10 @@ config/icon="res://icon.svg"
 
 buses/default_bus_layout="uid://cid4wfel3g27x"
 
+[autoload]
+
+Events="*uid://bn1abjq1axtkx"
+
 [display]
 
 window/stretch/mode="canvas_items"

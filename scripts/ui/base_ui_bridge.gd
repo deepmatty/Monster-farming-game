@@ -138,16 +138,11 @@ func _sync_health(force := false) -> void:
 	_last_max_health = maximum
 	hud.set_health(current, maximum)
 
-func _read_player_health(player: Node, maximum: float) -> float:
-	var states = player.get("states")
-	if states is Array and not states.is_empty():
-		var total := 0.0
-		for state in states:
-			var value = state.get("current_health")
-			if value == null:
-				return -1.0
-			total += float(value)
-		return total - maximum * (states.size() - 1)
+# MERGE-NOTE(wavesystem): jorge - reads player.current_health (bkranz2-uni's health fix); old per-state sum removed
+func _read_player_health(player: Node, _maximum: float) -> float:
+	var health = player.get("current_health")
+	if health != null:
+		return float(health)
 	var active_state = player.get("active_state")
 	if active_state == null:
 		return -1.0
@@ -208,6 +203,10 @@ func _show_focus_prompt(target: Node) -> void:
 			if plant.my_plant != null:
 				total_days = plant.my_plant.days_to_grow
 			hud.show_interaction_prompt("Growing... %d/%d days" % [plant.days_since_plant, total_days])
+		return
+	# MERGE-NOTE(wavesystem): jorge - added: objects can show their own prompt (light switch)
+	if target.has_method("get_interaction_prompt"):
+		hud.show_interaction_prompt(target.call("get_interaction_prompt"))
 		return
 	if target.has_method("interact"):
 		hud.show_interaction_prompt("[E] Interact")
