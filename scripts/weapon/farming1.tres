@@ -5,6 +5,7 @@
 
 [resource]
 script = ExtResource("1_86wdv")
+name = "Farming"
 type = 2
 scene = ExtResource("1_nam6g")
 attack_animation = &"Use_Item"

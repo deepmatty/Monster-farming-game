@@ -4,7 +4,6 @@ const MOUSE_SENS = 0.2
 const FULL_HEATH := 300
 const ITEM_EQUIP = preload("uid://cul4rt40dfxxa")
 
-# everything to do with UI
 
 var current_health: int = FULL_HEATH
 
@@ -50,10 +49,16 @@ func _input(event: InputEvent) -> void:
 		if index != -1:
 			equip(index)
 
+
+func _set_ui():
+	Events.health_changed.emit(current_health, FULL_HEATH)
+	for i in range(weapons.size()):
+		Events.bought_new_weapon.emit(weapons[i], i)
+	Events.equip_new_weapon.emit(0)
+
+
 func _ready() -> void:
-	# set ui for health 
-	Events.health_changed.emit.call_deferred(current_health, FULL_HEATH)
-	# set ui for weapons
+
 	
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	current_weapon = weapons[0]
@@ -74,6 +79,9 @@ func _ready() -> void:
 		state.equip(current_weapon)
 	active_state = states[0]
 	active_state.enter()
+	
+	# set ui for player related things
+	call_deferred("_set_ui")
 
 func switch_state(state_name: String):
 	active_state = state_name_dict[state_name]
@@ -102,13 +110,21 @@ func take_hit(damage:= 1):
 
 # TODO: update weapon type
 func upgrade_weapon(new_weapon: BaseWeapon):
+	var index_changed: int = -1
 	if new_weapon.type == BaseWeapon.WeaponType.MELEE:
 		weapons[1] = new_weapon
+		index_changed = 1
 	elif new_weapon.type == BaseWeapon.WeaponType.RANGED:
 		weapons[2] = new_weapon
+		index_changed = 2
 	elif new_weapon.type == BaseWeapon.WeaponType.FARMING:
 		weapons[3] == new_weapon
-	
+		index_changed = 3
+	# Signal events for HUD
+	Events.bought_new_weapon.emit(new_weapon, index_changed)
+
+# TODO: add shop 
+
 
 # equip current weapon
 func equip(i: int):
@@ -121,5 +137,7 @@ func equip(i: int):
 		weapon.add_child(current_weapon.scene.instantiate())
 	for state in states:
 		state.equip(current_weapon)
+	# Audio
 	audio_design.play_sfx_at_player(ITEM_EQUIP)
-	
+	# Signal to HUD, to update hud
+	Events.equip_new_weapon.emit(i)

@@ -6,9 +6,8 @@
 
 [resource]
 script = ExtResource("1_pnyt0")
-plant_name = "plant"
+plant_name = "Cabbage"
 plant_scene = ExtResource("2_ynyi6")
 grown_scene = ExtResource("1_74ajd")
 days_to_grow = 1
-price = 35
 metadata/_custom_type_script = "uid://dmkoyx667mmf0"

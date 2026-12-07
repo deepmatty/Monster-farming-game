@@ -9,7 +9,7 @@ var _viewport: SubViewport
 var _preview_root: Node3D
 var _camera: Camera3D
 var _model: Node3D
-var _weapon: Resource
+var _weapon: BaseWeapon
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE

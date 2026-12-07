@@ -38,8 +38,6 @@ func _ready() -> void:
 	_add_damage_numbers(enemies)
 	_connect_world_events()
 
-#func _process(delta: float) -> void:
-
 func _find_enemies() -> Array[Node]:
 	var result: Array[Node] = []
 	_collect_enemies(level, result)
