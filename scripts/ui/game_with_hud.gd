@@ -38,6 +38,7 @@ func _ready() -> void:
 	_add_death_screen()
 	_add_damage_numbers(enemies)
 	_connect_world_events()
+	_wire_wave_manager()
 
 func _process(delta: float) -> void:
 	if _poll_health:
@@ -175,16 +176,11 @@ func _sync_player_health(force := false) -> void:
 	_last_max_health = maximum
 	_hud.call("set_health", current, maximum)
 
-func _read_player_health(player: Node, maximum: float) -> float:
-	var states = player.get("states")
-	if states is Array and not states.is_empty():
-		var total := 0.0
-		for state in states:
-			var value = state.get("current_health")
-			if value == null:
-				return -1.0
-			total += float(value)
-		return total - maximum * (states.size() - 1)
+# MERGE-NOTE(wavesystem): jorge - reads player.health now; old per-state sum removed
+func _read_player_health(player: Node, _maximum: float) -> float:
+	var health = player.get("health")
+	if health != null:
+		return float(health)
 	var active_state = player.get("active_state")
 	if active_state == null:
 		return -1.0
@@ -223,6 +219,26 @@ func _update_monster_counter() -> void:
 func _on_enemy_died() -> void:
 	_alive_enemies = maxi(_alive_enemies - 1, 0)
 	_monsters_defeated += 1
+	_update_monster_counter()
+
+# MERGE-NOTE(wavesystem): jorge - added: wave signals feed the monster counter
+func _wire_wave_manager() -> void:
+	var wave_manager := level.find_child("WaveManager", true, false) as WaveManager
+	if wave_manager == null:
+		return
+	wave_manager.enemy_spawned.connect(_on_wave_enemy_spawned)
+	wave_manager.enemy_killed.connect(_on_wave_enemy_killed)
+	wave_manager.monsters_remaining_changed.connect(_on_wave_monsters_remaining_changed)
+
+func _on_wave_enemy_spawned(enemy: Node) -> void:
+	var spawned: Array[Node] = [enemy]
+	_ensure_attack_tracks(spawned)
+
+func _on_wave_enemy_killed(_enemy: Node) -> void:
+	_monsters_defeated += 1
+
+func _on_wave_monsters_remaining_changed(count: int) -> void:
+	_alive_enemies = count
 	_update_monster_counter()
 
 func _ensure_attack_tracks(enemies: Array[Node]) -> void:

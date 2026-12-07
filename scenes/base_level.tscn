@@ -52,6 +52,7 @@
 [ext_resource type="PackedScene" uid="uid://j4mef8xudb8t" path="res://assets/objects/other/low_poly_well.glb" id="43_c7yt6"]
 [ext_resource type="PackedScene" uid="uid://dlrsoc8ke7js2" path="res://scenes/plant.tscn" id="48_s3nqp"]
 [ext_resource type="PackedScene" uid="uid://cpaglauyh7ay4" path="res://scenes/light_switch.tscn" id="49_kisg1"]
+[ext_resource type="Script" uid="uid://cgv63s3302im3" path="res://scripts/wave_manager.gd" id="60_wave"]
 [ext_resource type="Script" uid="uid://22ney5lgh8v6" path="res://scripts/day_night.gd" id="52_nfnvy"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s3nqp"]
@@ -574,6 +575,7 @@ transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 6.
 
 [node name="Terrain3D" type="Terrain3D" parent="Stage" unique_id=918798324]
 data_directory = "res://assets/terrain"
+collision_mode = 3
 material = SubResource("Terrain3DMaterial_oox4p")
 assets = SubResource("Terrain3DAssets_fal5o")
 displacement_sharpness = 0.5
@@ -649,10 +651,11 @@ transform = Transform3D(3.0267518, 0, 1.1706684, 0, 3.2452557, 0, -1.1706684, 0,
 [node name="Plant2" parent="Stage/Soil" unique_id=1485501048 instance=ExtResource("48_s3nqp")]
 transform = Transform3D(3.0267532, 0, 1.1706688, 0, 3.2452557, 0, -1.1706688, 0, 3.0267532, -17.607384, 8.0901504e-05, 15.73871)
 
-[node name="LightSwitch" parent="Stage" unique_id=1142041133 node_paths=PackedStringArray("day_night", "plants") instance=ExtResource("49_kisg1")]
+[node name="LightSwitch" parent="Stage" unique_id=1142041133 node_paths=PackedStringArray("day_night", "plants", "wave_manager") instance=ExtResource("49_kisg1")]
 transform = Transform3D(12.271625, 0, 0, 0, 12.271625, 0, 0, 0, 12.271625, -0.86667687, 1.4066567, -2.5776217)
 day_night = NodePath("../../Enviroment/DayNightController")
 plants = [NodePath("../Soil/Plant1")]
+wave_manager = NodePath("../../WaveManager")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2092446445]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.544117, -0.05129361, 0.21932411)
@@ -754,24 +757,24 @@ sides = 16
 
 [node name="UI" parent="." unique_id=1009944792 instance=ExtResource("2_dbkse")]
 
-[node name="InteractionLabel" type="Label" parent="UI" unique_id=1864505980]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.43939394
-anchor_top = 0.5736437
-anchor_right = 0.56060606
-anchor_bottom = 0.6093029
-grow_horizontal = 2
-grow_vertical = 2
-text = "Press E to interact"
-metadata/_edit_use_anchors_ = true
+[node name="WaveManager" type="Node3D" parent="." unique_id=1873402219 node_paths=PackedStringArray("spawn_points")]
+script = ExtResource("60_wave")
+enemy_scenes = Array[PackedScene]([ExtResource("2_0n1tn"), ExtResource("4_oox4p")])
+spawn_points = NodePath("SpawnPoints")
 
-[node name="Warrior" parent="." unique_id=285134248 instance=ExtResource("2_0n1tn")]
-transform = Transform3D(-0.26064378, 0, 0.965435, 0, 1, 0, -0.965435, 0, -0.26064378, -23.864788, 0, 0.3579955)
+[node name="SpawnPoints" type="Node3D" parent="WaveManager" unique_id=1873402220]
 
-[node name="Minion" parent="." unique_id=1321458811 instance=ExtResource("4_oox4p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.942062, -0.05127491, 15.479015)
-speed = 4.0
+[node name="SpawnPoint1" type="Marker3D" parent="WaveManager/SpawnPoints" unique_id=1873402221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.864788, 0, 0.3579955)
+
+[node name="SpawnPoint2" type="Marker3D" parent="WaveManager/SpawnPoints" unique_id=1873402222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.942062, 0, 15.479015)
+
+[node name="SpawnPoint3" type="Marker3D" parent="WaveManager/SpawnPoints" unique_id=1873402223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.434994, 0, 20.325928)
+
+[node name="SpawnPoint4" type="Marker3D" parent="WaveManager/SpawnPoints" unique_id=1873402224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 56.588783)
 
 [node name="PauseMenu" parent="." unique_id=1154240082 instance=ExtResource("3_pause")]
 

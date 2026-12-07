@@ -3,6 +3,9 @@ extends CharacterBody3D
 const MOUSE_SENS = 0.2
 const FULL_HEATH := 300
 
+# MERGE-NOTE(wavesystem): bkranz2-uni - single shared health, see State.current_health
+var health: int = FULL_HEATH
+
 const ITEM_EQUIP = preload("uid://cul4rt40dfxxa")
 
 @onready var head: Node3D = $Head
@@ -92,11 +95,16 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-# invincible during hurt or dying
+# MERGE-NOTE(wavesystem): bkranz2-uni - hurt state no longer used, short invincibility after a hit instead
+const HIT_INVINCIBLE_MS := 400
+var _invincible_until := 0
+
+# invincible right after a hit or while dying
 func take_hit(damage:= 1):
-	if active_state.name == "hurt" || active_state.name == "dying" || active_state.name == "dead":
+	if Time.get_ticks_msec() < _invincible_until || active_state.name == "dying" || active_state.name == "dead":
 		print("did not enter take_hit")
 		return
+	_invincible_until = Time.get_ticks_msec() + HIT_INVINCIBLE_MS
 	print("take hit")
 	active_state.take_hit(damage)
 

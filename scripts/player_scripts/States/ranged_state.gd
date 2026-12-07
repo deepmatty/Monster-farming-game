@@ -25,6 +25,8 @@ func exit():
 
 func process(delta: float):
 	elapsed += delta
+	# MERGE-NOTE(wavesystem): bkranz2-uni - added, otherwise velocity was kept and the player slid
+	move_with_input(delta, WalkingState.WALKING_SPEED)
 	
 	if not hit_done and (player_base_anim.get_current_node() == current_weapon.attack_animation): 
 		hit_done = true

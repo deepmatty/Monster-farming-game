@@ -381,15 +381,10 @@ func _apply_health_upgrade(level: int) -> void:
 	if delta == 0:
 		return
 	player.set_meta(BONUS_MAX_HEALTH_META, target)
-	var states = player.get("states")
-	if not (states is Array):
-		return
-	for state in states:
-		if state == null:
-			continue
-		var current = state.get("current_health")
-		if current != null:
-			state.set("current_health", float(current) + float(delta))
+	# MERGE-NOTE(wavesystem): jorge - adds to player.health instead of every state
+	var current = player.get("health")
+	if current != null:
+		player.set("health", int(current + delta))
 
 func _apply_harvest_upgrade(level: int) -> void:
 	var player := get_tree().get_first_node_in_group("player")
