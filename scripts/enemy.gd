@@ -142,7 +142,7 @@ func take_ranged_hit(player_place: Vector3, amount := 1): # TODO: sparkles launc
 	is_hit = true
 	anim.play("warrior/Hit_B")
 	
-	var dir:  = (global_position - -player_place).normalized()
+	var dir := (global_position - player_place).normalized()
 	knock_back = dir * knock_strength
 	
 	await anim.animation_finished
