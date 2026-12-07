@@ -2,12 +2,11 @@ extends CharacterBody3D
  
 const MOUSE_SENS = 0.2
 const FULL_HEATH := 300
-
 const ITEM_EQUIP = preload("uid://cul4rt40dfxxa")
 
 # everything to do with UI
 
-
+var current_health: int = FULL_HEATH
 
 
 @onready var head: Node3D = $Head
@@ -52,6 +51,10 @@ func _input(event: InputEvent) -> void:
 			equip(index)
 
 func _ready() -> void:
+	# set ui for health 
+	Events.health_changed.emit.call_deferred(current_health, FULL_HEATH)
+	# set ui for weapons
+	
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	current_weapon = weapons[0]
 	for state in states:
@@ -59,7 +62,7 @@ func _ready() -> void:
 		state.head = head
 		state.skeleton_3d = skeleton_3d
 		state.bone_head = bone_head
-		state.current_health = FULL_HEATH
+		state.current_health = current_health
 		state.player_animation_tree = player_animation_tree
 		state.player_base_anim = player_base_anim
 		state.player_hitbox = player_hitbox
@@ -77,7 +80,6 @@ func switch_state(state_name: String):
 
 func _physics_process(delta: float) -> void:
 
-	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	if active_state.has_method("process"):
@@ -91,13 +93,22 @@ func take_hit(damage:= 1):
 		print("did not enter take_hit")
 		return
 	print("take hit")
+	current_health = max(current_health - damage, 0)
+	Events.health_changed.emit(current_health, FULL_HEATH)
+	for state in states:
+		state.current_health = current_health
 	active_state.take_hit(damage)
 
-func upgrade_weapon(new_weapon: BaseWeapon):
-	if new_weapon.WeaponType == BaseWeapon.WeaponType.MELEE:
-		print("New Sword")
-		
 
+# TODO: update weapon type
+func upgrade_weapon(new_weapon: BaseWeapon):
+	if new_weapon.type == BaseWeapon.WeaponType.MELEE:
+		weapons[1] = new_weapon
+	elif new_weapon.type == BaseWeapon.WeaponType.RANGED:
+		weapons[2] = new_weapon
+	elif new_weapon.type == BaseWeapon.WeaponType.FARMING:
+		weapons[3] == new_weapon
+	
 
 # equip current weapon
 func equip(i: int):

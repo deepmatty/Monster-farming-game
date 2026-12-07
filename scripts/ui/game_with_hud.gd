@@ -32,19 +32,13 @@ func _ready() -> void:
 	_ensure_attack_tracks(enemies)
 	_swap_ui()
 	_setup_hud()
-	_wire_health()
 	_wire_enemy_count(enemies)
 	_add_store()
 	_add_death_screen()
 	_add_damage_numbers(enemies)
 	_connect_world_events()
 
-func _process(delta: float) -> void:
-	if _poll_health:
-		_sync_player_health()
-	if not _death_shown:
-		_elapsed_seconds += delta
-		_check_player_death()
+#func _process(delta: float) -> void:
 
 func _find_enemies() -> Array[Node]:
 	var result: Array[Node] = []
@@ -118,95 +112,6 @@ func _exit_tree() -> void:
 		return
 	if _events.time_changed.is_connected(_on_time_changed):
 		_events.time_changed.disconnect(_on_time_changed)
-
-func _check_player_death() -> void:
-	if _death_screen == null:
-		return
-	if _player == null:
-		_player = get_tree().get_first_node_in_group("player")
-	if _player == null:
-		return
-	var active_state = _player.get("active_state")
-	if active_state == null:
-		return
-	if str(active_state.name) != "dead":
-		return
-	_show_death()
-
-func _show_death() -> void:
-	_death_shown = true
-	var coins_remaining := 0
-	if _store != null:
-		coins_remaining = int(_store.get_coins())
-	var stats := {
-		"day": _current_day,
-		"monsters_defeated": _monsters_defeated,
-		"upgrades_bought": _upgrades_bought,
-		"coins_spent": _coins_spent,
-		"coins_remaining": coins_remaining,
-		"time_survived": _elapsed_seconds,
-	}
-	_death_screen.call("show_death", stats)
-
-func _wire_health() -> void:
-	if _hud == null:
-		return
-	_player = get_tree().get_first_node_in_group("player")
-	if _player != null and _player.has_signal("health_changed"):
-		_poll_health = false
-		if not _player.health_changed.is_connected(_on_player_health_changed):
-			_player.health_changed.connect(_on_player_health_changed)
-	_sync_player_health(true)
-
-func _sync_player_health(force := false) -> void:
-	if _hud == null:
-		return
-	if _player == null:
-		_player = get_tree().get_first_node_in_group("player")
-	if _player == null:
-		return
-	var maximum := _get_player_max_health(_player, 1.0)
-	var current := _read_player_health(_player, maximum)
-	if current < 0.0:
-		return
-	if not force and is_equal_approx(current, _last_health) and is_equal_approx(maximum, _last_max_health):
-		return
-	_last_health = current
-	_last_max_health = maximum
-	_hud.call("set_health", current, maximum)
-
-func _read_player_health(player: Node, maximum: float) -> float:
-	var states = player.get("states")
-	if states is Array and not states.is_empty():
-		var total := 0.0
-		for state in states:
-			var value = state.get("current_health")
-			if value == null:
-				return -1.0
-			total += float(value)
-		return total - maximum * (states.size() - 1)
-	var active_state = player.get("active_state")
-	if active_state == null:
-		return -1.0
-	var value = active_state.get("current_health")
-	if value == null:
-		return -1.0
-	return float(value)
-
-func _get_player_max_health(player: Node, fallback: float) -> float:
-	var maximum := maxf(fallback, 1.0)
-	var script = player.get_script()
-	if script != null:
-		var constants: Dictionary = script.get_script_constant_map()
-		if constants.has("FULL_HEATH"):
-			maximum = float(constants["FULL_HEATH"])
-	return maxf(maximum + float(player.get_meta(BONUS_MAX_HEALTH_META, 0)), 1.0)
-
-func _on_player_health_changed(current: float, maximum: float) -> void:
-	if _hud != null:
-		_hud.call("set_health", current, maximum)
-	_last_health = current
-	_last_max_health = maximum
 
 func _wire_enemy_count(enemies: Array[Node]) -> void:
 	_alive_enemies = enemies.size()

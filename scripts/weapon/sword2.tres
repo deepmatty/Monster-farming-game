@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_script")
-name = "sword2"
+name = "Steel Sword"
 scene = ExtResource("2_scene")
 damage = 5
 attack_animation = &"Slice"

@@ -6,7 +6,7 @@
 
 [resource]
 script = ExtResource("1_script")
-name = "wand2"
+name = "Wooden Wand"
 type = 1
 scene = ExtResource("2_scene")
 damage = 3

@@ -1,11 +1,14 @@
 extends RayCast3D
 class_name InteractRay
 
+# TODO: show interact
+signal show_interact()
+signal stop_interact()
+
 @onready var interactText: Label = get_node_or_null("/root/Main/UI/InteractionLabel")
 const ITEM_EQUIP = preload("uid://cul4rt40dfxxa")
 var target: Node = null
 var enab := true
-
 
 func _physics_process(_delta: float) -> void:
 	var new_target: Node = null

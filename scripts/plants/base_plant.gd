@@ -6,4 +6,5 @@ class_name PlantBase
 @export var plant_scene: PackedScene
 @export var grown_scene: PackedScene
 @export var days_to_grow: int
-@export var price: int 
+@export var sell_price: int 
+@export var buy_price: int 

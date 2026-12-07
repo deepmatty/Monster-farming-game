@@ -1,6 +1,8 @@
 extends Node3D
 class_name AudioManager 
 
+
+
 @onready var sfx_player: AudioStreamPlayer3D = $SFXPlayer
 @onready var music_player: AudioStreamPlayer3D = $MusicPlayer
 @onready var foot_step_timer: Timer = $FootSteps/FootStepTimer
@@ -24,7 +26,6 @@ func change_music(new_music: AudioStream):
 		return
 	music_player.stream = new_music
 	music_player.play()
-
 
 func play_footsteps(running: bool = false):
 	var interval := RUN_TIME if running else WALK_TIME
