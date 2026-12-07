@@ -10,7 +10,7 @@ func exit():
 	pass
 	
 func process(delta: float):
-	if Input.is_action_just_pressed("jump"): #and character.is_on_floor():
+	if Input.is_action_just_pressed("jump"):
 		switch_state("jump")
 		return
 	if Input.is_action_just_pressed("interact_with_e") and interact_ray.target:
