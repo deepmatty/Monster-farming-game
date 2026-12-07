@@ -5,6 +5,8 @@ signal coins_spent(amount: int)
 signal upgrade_purchased(upgrade_id: String, level: int)
 signal seed_purchased(seed: PlantBase)
 
+const COIN_ICON := preload("res://assets/UI/icons/CoinIcon_v1.png")
+const CABBAGE_SEED := preload("res://scripts/plants/plant1.tres")
 const TRADER_UNAVAILABLE_MESSAGE := "The trader hasn't arrived yet. Come back during the day."
 const TRADER_MESSAGE_SECONDS := 2.4
 const MELEE_WEAPON_SLOT := 1
@@ -13,10 +15,62 @@ const HEALTH_BONUS_PER_LEVEL := 50
 const HARVEST_BONUS_PER_LEVEL := 15
 const BONUS_MAX_HEALTH_META := "bonus_max_health"
 const HARVEST_BONUS_META := "harvest_bonus"
+const MELEE_WEAPON_TIERS := [
+	preload("res://scripts/weapon/sword2.tres"),
+	preload("res://scripts/weapon/sword3.tres"),
+	preload("res://scripts/weapon/sword4.tres"),
+]
+const RANGED_WEAPON_TIERS := [
+	preload("res://scripts/weapon/wand2.tres"),
+	preload("res://scripts/weapon/wand3.tres"),
+	preload("res://scripts/weapon/wand4.tres"),
+]
 
-@export var ranged_weapon: Array[BaseWeapon] = []
-@export var melee_weapon: Array[BaseWeapon] = []
-@export var player_upgrade: Array[PlayerUpgrade] = []
+const UPGRADES := [
+	{
+		"id": "melee",
+		"name": "Iron Sword",
+		"description": "A sturdier blade for the close-range slot.",
+		"base_cost": 50,
+		"cost_step": 35,
+		"max_level": 3,
+	},
+	{
+		"id": "ranged",
+		"name": "Oak Wand",
+		"description": "A focused wand for the long-range slot.",
+		"base_cost": 60,
+		"cost_step": 40,
+		"max_level": 3,
+	},
+	{
+		"id": "health",
+		"name": "Reinforced Heart",
+		"description": "+50 max health per level.",
+		"base_cost": 45,
+		"cost_step": 30,
+		"max_level": 3,
+	},
+	{
+		"id": "harvest",
+		"name": "Harvest Charm",
+		"description": "+15 coins per harvest, per level.",
+		"base_cost": 70,
+		"cost_step": 45,
+		"max_level": 3,
+	},
+	{
+		"id": "seed_cabbage",
+		"name": "Cabbage Seeds",
+		"description": "Plant them in the soil. Harvest after three day/night cycles for coins.",
+		"base_cost": 25,
+		"cost_step": 0,
+		"max_level": 0,
+		"seed": true,
+	},
+]
+
+@export var starting_coins := 120
 
 @onready var root: Control = $Root
 @onready var coin_label: Label = $Root/CenterContainer/Panel/VBox/Header/CoinBox/CoinRow/CoinLabel
@@ -38,7 +92,7 @@ var _cards := {}
 
 func _ready() -> void:
 	root.visible = false
-	#for upgrade in :
+	for upgrade in UPGRADES:
 		var id: String = upgrade["id"]
 		_upgrades[id] = upgrade
 		_levels[id] = 0

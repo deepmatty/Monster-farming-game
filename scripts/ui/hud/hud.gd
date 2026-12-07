@@ -125,21 +125,6 @@ func _weapon_display_name(weapon: BaseWeapon, index: int) -> String:
 		return FALLBACK_SLOT_NAMES[index] if index < FALLBACK_SLOT_NAMES.size() else "Item"
 	return weapon_name
 
-# TODO: called from death state, shows death screen
-#func _show_death() -> void:
-#	var coins_remaining := 0#
-	#if _store != null:
-	#	coins_remaining = int(_store.get_coins())
-	#var stats := {
-	#	"day": _current_day,
-#		"monsters_defeated": _monsters_defeated,
-#		"upgrades_bought": _upgrades_bought,
-#		"coins_spent": _coins_spent,
-#		"coins_remaining": coins_remaining,
-#		"time_survived": _elapsed_seconds,
-#	}
-#	_death_screen.call("show_death", stats)
-
 func _on_health_changed(current: float, maximum: float) -> void:
 	set_health(current, maximum)
 

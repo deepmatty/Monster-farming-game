@@ -29,6 +29,10 @@ var _current_day := INITIAL_DAY
 
 func _ready() -> void:
 	var enemies := _find_enemies()
+	# Add events to listen to player changes
+	Events.player_died.connect(_on_player_died)
+	#Events.currency_changed.connect(_on_currency_changed)
+	
 	_ensure_attack_tracks(enemies)
 	_swap_ui()
 	_setup_hud()
@@ -37,6 +41,7 @@ func _ready() -> void:
 	_add_death_screen()
 	_add_damage_numbers(enemies)
 	_connect_world_events()
+	
 
 func _find_enemies() -> Array[Node]:
 	var result: Array[Node] = []
@@ -91,6 +96,17 @@ func _on_store_coins_changed(amount: int) -> void:
 
 func _on_store_coins_spent(amount: int) -> void:
 	_coins_spent += amount
+
+func _on_player_died() -> void:
+	var stats := {
+		"day": 0,
+		"monsters_defeated": 0,
+		"upgrades_bought": 0,
+		"coins_spent": 0,
+		"coins_remaining": 0,
+		"time_survived": 0.00,
+	}
+	_death_screen.call("show_death", stats)
 
 func _on_store_upgrade_purchased(_upgrade_id: String, _level: int) -> void:
 	_upgrades_bought += 1

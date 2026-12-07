@@ -1,7 +1,7 @@
 extends CharacterBody3D
  
 const MOUSE_SENS = 0.2
-const FULL_HEATH := 300
+const FULL_HEATH := 5
 const ITEM_EQUIP = preload("uid://cul4rt40dfxxa")
 
 
