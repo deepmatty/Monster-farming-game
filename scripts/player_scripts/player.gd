@@ -1,12 +1,14 @@
 extends CharacterBody3D
- 
-const MOUSE_SENS = 0.2
-const FULL_HEATH := 5
+
 const ITEM_EQUIP = preload("uid://cul4rt40dfxxa")
+const MOUSE_SENS = 0.2
 
 
-var current_health: int = FULL_HEATH
+@export var full_health := 5 
+@export var starting_coins := 20
 
+var current_coins: int = starting_coins
+var current_health: int = full_health
 
 @onready var head: Node3D = $Head
 @onready var skeleton_3d: Skeleton3D = $Rig_Medium/Skeleton3D
@@ -51,7 +53,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _set_ui():
-	Events.health_changed.emit(current_health, FULL_HEATH)
+	Events.health_changed.emit(current_health, full_health)
 	for i in range(weapons.size()):
 		Events.bought_new_weapon.emit(weapons[i], i)
 	Events.equip_new_weapon.emit(0)
@@ -102,7 +104,7 @@ func take_hit(damage:= 1):
 		return
 	print("take hit")
 	current_health = max(current_health - damage, 0)
-	Events.health_changed.emit(current_health, FULL_HEATH)
+	Events.health_changed.emit(current_health, full_health)
 	for state in states:
 		state.current_health = current_health
 	active_state.take_hit(damage)
