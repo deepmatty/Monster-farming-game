@@ -1,13 +1,13 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://dpts66w2w8os2"]
 
-[ext_resource type="PackedScene" path="res://scenes/base_level.tscn" id="1_level"]
-[ext_resource type="Script" path="res://scripts/ui/game_with_hud.gd" id="2_script"]
+[ext_resource type="PackedScene" uid="uid://btgdic3rmeyrr" path="res://scenes/base_level.tscn" id="1_level"]
+[ext_resource type="Script" uid="uid://4e3lhc6klfae" path="res://scripts/ui/game_with_hud.gd" id="2_script"]
 
-[node name="Main" type="Node"]
+[node name="Main" type="Node" unique_id=907912845]
 script = ExtResource("2_script")
 
-[node name="BaseLevel" parent="." instance=ExtResource("1_level")]
+[node name="BaseLevel" parent="." unique_id=1880804467 instance=ExtResource("1_level")]
 
-[node name="UI" type="Control" parent="."]
-
-[node name="InteractionLabel" type="Label" parent="UI"]
+[node name="UI" type="Control" parent="." unique_id=572267609]
+layout_mode = 3
+anchors_preset = 0

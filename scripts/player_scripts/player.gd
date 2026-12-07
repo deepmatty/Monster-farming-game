@@ -5,6 +5,11 @@ const FULL_HEATH := 300
 
 const ITEM_EQUIP = preload("uid://cul4rt40dfxxa")
 
+# everything to do with UI
+
+
+
+
 @onready var head: Node3D = $Head
 @onready var skeleton_3d: Skeleton3D = $Rig_Medium/Skeleton3D
 @onready var bone_head: int = skeleton_3d.find_bone("head")
@@ -99,6 +104,12 @@ func take_hit(damage:= 1):
 		return
 	print("take hit")
 	active_state.take_hit(damage)
+
+func upgrade_weapon(new_weapon: BaseWeapon):
+	if new_weapon.WeaponType == BaseWeapon.WeaponType.MELEE:
+		print("New Sword")
+		
+
 
 # equip current weapon
 func equip(i: int):

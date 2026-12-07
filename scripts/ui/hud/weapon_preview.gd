@@ -47,7 +47,7 @@ func _ready() -> void:
 	if _weapon != null:
 		_build_model()
 
-func set_weapon(weapon: Resource) -> void:
+func set_weapon(weapon: BaseWeapon) -> void:
 	_weapon = weapon
 	if is_inside_tree():
 		_build_model()
