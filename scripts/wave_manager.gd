@@ -53,7 +53,7 @@ func start_wave(spawn_delay: float = 0.0) -> void:
 	_emit_remaining()
 	if spawn_delay > 0.0:
 		var wave := current_wave
-		await get_tree().create_timer(spawn_delay).timeout
+		await get_tree().create_timer(spawn_delay, false).timeout
 		if not is_inside_tree() or wave != current_wave:
 			return
 	_spawn_wave(current_wave)
@@ -76,7 +76,7 @@ func _spawn_wave(wave: int) -> void:
 		_left_to_spawn -= 1
 		_spawn_enemy(wave)
 		if _left_to_spawn > 0:
-			await get_tree().create_timer(spawn_interval).timeout
+			await get_tree().create_timer(spawn_interval, false).timeout
 			if not is_inside_tree():
 				return
 
