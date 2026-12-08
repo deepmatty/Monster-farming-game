@@ -77,9 +77,13 @@ func _physics_process(delta: float) -> void:
 		if dir.length() > 0.01:
 			var target_velocity := dir.normalized() * speed
 			var horizontal := Vector2(velocity.x, velocity.z).move_toward(Vector2(target_velocity.x, target_velocity.z), acceleration * delta)
-			velocity.x = horizontal.x + knock_back[0]
-			velocity.z = horizontal.y + knock_back[1]
+			velocity.x = horizontal.x + knock_back.x
+			velocity.z = horizontal.y + knock_back.z
 			rotation.y = lerp_angle(rotation.y, atan2(-dir.x, -dir.z), turn_speed * delta)
+	# MERGE-NOTE(wavesystem): bkranz2-uni - added: use knockback velocity while staggered
+	if is_hit:
+		velocity.x = knock_back.x
+		velocity.z = knock_back.z
 	if not is_on_floor():
 		velocity.y -= 9.8 * delta
 	move_and_slide()
@@ -91,6 +95,9 @@ func set_state(new_state: State) -> void:
 	play_state_animation()
 
 func play_state_animation() -> void:
+	# MERGE-NOTE(wavesystem): bkranz2-uni - added: keep the hit animation from being overwritten
+	if is_hit:
+		return
 	match state:
 		State.ChaseState:
 			anim.play("warrior/Running_B")
@@ -135,11 +142,14 @@ func take_ranged_hit(player_place: Vector3, amount := 1): # TODO: sparkles launc
 	is_hit = true
 	anim.play("warrior/Hit_B")
 	
-	var dir:  = (global_position - -player_place).normalized()
+	var dir := (global_position - player_place).normalized()
 	knock_back = dir * knock_strength
 	
 	await anim.animation_finished
+	# MERGE-NOTE(wavesystem): bkranz2-uni - added: resume move/attack animation after hit
 	is_hit = false
+	if not is_dead:
+		play_state_animation()
 			
 func take_hit(amount := 1) -> void:
 	if is_dead:
@@ -153,6 +163,9 @@ func take_hit(amount := 1) -> void:
 	anim.play("warrior/Hit_B")
 	await anim.animation_finished
 	is_hit = false
+	# MERGE-NOTE(wavesystem): bkranz2-uni - added: resume move/attack animation after hit
+	if not is_dead:
+		play_state_animation()
 
 func die() -> void:
 	is_dead = true
