@@ -45,5 +45,6 @@ func plant_or_harvest() -> void:
 			elif cost == -1:
 				Events.interaction_prompt_requested.emit("No seeds available!", BUTTON_BROWN)				
 			else: 
-				character.add_coins(cost)
+				if cost > 0:
+					character.add_coins(cost)
 			return

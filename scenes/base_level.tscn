@@ -107,8 +107,8 @@ shader_parameter/cirrus_absorption = 2.0
 shader_parameter/cirrus_sky_tint_fade = 0.5
 shader_parameter/cirrus_size = 1.0
 shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
-shader_parameter/cirrus_position1 = Vector2(0.5761514, 0.5761514)
-shader_parameter/cirrus_position2 = Vector2(0.5761514, 0.5761514)
+shader_parameter/cirrus_position1 = Vector2(0.31336567, 0.31336567)
+shader_parameter/cirrus_position2 = Vector2(0.31336567, 0.31336567)
 shader_parameter/cirrus_texture = ExtResource("2_2jvb4")
 shader_parameter/cumulus_visible = true
 shader_parameter/cumulus_intensity = 0.6
@@ -118,7 +118,7 @@ shader_parameter/cumulus_absorption = 2.0
 shader_parameter/cumulus_noise_freq = 2.7
 shader_parameter/cumulus_sky_tint_fade = 0.0
 shader_parameter/cumulus_size = 0.5
-shader_parameter/cumulus_position = Vector2(2.8806493, 2.8806493)
+shader_parameter/cumulus_position = Vector2(6.566654, 6.566654)
 shader_parameter/cumulus_texture = ExtResource("3_kajfp")
 shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
 shader_parameter/cumulus_mie_intensity = 1.0
@@ -704,10 +704,9 @@ transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0,
 [node name="Plant20" parent="Stage/Soil" unique_id=1520627489 instance=ExtResource("48_s3nqp")]
 transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -9.661884, 8.0901504e-05, 17.2237)
 
-[node name="LightSwitch" parent="Stage" unique_id=1142041133 node_paths=PackedStringArray("day_night", "plants", "wave_manager") instance=ExtResource("49_kisg1")]
+[node name="LightSwitch" parent="Stage" unique_id=1142041133 node_paths=PackedStringArray("day_night", "wave_manager") instance=ExtResource("49_kisg1")]
 transform = Transform3D(12.271625, 0, 0, 0, 12.271625, 0, 0, 0, 12.271625, -0.86667687, 1.4066567, -2.5776217)
 day_night = NodePath("../../Enviroment/DayNightController")
-plants = [NodePath("../Soil/Plant1"), NodePath("../Soil/Plant2"), NodePath("../Soil/Plant3"), NodePath("../Soil/Plant4"), NodePath("../Soil/Plant5"), NodePath("../Soil/Plant6"), null, null, null, null, null, null, null, null, null]
 wave_manager = NodePath("../../WaveManager")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2092446445]

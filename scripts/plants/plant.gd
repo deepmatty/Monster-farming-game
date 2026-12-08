@@ -11,6 +11,9 @@ var finished_growing: bool
 var is_planted := false
 var my_plant: PlantBase
 
+func _ready() -> void:
+	add_to_group("plants")
+
 func plant_or_harvest(new_plant: PlantBase) -> int:
 	var price = -1 
 	if is_planted and not finished_growing:
@@ -30,6 +33,7 @@ func new_day():
 		return
 	days_since_plant += 1
 	if days_since_plant >= my_plant.days_to_grow:
+		print("growing plant")
 		grow()
 
 func plant(new_plant: PlantBase):

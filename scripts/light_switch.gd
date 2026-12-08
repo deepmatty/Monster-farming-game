@@ -2,15 +2,16 @@ extends Node3D
 
 var is_night = false
 @export var day_night: Node
-@export var plants: Array[Plant] 
-# MERGE-NOTE(wavesystem): bkranz2-uni/Thu Anh Ma - wave_manager export, _ready, prompt and _set_night added; interact() rewritten
 @export var wave_manager: WaveManager
+
+var plants: Array[Plant] 
 
 func _ready() -> void:
 	if wave_manager:
 		wave_manager.wave_cleared.connect(_on_wave_cleared)
+	var plants = get_tree().get_nodes_in_group("plants")
+	print(str(plants.size()) + " added to the lightswitch")
 
-# MERGE-NOTE(wavesystem): was toggle_day_night(); night can only end when the wave is cleared
 func interact()-> void:
 	if day_night and day_night.has_method("set_daytime"):
 		if is_night:
@@ -21,7 +22,6 @@ func interact()-> void:
 		else:
 			_set_night(true)
 			if wave_manager:
-				# MERGE-NOTE(wavesystem): light_switch is shared - start_wave now takes a spawn delay
 				# let the sky finish turning to night before monsters show up
 				var delay = day_night.get("transition_time")
 				wave_manager.start_wave(delay if delay != null else 0.0)
