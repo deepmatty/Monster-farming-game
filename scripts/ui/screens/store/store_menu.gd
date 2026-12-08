@@ -20,7 +20,6 @@ const SEEDS := "seeds"
 var _player: Node
 var _upgrade_by_id := {}
 var _cards := {}
-var _hud: CanvasLayer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  # must work while paused
@@ -56,7 +55,6 @@ func open(player: Node) -> void:
 	_hide_trader_message()
 	_refresh_all()
 	root.visible = true
-	_set_hud_visible(false)
 	get_tree().paused = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	close_button.grab_focus()
@@ -142,14 +140,6 @@ func _show_trader_message(message: String, icon: Texture2D) -> void:
 
 func _hide_trader_message() -> void:
 	Events.interaction_prompt_hidden.emit()
-
-func _set_hud_visible(value: bool) -> void:
-	if not is_instance_valid(_hud):
-		var scene := get_tree().current_scene
-		if scene != null:
-			_hud = scene.find_child("Hud", true, false) as CanvasLayer
-	if is_instance_valid(_hud):
-		_hud.visible = value
 
 func _flash_card(key: String) -> void:
 	var card: Control = _cards[key]

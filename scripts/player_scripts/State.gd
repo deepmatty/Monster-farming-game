@@ -2,6 +2,8 @@
 extends Resource
 class_name PlayerState
 
+const BUTTON_BROWN = preload("uid://j5npfy8s7jju")
+
 var current_health: int
 
 var character: CharacterBody3D = null

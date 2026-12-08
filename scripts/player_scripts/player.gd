@@ -3,6 +3,8 @@ extends CharacterBody3D
 const ITEM_EQUIP = preload("uid://cul4rt40dfxxa")
 const MOUSE_SENS = 0.2
 
+@export var day_night_controller: Node
+
 
 @export var full_health := 5 
 @export var starting_coins := 20
@@ -21,6 +23,9 @@ var current_health: int
 @onready var audio_design: AudioManager = $AudioDesign
 @onready var interact_ray: InteractRay = $MeleeHitbox/CollisionShape3D/InteractRay
 
+# used for take_hit
+const HIT_INVINCIBLE_MS := 400
+var _invincible_until := 0
 
 # States
 @export var states: Array[PlayerState] = []
@@ -53,6 +58,11 @@ func _input(event: InputEvent) -> void:
 			KEY_4: index = 3 # farming
 		if index != -1:
 			equip(index)
+
+func is_daytime() -> bool:
+	if day_night_controller == null:
+		return false
+	return day_night_controller.is_daytime
 
 func _set_ui():
 	Events.health_changed.emit(current_health, full_health)
@@ -91,16 +101,6 @@ func _ready() -> void:
 	# set ui for player related things
 	call_deferred("_set_ui")
 
-func switch_state(state_name: String):
-	active_state = state_name_dict[state_name]
-
-func spend_coins(price: int) -> bool:
-	if current_coins < price:
-		return false
-	current_coins -= price
-	Events.currency_changed.emit(current_coins)
-	return true
-
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -109,11 +109,9 @@ func _physics_process(delta: float) -> void:
 		active_state.process(delta)
 	move_and_slide()
 
-# MERGE-NOTE(wavesystem): bkranz2-uni - hurt state no longer used, short invincibility after a hit instead
-const HIT_INVINCIBLE_MS := 400
-var _invincible_until := 0
 
 # invincible right after a hit or while dying
+# hurt state no longer used, short invincibility after a hit instead
 func take_hit(damage:= 1):
 	if Time.get_ticks_msec() < _invincible_until || active_state.name == "dying" || active_state.name == "dead":
 		print("did not enter take_hit")
@@ -126,7 +124,19 @@ func take_hit(damage:= 1):
 		state.current_health = current_health
 	active_state.take_hit(damage)
 
+func switch_state(state_name: String):
+	active_state = state_name_dict[state_name]
+
+func spend_coins(price: int) -> bool:
+	if current_coins < price:
+		return false
+	current_coins -= price
+	Events.currency_changed.emit(current_coins)
+	return true
+
+# get coins mostly from harvisting
 func add_coins(amount: int):
+	print("got "+ str(amount) + " of coins")
 	current_coins += amount
 	Events.currency_changed.emit(current_coins)
 
@@ -169,7 +179,6 @@ func _is_daytime() -> bool:
 func add_seed(seed: PlantBase):
 	seeds.append(seed)
 	
-
 func full_heal():
 	current_health = full_health
 	Events.health_changed.emit(current_health, full_health)

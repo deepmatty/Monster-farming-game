@@ -1,11 +1,6 @@
 extends Resource
 class_name PlayerUpgrade
 
-enum UpgrapeType {
-	HEALTH,
-	SPEED
-}
-
 @export var add_health: int 
 @export var name: String
 @export var type: String
