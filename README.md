@@ -1,1 +1,37 @@
-# Game_project
+# Monster Farming
+
+A 3D game group project
+
+## Overview
+
+**Monster Farming** is a first-person, single-player game where the player farms by day and fights monsters by night.
+
+## Design and Concept
+
+In medieval fantasy world, the player is a farmer by day and fights monsters by night. As the game progresses, the player can sell the crops they grow to defend against larger waves of monsters. The world is limited to the player moving around the farm. The game uses a first-person 3D perspective, and the player uses weapons such as swords and magic wands from this perspective.
+
+## Techologies
+
+Godot v4.7
+
+Everything is contained within the Godot ecosystem.
+
+## Game Architecture
+
+<u>Day and Night Cycle:</u> The game starts during daytime where the player can plant and farm. Afterwards, the player must manually switch to night time. There is a switch on the left side on the house the player has to interact with to switch to night. Once switched to night time, the player cannot switch back to day time. The game automatically switches back to day time when the player defeats all the monsters and continues after the UI summary screen.
+
+<u>State machines:</u> Both the player and the monsters move under the constraints of state machines. Currently, the player cannot do two movements at once, i.e. they cannot jump and attack simultaineously.
+
+<u>AI-based wave system:</u> The system has 3 difficulty modes: Easy, Normal and Hard. Future implementation allows the player to choose between the modes. Currently, the default mode is Normal. The modes will scale the metrics exponentially for enemy health, enemy speed, enemy attack damage. The scale is capped 1.5x of original base metric for all modes (?)
+
+<u>Health system:</u> The player has a health bar that renews (?) for each day. The player has 5 health points. Currently, the small monsters deal 1 base-damage and the big monsters deal 2 base-damage. The difficulty modes scales the attack damage. The player currently only deals 1 damage for every strike on every weapon.
+
+<u>Weapon fighting system:</u> In the beginning, the player can choose between 3 weapons and 1 melee attack. The attack strategies have different range and playstyle.
+
+<u>Interactable enviornment:</u> The player can interact objects in the enviornment. Currently, the player can plant and harvest, as well as switch from day to night with the light switch.
+
+<u>Planting system:</u>
+
+<u>Store and currency system:</u>
+
+## Tutorial and demo
