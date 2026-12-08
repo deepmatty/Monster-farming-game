@@ -4,7 +4,7 @@ const ITEM_EQUIP = preload("uid://cul4rt40dfxxa")
 const MOUSE_SENS = 0.2
 
 
-@export var full_health := 5 
+@export var full_health := 100
 @export var starting_coins := 20
 
 var current_coins: int = starting_coins
@@ -19,7 +19,7 @@ var current_health: int = full_health
 @onready var ranged_hitbox: Area3D = $RangedHitbox
 @onready var weapon: BoneAttachment3D = $Rig_Medium/Skeleton3D/Weapon
 @onready var audio_design: AudioManager = $AudioDesign
-@onready var interact_ray: InteractRay = $MeleeHitbox/CollisionShape3D/InteractRay
+@onready var interact_ray: InteractRay = $Head/PlayerCamera/InteractRay
 
 
 # States
