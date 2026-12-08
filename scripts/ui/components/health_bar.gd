@@ -23,6 +23,7 @@ func _ready() -> void:
 	set_health(fill.value, fill.max_value, false)
 
 func set_health(current: float, maximum: float, animate: bool = true) -> void:
+	print("set_health: ", current, " / ", maximum)
 	maximum = maxf(maximum, 1.0)
 	current = clampf(current, 0.0, maximum)
 	var previous := fill.value

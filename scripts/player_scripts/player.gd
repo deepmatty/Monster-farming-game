@@ -1,13 +1,14 @@
 extends CharacterBody3D
- 
-const MOUSE_SENS = 0.2
-const FULL_HEATH := 300
+
 const ITEM_EQUIP = preload("uid://cul4rt40dfxxa")
+const MOUSE_SENS = 0.2
 
-# everything to do with UI
 
-var current_health: int = FULL_HEATH
+@export var full_health := 5 
+@export var starting_coins := 20
 
+var current_coins: int = starting_coins
+var current_health: int = full_health
 
 @onready var head: Node3D = $Head
 @onready var skeleton_3d: Skeleton3D = $Rig_Medium/Skeleton3D
@@ -17,9 +18,8 @@ var current_health: int = FULL_HEATH
 @onready var player_hitbox: Area3D = $MeleeHitbox
 @onready var ranged_hitbox: Area3D = $RangedHitbox
 @onready var weapon: BoneAttachment3D = $Rig_Medium/Skeleton3D/Weapon
-@onready var ray: RayCast3D = $Head/PlayerCamera/InteractCast
-@onready var interactText: Label = get_node_or_null("/root/Main/UI/InteractionLabel")
 @onready var audio_design: AudioManager = $AudioDesign
+@onready var interact_ray: InteractRay = $MeleeHitbox/CollisionShape3D/InteractRay
 
 
 # States
@@ -35,10 +35,13 @@ var current_weapon: BaseWeapon
 @export var seeds: Array[PlantBase] = []
 
 func _input(event: InputEvent) -> void:
+	# Fix Mouse Input to the Screen
 	if event is InputEventMouseMotion:
 		rotate_y(deg_to_rad(-event.relative.x*MOUSE_SENS))
 		head.rotate_x(deg_to_rad(-event.relative.y*MOUSE_SENS))
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89), deg_to_rad(89))
+	
+	# Use Code from state if that state has the method "input"
 	if active_state.has_method("input"):
 		active_state.input(event)
 	if event.is_action_pressed("equip"):
@@ -51,11 +54,15 @@ func _input(event: InputEvent) -> void:
 		if index != -1:
 			equip(index)
 
+
+func _set_ui():
+	Events.health_changed.emit(current_health, full_health)
+	for i in range(weapons.size()):
+		Events.bought_new_weapon.emit(weapons[i], i)
+	Events.equip_new_weapon.emit(0)
+
+
 func _ready() -> void:
-	# set ui for health 
-	Events.health_changed.emit.call_deferred(current_health, FULL_HEATH)
-	# set ui for weapons
-	
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	current_weapon = weapons[0]
 	for state in states:
@@ -68,31 +75,22 @@ func _ready() -> void:
 		state.player_base_anim = player_base_anim
 		state.player_hitbox = player_hitbox
 		state.ranged_hitbox = ranged_hitbox
+		state.interact_ray = interact_ray
 		state.seeds = seeds
 		state.audio_manager = audio_design
 		state_name_dict[state.name] = state
 		state.equip(current_weapon)
 	active_state = states[0]
 	active_state.enter()
+	
+	# set ui for player related things
+	call_deferred("_set_ui")
 
 func switch_state(state_name: String):
 	active_state = state_name_dict[state_name]
 
 func _physics_process(delta: float) -> void:
-	
-	# TODO: maybe needs to be changed to state machine -> a bit awkward here
-	if ray.is_colliding():
-		var target = ray.get_collider().get_parent()
-		if target.has_method("interact"):
-			interactText.show()
-			if Input.is_action_just_pressed("interact_with_e"):
-				print("E pressed on: ", target)
-				target.interact()
-		else:
-			interactText.hide()
-	else:
-		interactText.hide()
-	
+
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	if active_state.has_method("process"):
@@ -112,10 +110,29 @@ func take_hit(damage:= 1):
 	_invincible_until = Time.get_ticks_msec() + HIT_INVINCIBLE_MS
 	print("take hit")
 	current_health = max(current_health - damage, 0)
-	Events.health_changed.emit(current_health, FULL_HEATH)
+	Events.health_changed.emit(current_health, full_health)
 	for state in states:
 		state.current_health = current_health
 	active_state.take_hit(damage)
+
+
+# TODO: update weapon type
+func upgrade_weapon(new_weapon: BaseWeapon):
+	var index_changed: int = -1
+	if new_weapon.type == BaseWeapon.WeaponType.MELEE:
+		weapons[1] = new_weapon
+		index_changed = 1
+	elif new_weapon.type == BaseWeapon.WeaponType.RANGED:
+		weapons[2] = new_weapon
+		index_changed = 2
+	elif new_weapon.type == BaseWeapon.WeaponType.FARMING:
+		weapons[3] == new_weapon
+		index_changed = 3
+	# Signal events for HUD
+	Events.bought_new_weapon.emit(new_weapon, index_changed)
+
+# TODO: add shop 
+
 
 # equip current weapon
 func equip(i: int):
@@ -128,5 +145,7 @@ func equip(i: int):
 		weapon.add_child(current_weapon.scene.instantiate())
 	for state in states:
 		state.equip(current_weapon)
+	# Audio
 	audio_design.play_sfx_at_player(ITEM_EQUIP)
-	
+	# Signal to HUD, to update hud
+	Events.equip_new_weapon.emit(i)

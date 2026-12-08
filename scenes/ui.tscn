@@ -1,7 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://cgyvm54tnsxyk"]
+[gd_scene format=3 uid="uid://cgyvm54tnsxyk"]
 
-[ext_resource type="Script" path="res://scripts/ui/base_ui_bridge.gd" id="1_bridge"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/HUD.tscn" id="2_hud"]
+[ext_resource type="PackedScene" uid="uid://ppfygfutfjgh" path="res://scenes/ui/hud/HUD.tscn" id="2_hud"]
 
 [node name="UI" type="Control" unique_id=1009944792]
 layout_mode = 3
@@ -11,14 +10,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("1_bridge")
 
-[node name="Hud" parent="." instance=ExtResource("2_hud")]
+[node name="Hud" parent="." unique_id=1228219413 instance=ExtResource("2_hud")]
 
-[node name="InteractionLabel" type="Label" parent="."]
+[node name="InteractionLabel" type="Label" parent="." unique_id=1424280458]
 visible = false
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 offset_right = 1.0
 offset_bottom = 1.0
-mouse_filter = 2

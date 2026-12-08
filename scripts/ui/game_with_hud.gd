@@ -4,7 +4,6 @@ const HUD_SCENE := preload("res://scenes/ui/hud/HUD.tscn")
 const STORE_SCENE := preload("res://scenes/ui/screens/store/store_menu.tscn")
 const DEATH_SCENE := preload("res://scenes/ui/screens/death/death_screen.tscn")
 const DAMAGE_NUMBERS_SCENE := preload("res://scenes/ui/damage_numbers.tscn")
-const BONUS_MAX_HEALTH_META := "bonus_max_health"
 const INITIAL_DAY := 1
 const INITIAL_HOUR := 8.0
 
@@ -13,13 +12,7 @@ var _store = null
 var _death_screen = null
 var _damage_numbers = null
 var _events = null
-var _player = null
 var _alive_enemies := 0
-var _last_health := -1.0
-var _last_max_health := -1.0
-var _poll_health := true
-var _death_shown := false
-var _elapsed_seconds := 0.0
 var _monsters_defeated := 0
 var _upgrades_bought := 0
 var _coins_spent := 0
@@ -29,23 +22,19 @@ var _current_day := INITIAL_DAY
 
 func _ready() -> void:
 	var enemies := _find_enemies()
+	# Add events to listen to player changes
+	Events.player_died.connect(_on_player_died)
+	#Events.currency_changed.connect(_on_currency_changed)
+	
 	_ensure_attack_tracks(enemies)
 	_swap_ui()
 	_setup_hud()
-	_wire_health()
 	_wire_enemy_count(enemies)
-	_add_store()
+#	_add_store()
 	_add_death_screen()
 	_add_damage_numbers(enemies)
 	_connect_world_events()
 	_wire_wave_manager()
-
-func _process(delta: float) -> void:
-	if _poll_health:
-		_sync_player_health()
-	if not _death_shown:
-		_elapsed_seconds += delta
-		_check_player_death()
 
 func _find_enemies() -> Array[Node]:
 	var result: Array[Node] = []
@@ -76,14 +65,14 @@ func _setup_hud() -> void:
 		return
 	_hud.call("set_time", INITIAL_DAY, INITIAL_HOUR)
 
-func _add_store() -> void:
-	_store = level.get_node_or_null("UI/StoreMenu")
-	if _store == null:
-		_store = STORE_SCENE.instantiate()
-		add_child(_store)
-	_store.coins_changed.connect(_on_store_coins_changed)
-	_store.coins_spent.connect(_on_store_coins_spent)
-	_store.upgrade_purchased.connect(_on_store_upgrade_purchased)
+#func _add_store() -> void:
+#	_store = level.get_node_or_null("UI/StoreMenu")
+#	if _store == null:
+#		_store = STORE_SCENE.instantiate()
+#		add_child(_store)
+#	_store.coins_changed.connect(_on_store_coins_changed)
+#	_store.coins_spent.connect(_on_store_coins_spent)
+#	_store.upgrade_purchased.connect(_on_store_upgrade_purchased)
 
 func _add_death_screen() -> void:
 	_death_screen = DEATH_SCENE.instantiate()
@@ -100,6 +89,17 @@ func _on_store_coins_changed(amount: int) -> void:
 
 func _on_store_coins_spent(amount: int) -> void:
 	_coins_spent += amount
+
+func _on_player_died() -> void:
+	var stats := {
+		"day": 0,
+		"monsters_defeated": 0,
+		"upgrades_bought": 0,
+		"coins_spent": 0,
+		"coins_remaining": 0,
+		"time_survived": 0.00,
+	}
+	_death_screen.call("show_death", stats)
 
 func _on_store_upgrade_purchased(_upgrade_id: String, _level: int) -> void:
 	_upgrades_bought += 1
@@ -119,90 +119,6 @@ func _exit_tree() -> void:
 		return
 	if _events.time_changed.is_connected(_on_time_changed):
 		_events.time_changed.disconnect(_on_time_changed)
-
-func _check_player_death() -> void:
-	if _death_screen == null:
-		return
-	if _player == null:
-		_player = get_tree().get_first_node_in_group("player")
-	if _player == null:
-		return
-	var active_state = _player.get("active_state")
-	if active_state == null:
-		return
-	if str(active_state.name) != "dead":
-		return
-	_show_death()
-
-func _show_death() -> void:
-	_death_shown = true
-	var coins_remaining := 0
-	if _store != null:
-		coins_remaining = int(_store.get_coins())
-	var stats := {
-		"day": _current_day,
-		"monsters_defeated": _monsters_defeated,
-		"upgrades_bought": _upgrades_bought,
-		"coins_spent": _coins_spent,
-		"coins_remaining": coins_remaining,
-		"time_survived": _elapsed_seconds,
-	}
-	_death_screen.call("show_death", stats)
-
-func _wire_health() -> void:
-	if _hud == null:
-		return
-	_player = get_tree().get_first_node_in_group("player")
-	if _player != null and _player.has_signal("health_changed"):
-		_poll_health = false
-		if not _player.health_changed.is_connected(_on_player_health_changed):
-			_player.health_changed.connect(_on_player_health_changed)
-	_sync_player_health(true)
-
-func _sync_player_health(force := false) -> void:
-	if _hud == null:
-		return
-	if _player == null:
-		_player = get_tree().get_first_node_in_group("player")
-	if _player == null:
-		return
-	var maximum := _get_player_max_health(_player, 1.0)
-	var current := _read_player_health(_player, maximum)
-	if current < 0.0:
-		return
-	if not force and is_equal_approx(current, _last_health) and is_equal_approx(maximum, _last_max_health):
-		return
-	_last_health = current
-	_last_max_health = maximum
-	_hud.call("set_health", current, maximum)
-
-# MERGE-NOTE(wavesystem): jorge - reads player.current_health (bkranz2-uni's health fix); old per-state sum removed
-func _read_player_health(player: Node, _maximum: float) -> float:
-	var health = player.get("current_health")
-	if health != null:
-		return float(health)
-	var active_state = player.get("active_state")
-	if active_state == null:
-		return -1.0
-	var value = active_state.get("current_health")
-	if value == null:
-		return -1.0
-	return float(value)
-
-func _get_player_max_health(player: Node, fallback: float) -> float:
-	var maximum := maxf(fallback, 1.0)
-	var script = player.get_script()
-	if script != null:
-		var constants: Dictionary = script.get_script_constant_map()
-		if constants.has("FULL_HEATH"):
-			maximum = float(constants["FULL_HEATH"])
-	return maxf(maximum + float(player.get_meta(BONUS_MAX_HEALTH_META, 0)), 1.0)
-
-func _on_player_health_changed(current: float, maximum: float) -> void:
-	if _hud != null:
-		_hud.call("set_health", current, maximum)
-	_last_health = current
-	_last_max_health = maximum
 
 func _wire_enemy_count(enemies: Array[Node]) -> void:
 	_alive_enemies = enemies.size()
@@ -240,7 +156,6 @@ func _on_wave_enemy_killed(_enemy: Node) -> void:
 func _on_wave_monsters_remaining_changed(count: int) -> void:
 	_alive_enemies = count
 	_update_monster_counter()
-
 func _ensure_attack_tracks(enemies: Array[Node]) -> void:
 	for enemy in enemies:
 		var anim := enemy.get("anim") as AnimationPlayer

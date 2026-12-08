@@ -5,7 +5,6 @@ class_name AudioManagerEnemy
 @onready var general_player: AudioStreamPlayer3D = $GeneralPlayer
 
 
-
 func play_fight():
 	fighting_player.play()
 	

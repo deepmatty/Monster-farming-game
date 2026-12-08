@@ -77,8 +77,7 @@ func _physics_process(delta: float) -> void:
 		if dir.length() > 0.01:
 			var target_velocity := dir.normalized() * speed
 			var horizontal := Vector2(velocity.x, velocity.z).move_toward(Vector2(target_velocity.x, target_velocity.z), acceleration * delta)
-			velocity.x = horizontal.x + knock_back[0]
-			# MERGE-NOTE(wavesystem): bkranz2-uni - knock_back[1] was the y axis, should be z
+			velocity.x = horizontal.x + knock_back.x
 			velocity.z = horizontal.y + knock_back.z
 			rotation.y = lerp_angle(rotation.y, atan2(-dir.x, -dir.z), turn_speed * delta)
 	# MERGE-NOTE(wavesystem): bkranz2-uni - added: use knockback velocity while staggered

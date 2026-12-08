@@ -1,21 +1,19 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c80wax4mmf6a7"]
 
-[ext_resource type="PackedScene" path="res://scenes/base_level.tscn" id="1_level"]
-[ext_resource type="PackedScene" path="res://scenes/ui/hud/HUD.tscn" id="2_hud"]
-[ext_resource type="Script" path="res://scripts/ui/showcase.gd" id="3_script"]
+[ext_resource type="PackedScene" uid="uid://btgdic3rmeyrr" path="res://scenes/base_level.tscn" id="1_level"]
+[ext_resource type="PackedScene" uid="uid://ppfygfutfjgh" path="res://scenes/ui/hud/HUD.tscn" id="2_hud"]
+[ext_resource type="Script" uid="uid://dc4txvc2tn8ia" path="res://scripts/ui/showcase.gd" id="3_script"]
 
-[node name="PausePreview" type="Node"]
+[node name="PausePreview" type="Node" unique_id=2129264945]
 script = ExtResource("3_script")
 
-[node name="BaseLevel" parent="." instance=ExtResource("1_level")]
+[node name="BaseLevel" parent="." unique_id=1452881737 instance=ExtResource("1_level")]
 
-[node name="Hud" parent="." instance=ExtResource("2_hud")]
+[node name="Hud" parent="." unique_id=843248173 instance=ExtResource("2_hud")]
 
-[node name="Hint" type="CanvasLayer" parent="."]
-layer = 1
+[node name="Hint" type="CanvasLayer" parent="." unique_id=731062243]
 
-[node name="Label" type="Label" parent="Hint"]
-layout_mode = 3
+[node name="Label" type="Label" parent="Hint" unique_id=1751725878]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
@@ -27,7 +25,6 @@ offset_right = 260.0
 offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.7)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 0.8)
 theme_override_constants/outline_size = 4

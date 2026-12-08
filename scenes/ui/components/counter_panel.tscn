@@ -1,10 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3 uid="uid://b3i48c84bdye1"]
 
-[ext_resource type="Script" path="res://scripts/ui/components/counter_panel.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/UI/textures/panels/CounterPanelFrame_v1.png" id="2_frame"]
-[ext_resource type="Texture2D" path="res://assets/UI/icons/CoinIcon_v1.png" id="3_icon"]
+[ext_resource type="Script" uid="uid://ccb5wgsnnq3ms" path="res://scripts/ui/components/counter_panel.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://tnssl1yalpvd" path="res://assets/UI/textures/panels/CounterPanelFrame_v1.png" id="2_frame"]
+[ext_resource type="Texture2D" uid="uid://b2pndo13ff2cm" path="res://assets/UI/icons/CoinIcon_v1.png" id="3_icon"]
 
-[node name="CounterPanel" type="Control"]
+[node name="CounterPanel" type="Control" unique_id=1961579942]
 custom_minimum_size = Vector2(174, 37.5)
 layout_mode = 3
 anchors_preset = 0
@@ -13,7 +13,8 @@ offset_bottom = 37.5
 mouse_filter = 2
 script = ExtResource("1_script")
 
-[node name="Frame" type="TextureRect" parent="."]
+[node name="Frame" type="TextureRect" parent="." unique_id=325546914]
+texture_filter = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,32 +22,28 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture_filter = 2
 texture = ExtResource("2_frame")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Icon" type="TextureRect" parent="."]
+[node name="Icon" type="TextureRect" parent="." unique_id=845523034]
+texture_filter = 2
 layout_mode = 1
-anchors_preset = 0
 offset_left = 8.25
 offset_top = 10.5
 offset_right = 24.75
 offset_bottom = 27.0
 mouse_filter = 2
-texture_filter = 2
 texture = ExtResource("3_icon")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="ValueLabel" type="Label" parent="."]
+[node name="ValueLabel" type="Label" parent="." unique_id=1386185097]
 layout_mode = 1
-anchors_preset = 0
 offset_left = 34.5
 offset_top = 9.75
 offset_right = 157.5
 offset_bottom = 27.75
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.96, 0.88, 1)
 theme_override_colors/font_outline_color = Color(0.28, 0.17, 0.1, 1)
 theme_override_constants/outline_size = 2

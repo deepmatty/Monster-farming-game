@@ -25,7 +25,6 @@ func change_music(new_music: AudioStream):
 	music_player.stream = new_music
 	music_player.play()
 
-
 func play_footsteps(running: bool = false):
 	var interval := RUN_TIME if running else WALK_TIME
 	

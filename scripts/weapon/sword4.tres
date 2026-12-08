@@ -1,12 +1,13 @@
-[gd_resource type="Resource" script_class="BaseWeapon" format=3]
+[gd_resource type="Resource" script_class="BaseWeapon" format=3 uid="uid://chlkpbmm5rxkc"]
 
-[ext_resource type="Script" path="res://scripts/weapon/base_weapon.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://assets/weapons/sword_D.gltf" id="2_scene"]
+[ext_resource type="Script" uid="uid://dtqtu54fhms23" path="res://scripts/weapon/base_weapon.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://b8h54fiqoaqlt" path="res://assets/weapons/sword_D.gltf" id="2_scene"]
+[ext_resource type="AudioStream" uid="uid://b4su3xd0pcf8p" path="res://assets/sounds/sword_slice.wav" id="3_crpvs"]
 
 [resource]
 script = ExtResource("1_script")
-name = "sword4"
-type = 0
+name = "Help"
 scene = ExtResource("2_scene")
 damage = 9
 attack_animation = &"Slice"
+sound = ExtResource("3_crpvs")

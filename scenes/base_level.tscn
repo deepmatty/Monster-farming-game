@@ -5,7 +5,6 @@
 [ext_resource type="Shader" uid="uid://cvd0x7lon1ur6" path="res://addons/sky_3d/shaders/SkyMaterial.gdshader" id="1_vawvo"]
 [ext_resource type="PackedScene" uid="uid://bhel8vb2s2ony" path="res://scenes/warrior.tscn" id="2_0n1tn"]
 [ext_resource type="Texture2D" uid="uid://cfqk60lpl5ljv" path="res://addons/sky_3d/assets/resources/SNoise.tres" id="2_2jvb4"]
-[ext_resource type="PackedScene" uid="uid://cgyvm54tnsxyk" path="res://scenes/ui.tscn" id="2_dbkse"]
 [ext_resource type="PackedScene" uid="uid://deujf4t6terhg" path="res://assets/objects/nature/Bush_1_E_Color1.gltf" id="2_dm0v0"]
 [ext_resource type="PackedScene" uid="uid://dslr6w7w7nv4c" path="res://assets/objects/buildings/building_home_A_blue.gltf" id="3_asrqv"]
 [ext_resource type="Texture2D" uid="uid://cecwdqjol0ckd" path="res://addons/sky_3d/assets/textures/noiseClouds.png" id="3_kajfp"]
@@ -108,8 +107,8 @@ shader_parameter/cirrus_absorption = 2.0
 shader_parameter/cirrus_sky_tint_fade = 0.5
 shader_parameter/cirrus_size = 1.0
 shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
-shader_parameter/cirrus_position1 = Vector2(0.3155705, 0.3155705)
-shader_parameter/cirrus_position2 = Vector2(0.3155705, 0.3155705)
+shader_parameter/cirrus_position1 = Vector2(0.18862648, 0.18862648)
+shader_parameter/cirrus_position2 = Vector2(0.18862648, 0.18862648)
 shader_parameter/cirrus_texture = ExtResource("2_2jvb4")
 shader_parameter/cumulus_visible = true
 shader_parameter/cumulus_intensity = 0.6
@@ -119,7 +118,7 @@ shader_parameter/cumulus_absorption = 2.0
 shader_parameter/cumulus_noise_freq = 2.7
 shader_parameter/cumulus_sky_tint_fade = 0.0
 shader_parameter/cumulus_size = 0.5
-shader_parameter/cumulus_position = Vector2(1.5778247, 1.5778247)
+shader_parameter/cumulus_position = Vector2(0.94297284, 0.94297284)
 shader_parameter/cumulus_texture = ExtResource("3_kajfp")
 shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
 shader_parameter/cumulus_mie_intensity = 1.0
@@ -204,7 +203,7 @@ last_lod = 0
 last_shadow_lod = 0
 lod0_range = 128.0
 
-[sub_resource type="Image" id="Image_37q33"]
+[sub_resource type="Image" id="Image_nfnvy"]
 data = {
 "data": PackedByteArray(255, 0, 72, 146, 36, 73, 146, 36, 255, 123, 0, 0, 84, 85, 85, 85),
 "format": "DXT5 RGBA8",
@@ -214,7 +213,7 @@ data = {
 }
 
 [sub_resource type="ImageTexture" id="ImageTexture_68pmt"]
-image = SubResource("Image_37q33")
+image = SubResource("Image_nfnvy")
 
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_43oql"]
 name = "green_block_v4"
@@ -646,15 +645,69 @@ transform = Transform3D(0.93575734, 0, 0.35265133, 0, 1, 0, -0.35265133, 0, 0.93
 transform = Transform3D(-0.57201326, 0, -0.82024443, 0, 1, 0, 0.82024443, 0, -0.57201326, -11.449514, 0, 24.433098)
 
 [node name="Plant1" parent="Stage/Soil" unique_id=1202770366 instance=ExtResource("48_s3nqp")]
-transform = Transform3D(3.0267518, 0, 1.1706684, 0, 3.2452557, 0, -1.1706684, 0, 3.0267518, -18.224066, 8.0901504e-05, 13.85646)
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -18.863852, 8.0901504e-05, 14.582067)
 
-[node name="Plant2" parent="Stage/Soil" unique_id=1485501048 instance=ExtResource("48_s3nqp")]
-transform = Transform3D(3.0267532, 0, 1.1706688, 0, 3.2452557, 0, -1.1706688, 0, 3.0267532, -17.607384, 8.0901504e-05, 15.73871)
+[node name="Plant2" parent="Stage/Soil" unique_id=1580785769 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -18.170033, 8.0901504e-05, 16.375927)
+
+[node name="Plant3" parent="Stage/Soil" unique_id=1722855925 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -17.47584, 8.0901504e-05, 18.170755)
+
+[node name="Plant4" parent="Stage/Soil" unique_id=210914217 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -16.777658, 8.0901504e-05, 19.975895)
+
+[node name="Plant5" parent="Stage/Soil" unique_id=2075702709 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -17.096323, 8.0901504e-05, 13.898433)
+
+[node name="Plant6" parent="Stage/Soil" unique_id=787952016 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -16.402504, 8.0901504e-05, 15.692293)
+
+[node name="Plant7" parent="Stage/Soil" unique_id=1515005462 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -15.708311, 8.0901504e-05, 17.487122)
+
+[node name="Plant8" parent="Stage/Soil" unique_id=711448724 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -15.01013, 8.0901504e-05, 19.292261)
+
+[node name="Plant9" parent="Stage/Soil" unique_id=160856229 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -15.341493, 8.0901504e-05, 13.21971)
+
+[node name="Plant10" parent="Stage/Soil" unique_id=1239901461 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -14.647674, 8.0901504e-05, 15.013571)
+
+[node name="Plant11" parent="Stage/Soil" unique_id=1623679752 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -13.953481, 8.0901504e-05, 16.8084)
+
+[node name="Plant12" parent="Stage/Soil" unique_id=207012857 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -13.2553, 8.0901504e-05, 18.613539)
+
+[node name="Plant13" parent="Stage/Soil" unique_id=737843278 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -13.525611, 8.0901504e-05, 12.517375)
+
+[node name="Plant14" parent="Stage/Soil" unique_id=211183054 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -12.831792, 8.0901504e-05, 14.311235)
+
+[node name="Plant15" parent="Stage/Soil" unique_id=2098113788 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -12.137599, 8.0901504e-05, 16.106064)
+
+[node name="Plant16" parent="Stage/Soil" unique_id=2132520783 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -11.439418, 8.0901504e-05, 17.911203)
+
+[node name="Plant17" parent="Stage/Soil" unique_id=1924502790 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -11.748077, 8.0901504e-05, 11.829871)
+
+[node name="Plant18" parent="Stage/Soil" unique_id=1351013928 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -11.054258, 8.0901504e-05, 13.623732)
+
+[node name="Plant19" parent="Stage/Soil" unique_id=201447919 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -10.360065, 8.0901504e-05, 15.41856)
+
+[node name="Plant20" parent="Stage/Soil" unique_id=1520627489 instance=ExtResource("48_s3nqp")]
+transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -9.661884, 8.0901504e-05, 17.2237)
 
 [node name="LightSwitch" parent="Stage" unique_id=1142041133 node_paths=PackedStringArray("day_night", "plants", "wave_manager") instance=ExtResource("49_kisg1")]
 transform = Transform3D(12.271625, 0, 0, 0, 12.271625, 0, 0, 0, 12.271625, -0.86667687, 1.4066567, -2.5776217)
 day_night = NodePath("../../Enviroment/DayNightController")
-plants = [NodePath("../Soil/Plant1")]
+plants = [NodePath("../Soil/Plant1"), NodePath("../Soil/Plant2"), NodePath("../Soil/Plant3"), NodePath("../Soil/Plant4")]
 wave_manager = NodePath("../../WaveManager")
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=2092446445]
@@ -754,8 +807,6 @@ height = 1.2141113
 sides = 16
 
 [node name="Player" parent="." unique_id=1425528967 instance=ExtResource("1_6tisa")]
-
-[node name="UI" parent="." unique_id=1009944792 instance=ExtResource("2_dbkse")]
 
 [node name="WaveManager" type="Node3D" parent="." unique_id=1873402219 node_paths=PackedStringArray("spawn_points")]
 script = ExtResource("60_wave")

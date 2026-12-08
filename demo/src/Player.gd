@@ -1,3 +1,4 @@
+
 extends CharacterBody3D
 
 @export var MOVE_SPEED: float = 50.0

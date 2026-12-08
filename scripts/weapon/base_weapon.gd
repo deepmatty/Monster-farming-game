@@ -11,3 +11,5 @@ enum WeaponType{
 @export var damage := 1
 @export var attack_animation: StringName
 @export var sound: AudioStream
+@export var cost: int
+@export var icon: Texture2D

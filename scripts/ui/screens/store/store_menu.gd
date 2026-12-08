@@ -1,74 +1,27 @@
 extends CanvasLayer
-
-signal coins_changed(amount: int)
-signal coins_spent(amount: int)
-signal upgrade_purchased(upgrade_id: String, level: int)
-signal seed_purchased(seed: PlantBase)
+class_name Store
 
 const COIN_ICON := preload("res://assets/UI/icons/CoinIcon_v1.png")
-const CABBAGE_SEED := preload("res://scripts/plants/plant1.tres")
 const TRADER_UNAVAILABLE_MESSAGE := "The trader hasn't arrived yet. Come back during the day."
 const TRADER_MESSAGE_SECONDS := 2.4
 const MELEE_WEAPON_SLOT := 1
 const RANGED_WEAPON_SLOT := 2
-const HEALTH_BONUS_PER_LEVEL := 50
-const HARVEST_BONUS_PER_LEVEL := 15
-const BONUS_MAX_HEALTH_META := "bonus_max_health"
-const HARVEST_BONUS_META := "harvest_bonus"
-const MELEE_WEAPON_TIERS := [
-	preload("res://scripts/weapon/sword2.tres"),
-	preload("res://scripts/weapon/sword3.tres"),
-	preload("res://scripts/weapon/sword4.tres"),
-]
-const RANGED_WEAPON_TIERS := [
-	preload("res://scripts/weapon/wand2.tres"),
-	preload("res://scripts/weapon/wand3.tres"),
-	preload("res://scripts/weapon/wand4.tres"),
-]
 
-const UPGRADES := [
-	{
-		"id": "melee",
-		"name": "Iron Sword",
-		"description": "A sturdier blade for the close-range slot.",
-		"base_cost": 50,
-		"cost_step": 35,
-		"max_level": 3,
-	},
-	{
-		"id": "ranged",
-		"name": "Oak Wand",
-		"description": "A focused wand for the long-range slot.",
-		"base_cost": 60,
-		"cost_step": 40,
-		"max_level": 3,
-	},
-	{
-		"id": "health",
-		"name": "Reinforced Heart",
-		"description": "+50 max health per level.",
-		"base_cost": 45,
-		"cost_step": 30,
-		"max_level": 3,
-	},
-	{
-		"id": "harvest",
-		"name": "Harvest Charm",
-		"description": "+15 coins per harvest, per level.",
-		"base_cost": 70,
-		"cost_step": 45,
-		"max_level": 3,
-	},
-	{
-		"id": "seed_cabbage",
-		"name": "Cabbage Seeds",
-		"description": "Plant them in the soil. Harvest after three day/night cycles for coins.",
-		"base_cost": 25,
-		"cost_step": 0,
-		"max_level": 0,
-		"seed": true,
-	},
-]
+@export var melee_weapon: Array[BaseWeapon] = []    # ordered tiers: sword2, sword3, ...
+@export var ranged_weapon: Array[BaseWeapon] = []
+@export var player_upgrade: Array[PlayerUpgrade] = []
+@export var seeds: Array[PlantBase] = []
+
+# TODO: maybe change that to BaseWeapon.WeaponType
+const MELEE := "melee"
+const RANGED := "ranged"
+const SEEDS := "seeds"
+
+var _player: Node
+var _levels := {}              # key -> how many bought
+var _upgrade_by_id := {}       # id -> PlayerUpgrade
+var _cards := {}               # key -> card nodes
+
 
 @export var starting_coins := 120
 
@@ -78,28 +31,31 @@ const UPGRADES := [
 @onready var status_label: Label = $Root/CenterContainer/Panel/VBox/StatusLabel
 @onready var close_button: Button = $Root/CenterContainer/Panel/VBox/CloseButton
 
+
 var _coins := 0
 var _events = null
 var _hud: CanvasLayer = null
 var _message_label: Label = null
 var _message_tween: Tween = null
 var _upgrades := {}
-var _levels := {}
 var _buttons := {}
 var _cost_labels := {}
 var _level_labels := {}
-var _cards := {}
 
 func _ready() -> void:
 	root.visible = false
-	for upgrade in UPGRADES:
-		var id: String = upgrade["id"]
-		_upgrades[id] = upgrade
-		_levels[id] = 0
-		_build_card(upgrade)
-	set_coins(starting_coins)
-	_connect_events()
-	coins_changed.emit(_coins)
+	_player = get_tree().get_first_node_in_group("player")
+#	if not melee_weapon.is_empty():
+#		_add_card(MELEE)
+#	if not ranged_weapon.is_empty():
+#		_add_card(RANGED)
+	for upgrade in player_upgrade:
+		_upgrade_by_id[upgrade.id] = upgrade
+#		_add_card(upgrade.id)
+#	if seed_offer != null:
+#		_add_card(SEEDS)
+#	Events.currency_changed.connect(_on_currency_changed)
+	_refresh_all()
 
 func _input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo):
@@ -118,6 +74,56 @@ func _input(event: InputEvent) -> void:
 	elif root.visible and event.is_action_pressed("ui_cancel"):
 		close()
 		get_viewport().set_input_as_handled()
+
+func _offer(key: String) -> Dictionary:
+	var level: int = _levels.get(key, 0)
+	match key:
+		MELEE:
+			return _weapon_offer(melee_weapon, level)
+		RANGED:
+			return _weapon_offer(ranged_weapon, level)
+		# TODO: SEEDS:
+			
+	var up: PlayerUpgrade = _upgrade_by_id[key]
+	return {"name": up.display_name, "description": up.description, "icon": up.icon,
+		"cost": up.base_cost + up.cost_step * level, "level": level,
+		"max_level": up.max_level, "maxed": level >= up.max_level}
+
+func _weapon_offer(tiers: Array[BaseWeapon], level: int) -> Dictionary:
+	var next: BaseWeapon = tiers[mini(level, tiers.size() - 1)]
+	return {"name": next.display_name, "description": next.description, "icon": next.icon,
+		"cost": next.price, "level": level, "max_level": tiers.size(), "maxed": level >= tiers.size()}
+
+
+func _refresh_card(key: String) -> void:
+	var offer := _offer(key)
+	var card = _cards[key]
+	card.name_label.text = offer.name
+	card.description.text = offer.description
+	card.level_label.text = "Lv. %d / %d" % [offer.level, offer.max_level] if offer.max_level > 0 else "Bought x%d" % offer.level
+	if offer.maxed:
+		card.button.text = "Maxed"
+		card.button.disabled = true
+		card.cost_label.text = "Owned"
+		return
+	card.button.text = "Buy"
+	card.button.disabled = _player.coins < offer.cost
+	card.cost_label.text = str(offer.cost)
+
+#func _on_buy_pressed(key: String) -> void:
+#	var offer := _offer(key)
+#	if offer.maxed or not _player.spend_coins(offer.cost):
+#		return
+#	var level: int = _levels.get(key, 0)
+#	match key:
+	#	MELEE: _player.upgrade_weapon(melee_weapon[level])
+	#	RANGED: _player.upgrade_weapon(ranged_weapon[level])
+#		SEEDS: _player.add_seed(seed_offer)
+	#	_: _player.apply_upgrade(_upgrade_by_id[key], level + 1)
+	#_levels[key] = level + 1
+	#Events.item_purchased.emit(key, level + 1, offer.cost)
+	#_refresh_all()
+	#_flash_card(key)
 
 func open() -> void:
 	if root.visible:
@@ -208,7 +214,7 @@ func add_coins(amount: int) -> void:
 	if amount <= 0:
 		return
 	set_coins(_coins + amount)
-	coins_changed.emit(_coins)
+#	coins_changed.emit(_coins)
 
 func get_level(upgrade_id: String) -> int:
 	return int(_levels.get(upgrade_id, 0))
@@ -289,7 +295,7 @@ func _build_card(upgrade: Dictionary) -> void:
 	var buy_button := Button.new()
 	buy_button.custom_minimum_size = Vector2(112, 44)
 	buy_button.add_theme_font_size_override("font_size", 18)
-	buy_button.pressed.connect(_on_buy_pressed.bind(id))
+#	buy_button.pressed.connect(_on_buy_pressed.bind(id))
 	footer.add_child(buy_button)
 
 	item_grid.add_child(card)
@@ -302,67 +308,11 @@ func _refresh_all() -> void:
 	for id in _upgrades:
 		_refresh_card(id)
 
-func _refresh_card(id: String) -> void:
-	var upgrade: Dictionary = _upgrades[id]
-	var level: int = _levels[id]
-	var is_seed := bool(upgrade.get("seed", false))
-	var max_level: int = upgrade["max_level"]
-	var cost := _cost_for(id)
-	var button: Button = _buttons[id]
-	var cost_label: Label = _cost_labels[id]
-
-	if is_seed:
-		_level_labels[id].text = "Bought x%d" % level
-	else:
-		_level_labels[id].text = "Lv. %d / %d" % [level, max_level]
-
-	if not is_seed and level >= max_level:
-		button.text = "Maxed"
-		button.disabled = true
-		cost_label.text = "Owned"
-		cost_label.add_theme_color_override("font_color", Color(0.6, 0.8, 0.65, 1.0))
-		return
-
-	button.text = "Buy"
-	var can_afford := _coins >= cost
-	button.disabled = not can_afford
-	cost_label.text = str(cost)
-	cost_label.add_theme_color_override("font_color", Color(1.0, 0.9, 0.55, 1.0) if can_afford else Color(1.0, 0.45, 0.45, 1.0))
-
 func _cost_for(id: String) -> int:
 	var upgrade: Dictionary = _upgrades[id]
 	var level: int = _levels[id]
 	return int(upgrade["base_cost"]) + int(upgrade["cost_step"]) * level
 
-func _on_buy_pressed(id: String) -> void:
-	var upgrade: Dictionary = _upgrades.get(id, {})
-	if upgrade.is_empty():
-		return
-	var level: int = _levels[id]
-	var is_seed := bool(upgrade.get("seed", false))
-	if not is_seed and level >= int(upgrade["max_level"]):
-		return
-	var cost := _cost_for(id)
-	if _coins < cost:
-		return
-	_coins -= cost
-	_levels[id] = level + 1
-	if is_seed:
-		_grant_seed()
-		status_label.text = "Bought %s." % upgrade["name"]
-	else:
-		status_label.text = "%s upgraded to Lv. %d." % [upgrade["name"], _levels[id]]
-		_apply_weapon_upgrade(id, _levels[id])
-		_apply_stat_upgrade(id, _levels[id])
-	_update_coin_label()
-	_refresh_all()
-	_flash_card(id)
-	coins_changed.emit(_coins)
-	coins_spent.emit(cost)
-	if is_seed:
-		seed_purchased.emit(CABBAGE_SEED)
-	else:
-		upgrade_purchased.emit(id, _levels[id])
 
 func _apply_stat_upgrade(id: String, level: int) -> void:
 	match id:
@@ -375,68 +325,24 @@ func _apply_health_upgrade(level: int) -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	if player == null:
 		return
-	var previous := int(player.get_meta(BONUS_MAX_HEALTH_META, 0))
-	var target := level * HEALTH_BONUS_PER_LEVEL
-	var delta := target - previous
-	if delta == 0:
+	var states = player.get("states")
+	if not (states is Array):
 		return
-	player.set_meta(BONUS_MAX_HEALTH_META, target)
-	# MERGE-NOTE(wavesystem): jorge - adds to player.current_health (bkranz2-uni's health fix) and syncs the states
-	var current = player.get("current_health")
-	if current == null:
-		return
-	player.set("current_health", int(current + delta))
-	for state in player.get("states"):
-		if state != null:
-			state.set("current_health", int(current + delta))
+	for state in states:
+		if state == null:
+			continue
+		var current = state.get("current_health")
+		#if current != null:
+		#	state.set("current_health", float(current) + float(delta))
 
 func _apply_harvest_upgrade(level: int) -> void:
 	var player := get_tree().get_first_node_in_group("player")
 	if player == null:
 		return
-	player.set_meta(HARVEST_BONUS_META, level * HARVEST_BONUS_PER_LEVEL)
-
-func _apply_weapon_upgrade(id: String, level: int) -> void:
-	var tiers: Array
-	var slot := -1
-	match id:
-		"melee":
-			tiers = MELEE_WEAPON_TIERS
-			slot = MELEE_WEAPON_SLOT
-		"ranged":
-			tiers = RANGED_WEAPON_TIERS
-			slot = RANGED_WEAPON_SLOT
-		_:
-			return
-	if tiers.is_empty():
-		return
-	var player := get_tree().get_first_node_in_group("player")
-	if player == null:
-		return
-	var weapons = player.get("weapons")
-	if not (weapons is Array) or slot >= weapons.size():
-		return
-	var new_weapon: BaseWeapon = tiers[clampi(level - 1, 0, tiers.size() - 1)]
-	var previous = weapons[slot]
-	if previous == new_weapon:
-		return
-	weapons[slot] = new_weapon
-	if player.get("current_weapon") == previous:
-		player.call("equip", slot)
+	#player.set_meta(HARVEST_BONUS_META, level * HARVEST_BONUS_PER_LEVEL)
 
 func _grant_seed() -> void:
-	var player := get_tree().get_first_node_in_group("player")
-	if player == null:
-		return
-	var seeds = player.get("seeds")
-	if not (seeds is Array):
-		return
-	seeds.append(CABBAGE_SEED)
-	var states = player.get("states")
-	if states is Array:
-		for state in states:
-			if state != null:
-				state.set("seeds", seeds)
+	pass # TODO: add to player
 
 func _update_coin_label() -> void:
 	coin_label.text = str(_coins)
