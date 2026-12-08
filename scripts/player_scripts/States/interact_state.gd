@@ -6,6 +6,7 @@ var hit_done = false
 
 func enter():
 	print("Enter Interact")
+	interact_ray.target.interact()
 	player_base_anim.travel("Use_Item")
 	
 func exit():
