@@ -41,7 +41,7 @@ func _ready() -> void:
 	_add_death_screen()
 	_add_damage_numbers(enemies)
 	_connect_world_events()
-	
+	_wire_wave_manager()
 
 func _find_enemies() -> Array[Node]:
 	var result: Array[Node] = []
@@ -144,7 +144,25 @@ func _on_enemy_died() -> void:
 	_monsters_defeated += 1
 	_update_monster_counter()
 
+# MERGE-NOTE(wavesystem): jorge - added: wave signals feed the monster counter
+func _wire_wave_manager() -> void:
+	var wave_manager := level.find_child("WaveManager", true, false) as WaveManager
+	if wave_manager == null:
+		return
+	wave_manager.enemy_spawned.connect(_on_wave_enemy_spawned)
+	wave_manager.enemy_killed.connect(_on_wave_enemy_killed)
+	wave_manager.monsters_remaining_changed.connect(_on_wave_monsters_remaining_changed)
 
+func _on_wave_enemy_spawned(enemy: Node) -> void:
+	var spawned: Array[Node] = [enemy]
+	_ensure_attack_tracks(spawned)
+
+func _on_wave_enemy_killed(_enemy: Node) -> void:
+	_monsters_defeated += 1
+
+func _on_wave_monsters_remaining_changed(count: int) -> void:
+	_alive_enemies = count
+	_update_monster_counter()
 func _ensure_attack_tracks(enemies: Array[Node]) -> void:
 	for enemy in enemies:
 		var anim := enemy.get("anim") as AnimationPlayer

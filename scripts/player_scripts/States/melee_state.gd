@@ -25,6 +25,8 @@ func exit():
 
 func process(delta: float):
 	elapsed += delta
+	# MERGE-NOTE(wavesystem): bkranz2-uni - added, otherwise velocity was kept and the player slid
+	move_with_input(delta, WalkingState.WALKING_SPEED)
 
 	# Slow down while swinging
 	#character.velocity.x = move_toward(character.velocity.x, 0, 20 * delta)

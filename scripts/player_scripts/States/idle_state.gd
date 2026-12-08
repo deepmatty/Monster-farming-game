@@ -30,4 +30,7 @@ func process(delta: float):
 	direction = lerp(direction, (character.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), delta * lerp_speed)
 	if direction.length() > 0.05:
 		switch_state("walking")
-		return 
+		return
+	# MERGE-NOTE(wavesystem): bkranz2-uni - added: stop leftover velocity (e.g. after an attack)
+	character.velocity.x = move_toward(character.velocity.x, 0, 20 * delta)
+	character.velocity.z = move_toward(character.velocity.z, 0, 20 * delta) 

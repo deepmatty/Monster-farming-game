@@ -63,8 +63,6 @@ func _set_ui():
 
 
 func _ready() -> void:
-
-	
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	current_weapon = weapons[0]
 	for state in states:
@@ -100,11 +98,16 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-# invincible during hurt or dying
+# MERGE-NOTE(wavesystem): bkranz2-uni - hurt state no longer used, short invincibility after a hit instead
+const HIT_INVINCIBLE_MS := 400
+var _invincible_until := 0
+
+# invincible right after a hit or while dying
 func take_hit(damage:= 1):
-	if active_state.name == "hurt" || active_state.name == "dying" || active_state.name == "dead":
+	if Time.get_ticks_msec() < _invincible_until || active_state.name == "dying" || active_state.name == "dead":
 		print("did not enter take_hit")
 		return
+	_invincible_until = Time.get_ticks_msec() + HIT_INVINCIBLE_MS
 	print("take hit")
 	current_health = max(current_health - damage, 0)
 	Events.health_changed.emit(current_health, full_health)
