@@ -54,7 +54,6 @@ func _input(event: InputEvent) -> void:
 		if index != -1:
 			equip(index)
 
-
 func _set_ui():
 	Events.health_changed.emit(current_health, full_health)
 	for i in range(weapons.size()):
@@ -63,10 +62,10 @@ func _set_ui():
 
 
 func _ready() -> void:
-
-	
+	# sets camera mode to be on screen
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	current_weapon = weapons[0]
+	# go through each state and give each state variables 
 	for state in states:
 		state.character = self
 		state.head = head
@@ -91,13 +90,19 @@ func _ready() -> void:
 func switch_state(state_name: String):
 	active_state = state_name_dict[state_name]
 
-func _physics_process(delta: float) -> void:
+func spend_coins(price: int) -> bool:
+	if current_coins < price:
+		return false
+	current_coins -= price
+	Events.currency_changed.emit(current_coins)
+	return true
 
+
+func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	if active_state.has_method("process"):
 		active_state.process(delta)
-
 	move_and_slide()
 
 # invincible during hurt or dying
@@ -112,6 +117,14 @@ func take_hit(damage:= 1):
 		state.current_health = current_health
 	active_state.take_hit(damage)
 
+func add_coins(amount: int):
+	current_coins += amount
+	Events.currency_changed.emit(current_coins)
+
+# shop related upgrades 
+func add_player_update(upgrade: PlayerUpgrade):
+	current_health += upgrade.add_health
+	# potential future upgrades
 
 # TODO: update weapon type
 func upgrade_weapon(new_weapon: BaseWeapon):
@@ -127,8 +140,6 @@ func upgrade_weapon(new_weapon: BaseWeapon):
 		index_changed = 3
 	# Signal events for HUD
 	Events.bought_new_weapon.emit(new_weapon, index_changed)
-
-# TODO: add shop 
 
 
 # equip current weapon

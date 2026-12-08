@@ -42,7 +42,7 @@ func plant(new_plant: PlantBase):
 	is_planted = true
 
 func harvest():
-	# TODO: get money
+	# get money
 	is_planted = false
 	my_plant = null
 	for child in plant_spot.get_children():
