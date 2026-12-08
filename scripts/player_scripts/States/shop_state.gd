@@ -3,16 +3,15 @@ class_name ShopState
 const name: String = "shop"
 
 func enter():
-	character.velocity = Vector3.ZERO
+	if not Events.close_shop.is_connected(_on_shop_closed):
+		Events.close_shop.connect(_on_shop_closed, CONNECT_ONE_SHOT)
 	print("Enter Shop")
 	Events.open_shop.emit()
 
 func exit():
-	Events.close_shop.emit()
-	
-func process(delta: float):
-	if Input.is_action_just_pressed("open_store"):
-		switch_state("idle")
-	
-func input(events: InputEvent):
 	pass
+	
+func _on_shop_closed():
+	switch_state("idle")
+
+	

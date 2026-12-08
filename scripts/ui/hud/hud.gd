@@ -152,7 +152,7 @@ func _setup_store() -> void:
 func _close_store() -> void:
 	if not is_instance_valid(_store):
 		return
-	_store.close()      # unpauses and captures the mouse
+	_store.close()          # not _on_close_pressed()
 	_store.queue_free()
 	_store = null
 	hud_root.show()

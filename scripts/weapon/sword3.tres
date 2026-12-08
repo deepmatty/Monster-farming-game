@@ -6,8 +6,10 @@
 
 [resource]
 script = ExtResource("1_script")
-name = "Machete"
+name = "Katana"
+description = "Japanese Style Katana"
 scene = ExtResource("2_scene")
 damage = 7
 attack_animation = &"Slice"
 sound = ExtResource("3_6pb2l")
+cost = 60

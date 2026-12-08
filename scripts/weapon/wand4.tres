@@ -6,9 +6,10 @@
 
 [resource]
 script = ExtResource("1_script")
-name = "wand4"
+name = "Advanced Wand"
 type = 1
 scene = ExtResource("2_scene")
 damage = 7
 attack_animation = &"Use_Item"
 sound = ExtResource("3_c0vo5")
+cost = 70

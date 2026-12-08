@@ -2,16 +2,27 @@
 
 [ext_resource type="Script" uid="uid://dnlfrg44ugk4a" path="res://scripts/ui/screens/store/store_menu.gd" id="1_store"]
 [ext_resource type="Texture2D" uid="uid://b2pndo13ff2cm" path="res://assets/UI/icons/CoinIcon_v1.png" id="2_coin"]
+[ext_resource type="Script" uid="uid://dtqtu54fhms23" path="res://scripts/weapon/base_weapon.gd" id="2_ngmag"]
+[ext_resource type="Resource" uid="uid://c6xe5hv5ytx7i" path="res://scripts/weapon/sword2.tres" id="3_ixa0q"]
 [ext_resource type="Theme" uid="uid://d20ujr7xrmnfh" path="res://assets/UI/themes/adventure_buttons.tres" id="3_theme"]
+[ext_resource type="Resource" uid="uid://cvofvhn7s0ki6" path="res://scripts/weapon/sword3.tres" id="4_hxlxw"]
+[ext_resource type="Resource" uid="uid://chlkpbmm5rxkc" path="res://scripts/weapon/sword4.tres" id="5_p8yj0"]
+[ext_resource type="Resource" uid="uid://cl7elwxcwjta6" path="res://scripts/weapon/wand2.tres" id="6_alpxh"]
+[ext_resource type="Resource" uid="uid://4uykvvfvuxsu" path="res://scripts/weapon/wand3.tres" id="7_dcun2"]
+[ext_resource type="Resource" uid="uid://bqunaj3emeoff" path="res://scripts/weapon/wand4.tres" id="8_o6v6s"]
+[ext_resource type="Script" uid="uid://h48h08ik8b88" path="res://scripts/player_scripts/upgrades/player_upgrades.gd" id="9_6njdh"]
+[ext_resource type="Resource" uid="uid://denlbon1ca4cn" path="res://scripts/player_scripts/upgrades/more_health_1.tres" id="10_vry6a"]
+[ext_resource type="Script" uid="uid://dmkoyx667mmf0" path="res://scripts/plants/base_plant.gd" id="11_7b67j"]
+[ext_resource type="Resource" uid="uid://du75sf83dp0sv" path="res://scripts/plants/plant1.tres" id="12_kq7h7"]
 
 [node name="StoreMenu" type="CanvasLayer" unique_id=66191968]
 process_mode = 3
 layer = 100
 script = ExtResource("1_store")
-melee_weapon = null
-ranged_weapon = null
-player_upgrade = null
-seeds = null
+melee_weapon = Array[ExtResource("2_ngmag")]([ExtResource("3_ixa0q"), ExtResource("4_hxlxw"), ExtResource("5_p8yj0")])
+ranged_weapon = Array[ExtResource("2_ngmag")]([ExtResource("6_alpxh"), ExtResource("7_dcun2"), ExtResource("8_o6v6s")])
+player_upgrade = Array[ExtResource("9_6njdh")]([ExtResource("10_vry6a")])
+seeds = Array[ExtResource("11_7b67j")]([ExtResource("12_kq7h7")])
 
 [node name="Root" type="Control" parent="." unique_id=248407593]
 visible = false

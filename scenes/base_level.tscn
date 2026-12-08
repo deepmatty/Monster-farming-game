@@ -51,8 +51,8 @@
 [ext_resource type="PackedScene" uid="uid://j4mef8xudb8t" path="res://assets/objects/other/low_poly_well.glb" id="43_c7yt6"]
 [ext_resource type="PackedScene" uid="uid://dlrsoc8ke7js2" path="res://scenes/plant.tscn" id="48_s3nqp"]
 [ext_resource type="PackedScene" uid="uid://cpaglauyh7ay4" path="res://scenes/light_switch.tscn" id="49_kisg1"]
-[ext_resource type="Script" uid="uid://cgv63s3302im3" path="res://scripts/wave_manager.gd" id="60_wave"]
 [ext_resource type="Script" uid="uid://22ney5lgh8v6" path="res://scripts/day_night.gd" id="52_nfnvy"]
+[ext_resource type="Script" uid="uid://cgv63s3302im3" path="res://scripts/wave_manager.gd" id="60_wave"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s3nqp"]
 shader = ExtResource("1_vawvo")
@@ -107,8 +107,8 @@ shader_parameter/cirrus_absorption = 2.0
 shader_parameter/cirrus_sky_tint_fade = 0.5
 shader_parameter/cirrus_size = 1.0
 shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
-shader_parameter/cirrus_position1 = Vector2(0.18862648, 0.18862648)
-shader_parameter/cirrus_position2 = Vector2(0.18862648, 0.18862648)
+shader_parameter/cirrus_position1 = Vector2(0.52053946, 0.52053946)
+shader_parameter/cirrus_position2 = Vector2(0.52053946, 0.52053946)
 shader_parameter/cirrus_texture = ExtResource("2_2jvb4")
 shader_parameter/cumulus_visible = true
 shader_parameter/cumulus_intensity = 0.6
@@ -118,7 +118,7 @@ shader_parameter/cumulus_absorption = 2.0
 shader_parameter/cumulus_noise_freq = 2.7
 shader_parameter/cumulus_sky_tint_fade = 0.0
 shader_parameter/cumulus_size = 0.5
-shader_parameter/cumulus_position = Vector2(0.94297284, 0.94297284)
+shader_parameter/cumulus_position = Vector2(12.619914, 12.619914)
 shader_parameter/cumulus_texture = ExtResource("3_kajfp")
 shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
 shader_parameter/cumulus_mie_intensity = 1.0
@@ -203,7 +203,7 @@ last_lod = 0
 last_shadow_lod = 0
 lod0_range = 128.0
 
-[sub_resource type="Image" id="Image_nfnvy"]
+[sub_resource type="Image" id="Image_37q33"]
 data = {
 "data": PackedByteArray(255, 0, 72, 146, 36, 73, 146, 36, 255, 123, 0, 0, 84, 85, 85, 85),
 "format": "DXT5 RGBA8",
@@ -213,7 +213,7 @@ data = {
 }
 
 [sub_resource type="ImageTexture" id="ImageTexture_68pmt"]
-image = SubResource("Image_nfnvy")
+image = SubResource("Image_37q33")
 
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_43oql"]
 name = "green_block_v4"
@@ -574,9 +574,9 @@ transform = Transform3D(0.15792675, 0, 0, 0, 0.15792675, 0, 0, 0, 0.15792675, 6.
 
 [node name="Terrain3D" type="Terrain3D" parent="Stage" unique_id=918798324]
 data_directory = "res://assets/terrain"
-collision_mode = 3
 material = SubResource("Terrain3DMaterial_oox4p")
 assets = SubResource("Terrain3DAssets_fal5o")
+collision_mode = 3
 displacement_sharpness = 0.5
 top_level = true
 metadata/_edit_lock_ = true

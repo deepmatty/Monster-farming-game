@@ -1,8 +1,6 @@
 extends CanvasLayer
 class_name Store
 
-signal closed
-
 const BUTTON_BROWN = preload("uid://j5npfy8s7jju")
 const TRADER_UNAVAILABLE_MESSAGE := "The trader hasn't arrived yet. Come back during the day."
 const MELEE := "melee"
@@ -32,17 +30,17 @@ func _ready() -> void:
 	if not ranged_weapon.is_empty():
 		_add_card(RANGED)
 	for upgrade in player_upgrade:
-		_upgrade_by_id[upgrade.id] = upgrade
-		_add_card(upgrade.id)
+		_upgrade_by_id[upgrade.type] = upgrade
+		_add_card(upgrade.type)
 	if not seeds.is_empty():
 		_add_card(SEEDS)
 
 func _input(event: InputEvent) -> void:
 	if not root.visible:
 		return
-	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("open_shop"):
+	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("open_store"):
 		get_viewport().set_input_as_handled()
-		close()
+		_on_close_pressed()
 
 # The state machine calls this BEFORE switching to the shop state
 func check_available() -> bool:
@@ -67,10 +65,8 @@ func close() -> void:
 	if not root.visible:
 		return
 	root.visible = false
-	_set_hud_visible(true)
 	get_tree().paused = false
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
-	closed.emit()
 
 func _add_card(key: String) -> void:
 	var card := ShopCard.new()
@@ -79,27 +75,28 @@ func _add_card(key: String) -> void:
 	_cards[key] = card
 
 func _offer(key: String) -> Dictionary:
-	var level: int = _player.get_upgrade_level(key)
 	match key:
 		MELEE:
-			return _weapon_offer(melee_weapon, level)
+			return _weapon_offer(melee_weapon)
 		RANGED:
-			return _weapon_offer(ranged_weapon, level)
+			return _weapon_offer(ranged_weapon)
 		SEEDS:
-			var seed_item := seeds[0]  # check these field names in PlantBase
-			return {"name": seed_item.display_name, "description": seed_item.description,
-				"icon": seed_item.icon, "cost": seed_item.price,
-				"level": level, "max_level": 0, "maxed": false}
+			var seed_item := seeds[0]  
+			return {"name": seed_item.plant_name, "description": seed_item.description,
+				"icon": seed_item.icon, "cost": seed_item.buy_price}
 	var up: PlayerUpgrade = _upgrade_by_id[key]
-	return {"name": up.display_name, "description": up.description, "icon": up.icon,
-		"cost": up.base_cost + up.cost_step * level, "level": level,
-		"max_level": up.max_level, "maxed": up.max_level > 0 and level >= up.max_level}
+	return {"name": up.name, "description": up.description, "icon": up.icon,
+		"cost": up.cost}
 
-func _weapon_offer(tiers: Array[BaseWeapon], level: int) -> Dictionary:
-	var next: BaseWeapon = tiers[mini(level, tiers.size() - 1)]
-	return {"name": next.display_name, "description": next.description, "icon": next.icon,
-		"cost": next.price, "level": level, "max_level": tiers.size(),
-		"maxed": level >= tiers.size()}
+func _weapon_offer(weapon_array: Array[BaseWeapon]) -> Dictionary:
+	if weapon_array.is_empty():
+		return {}
+	var slot := 1 if weapon_array == melee_weapon else 2
+	var index := weapon_array.find(_player.weapons[slot]) + 1  # the one after yours
+	var maxed := index >= weapon_array.size()
+	var next: BaseWeapon = weapon_array[-1] if maxed else weapon_array[index]
+	return {"name": next.name, "description": next.description, "icon": next.icon,
+		"cost": next.cost, "maxed": maxed, "item": next}
 
 func _refresh_all() -> void:
 	coin_label.text = str(_player.current_coins)
@@ -108,32 +105,28 @@ func _refresh_all() -> void:
 
 func _refresh_card(key: String) -> void:
 	var offer := _offer(key)
-	var card = _cards[key]
+	var card: ShopCard = _cards[key]
+	var maxed: bool = offer.get("maxed", false)
 	card.name_label.text = offer.name
 	card.description.text = offer.description
-	if offer.max_level > 0:
-		card.level_label.text = "Lv. %d / %d" % [offer.level, offer.max_level]
-	else:
-		card.level_label.text = "Bought x%d" % offer.level
-	card.button.text = "Maxed" if offer.maxed else "Buy"
-	card.button.disabled = offer.maxed or _player.coins < offer.cost
-	card.cost_label.text = "Owned" if offer.maxed else str(offer.cost)
+	card.icon_rect.texture = offer.icon
+	card.level_label.hide()
+	card.button.text = "Maxed" if maxed else "Buy"
+	card.button.disabled = maxed or _player.current_coins < offer.cost
+	card.cost_label.text = "Owned" if maxed else str(offer.cost)
 
 func _on_buy_pressed(key: String) -> void:
 	var offer := _offer(key)
-	if offer.maxed or not _player.spend_coins(offer.cost):
+	if offer.get("maxed", false) or not _player.spend_coins(offer.cost):
 		return
-	var level: int = offer.level
 	match key:
-		MELEE: _player.upgrade_weapon(melee_weapon[level])
-		RANGED: _player.upgrade_weapon(ranged_weapon[level])
-		SEEDS: _player.add_seed(seeds[0])  # TODO: one card per seed
-		_: _player.apply_upgrade(_upgrade_by_id[key], level + 1)
-	_player.upgrade_levels[key] = level + 1
-	Events.item_purchased.emit(key, level + 1, offer.cost)
+		MELEE, RANGED: _player.upgrade_weapon(offer.item)
+		SEEDS: _player.add_seed(seeds[0])
+		_: _player.add_player_update(_upgrade_by_id[key])
 	_refresh_all()
 	_flash_card(key)
 
+# just shows if its currently daytime
 func _is_daytime() -> bool:
 	var scene := get_tree().current_scene
 	if scene == null:
@@ -164,4 +157,4 @@ func _flash_card(key: String) -> void:
 	create_tween().tween_property(card, "modulate", Color.WHITE, 0.35)
 
 func _on_close_pressed() -> void:
-	close()
+	Events.close_shop.emit()

@@ -7,8 +7,8 @@ const MOUSE_SENS = 0.2
 @export var full_health := 5 
 @export var starting_coins := 20
 
-var current_coins: int = starting_coins
-var current_health: int = full_health
+var current_coins: int
+var current_health: int
 
 @onready var head: Node3D = $Head
 @onready var skeleton_3d: Skeleton3D = $Rig_Medium/Skeleton3D
@@ -59,6 +59,7 @@ func _set_ui():
 	for i in range(weapons.size()):
 		Events.bought_new_weapon.emit(weapons[i], i)
 	Events.equip_new_weapon.emit(0)
+	Events.coins_changed.emit(current_coins)
 
 
 func _ready() -> void:
@@ -82,6 +83,10 @@ func _ready() -> void:
 		state.equip(current_weapon)
 	active_state = states[0]
 	active_state.enter()
+	
+	# set base values
+	current_coins = starting_coins
+	current_health = full_health
 	
 	# set ui for player related things
 	call_deferred("_set_ui")
@@ -125,12 +130,17 @@ func add_coins(amount: int):
 	current_coins += amount
 	Events.currency_changed.emit(current_coins)
 
-# shop related upgrades 
-func add_player_update(upgrade: PlayerUpgrade):
-	current_health += upgrade.add_health
-	# potential future upgrades
+## shop related upgrades
 
-# TODO: update weapon type
+# player upgrades 
+func add_player_update(upgrade: PlayerUpgrade):
+	if upgrade.type == "health":
+		current_health += upgrade.add_health
+		full_health += upgrade.add_health
+		Events.health_changed.emit(current_health, full_health)
+	# here can be potential future upgrades added
+
+# update weapon type
 func upgrade_weapon(new_weapon: BaseWeapon):
 	var index_changed: int = -1
 	if new_weapon.type == BaseWeapon.WeaponType.MELEE:
@@ -145,6 +155,24 @@ func upgrade_weapon(new_weapon: BaseWeapon):
 	# Signal events for HUD
 	Events.bought_new_weapon.emit(new_weapon, index_changed)
 
+func _is_daytime() -> bool:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return true
+	var controller := scene.find_child("DayNightController", true, false)
+	if controller == null:
+		return true
+	var value = controller.get("is_daytime")
+	return true if value == null else bool(value)
+
+
+func add_seed(seed: PlantBase):
+	seeds.append(seed)
+	
+
+func full_heal():
+	current_health = full_health
+	Events.health_changed.emit(current_health, full_health)
 
 # equip current weapon
 func equip(i: int):
