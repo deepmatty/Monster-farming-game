@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://br7ralql3jt3a" path="res://assets/objects/other/button2.glb" id="1_y8yo5"]
 [ext_resource type="Script" uid="uid://birkyqflarft7" path="res://scripts/light_switch.gd" id="2_e7wg2"]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_4hy65"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_c3f8g"]
 
 [node name="Light_Switch" unique_id=1142041133 instance=ExtResource("1_y8yo5")]
 script = ExtResource("2_e7wg2")
@@ -11,8 +11,8 @@ script = ExtResource("2_e7wg2")
 [node name="Cube_001" parent="." index="1" unique_id=1351214628]
 visible = false
 
-[node name="InteractionArea" type="Area3D" parent="." index="3" unique_id=1540364601]
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="3" unique_id=905164505]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" index="0" unique_id=847130046]
-transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
-shape = SubResource("BoxShape3D_4hy65")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1953308072]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
+shape = SubResource("BoxShape3D_c3f8g")

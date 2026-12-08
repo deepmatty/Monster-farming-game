@@ -1,4 +1,5 @@
 extends CanvasLayer
+class_name Store
 
 const COIN_ICON := preload("res://assets/UI/icons/CoinIcon_v1.png")
 const TRADER_UNAVAILABLE_MESSAGE := "The trader hasn't arrived yet. Come back during the day."
@@ -44,16 +45,16 @@ var _level_labels := {}
 func _ready() -> void:
 	root.visible = false
 	_player = get_tree().get_first_node_in_group("player")
-	if not melee_weapon.is_empty():
-		_add_card(MELEE)
-	if not ranged_weapon.is_empty():
-		_add_card(RANGED)
+#	if not melee_weapon.is_empty():
+#		_add_card(MELEE)
+#	if not ranged_weapon.is_empty():
+#		_add_card(RANGED)
 	for upgrade in player_upgrade:
 		_upgrade_by_id[upgrade.id] = upgrade
-		_add_card(upgrade.id)
-	if seed_offer != null:
-		_add_card(SEEDS)
-	Events.currency_changed.connect(_on_currency_changed)
+#		_add_card(upgrade.id)
+#	if seed_offer != null:
+#		_add_card(SEEDS)
+#	Events.currency_changed.connect(_on_currency_changed)
 	_refresh_all()
 
 func _input(event: InputEvent) -> void:
@@ -109,20 +110,20 @@ func _refresh_card(key: String) -> void:
 	card.button.disabled = _player.coins < offer.cost
 	card.cost_label.text = str(offer.cost)
 
-func _on_buy_pressed(key: String) -> void:
-	var offer := _offer(key)
-	if offer.maxed or not _player.spend_coins(offer.cost):
-		return
-	var level: int = _levels.get(key, 0)
-	match key:
-		MELEE: _player.upgrade_weapon(melee_weapon[level])
-		RANGED: _player.upgrade_weapon(ranged_weapon[level])
-		SEEDS: _player.add_seed(seed_offer)
-		_: _player.apply_upgrade(_upgrade_by_id[key], level + 1)
-	_levels[key] = level + 1
-	Events.item_purchased.emit(key, level + 1, offer.cost)
-	_refresh_all()
-	_flash_card(key)
+#func _on_buy_pressed(key: String) -> void:
+#	var offer := _offer(key)
+#	if offer.maxed or not _player.spend_coins(offer.cost):
+#		return
+#	var level: int = _levels.get(key, 0)
+#	match key:
+	#	MELEE: _player.upgrade_weapon(melee_weapon[level])
+	#	RANGED: _player.upgrade_weapon(ranged_weapon[level])
+#		SEEDS: _player.add_seed(seed_offer)
+	#	_: _player.apply_upgrade(_upgrade_by_id[key], level + 1)
+	#_levels[key] = level + 1
+	#Events.item_purchased.emit(key, level + 1, offer.cost)
+	#_refresh_all()
+	#_flash_card(key)
 
 func open() -> void:
 	if root.visible:
@@ -213,7 +214,7 @@ func add_coins(amount: int) -> void:
 	if amount <= 0:
 		return
 	set_coins(_coins + amount)
-	coins_changed.emit(_coins)
+#	coins_changed.emit(_coins)
 
 func get_level(upgrade_id: String) -> int:
 	return int(_levels.get(upgrade_id, 0))
@@ -294,7 +295,7 @@ func _build_card(upgrade: Dictionary) -> void:
 	var buy_button := Button.new()
 	buy_button.custom_minimum_size = Vector2(112, 44)
 	buy_button.add_theme_font_size_override("font_size", 18)
-	buy_button.pressed.connect(_on_buy_pressed.bind(id))
+#	buy_button.pressed.connect(_on_buy_pressed.bind(id))
 	footer.add_child(buy_button)
 
 	item_grid.add_child(card)

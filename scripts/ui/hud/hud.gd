@@ -1,10 +1,5 @@
 extends CanvasLayer
 
-# Signals which exists:
-
-
-
-
 const WeaponPreviewScript := preload("res://scripts/ui/hud/weapon_preview.gd")
 
 @onready var health_bar = $Root/HealthBar

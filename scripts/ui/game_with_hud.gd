@@ -37,7 +37,7 @@ func _ready() -> void:
 	_swap_ui()
 	_setup_hud()
 	_wire_enemy_count(enemies)
-	_add_store()
+#	_add_store()
 	_add_death_screen()
 	_add_damage_numbers(enemies)
 	_connect_world_events()
@@ -72,14 +72,14 @@ func _setup_hud() -> void:
 		return
 	_hud.call("set_time", INITIAL_DAY, INITIAL_HOUR)
 
-func _add_store() -> void:
-	_store = level.get_node_or_null("UI/StoreMenu")
-	if _store == null:
-		_store = STORE_SCENE.instantiate()
-		add_child(_store)
-	_store.coins_changed.connect(_on_store_coins_changed)
-	_store.coins_spent.connect(_on_store_coins_spent)
-	_store.upgrade_purchased.connect(_on_store_upgrade_purchased)
+#func _add_store() -> void:
+#	_store = level.get_node_or_null("UI/StoreMenu")
+#	if _store == null:
+#		_store = STORE_SCENE.instantiate()
+#		add_child(_store)
+#	_store.coins_changed.connect(_on_store_coins_changed)
+#	_store.coins_spent.connect(_on_store_coins_spent)
+#	_store.upgrade_purchased.connect(_on_store_upgrade_purchased)
 
 func _add_death_screen() -> void:
 	_death_screen = DEATH_SCENE.instantiate()
@@ -143,6 +143,7 @@ func _on_enemy_died() -> void:
 	_alive_enemies = maxi(_alive_enemies - 1, 0)
 	_monsters_defeated += 1
 	_update_monster_counter()
+
 
 func _ensure_attack_tracks(enemies: Array[Node]) -> void:
 	for enemy in enemies:

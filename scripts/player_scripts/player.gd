@@ -35,10 +35,13 @@ var current_weapon: BaseWeapon
 @export var seeds: Array[PlantBase] = []
 
 func _input(event: InputEvent) -> void:
+	# Fix Mouse Input to the Screen
 	if event is InputEventMouseMotion:
 		rotate_y(deg_to_rad(-event.relative.x*MOUSE_SENS))
 		head.rotate_x(deg_to_rad(-event.relative.y*MOUSE_SENS))
 		head.rotation.x = clamp(head.rotation.x, deg_to_rad(-89), deg_to_rad(89))
+	
+	# Use Code from state if that state has the method "input"
 	if active_state.has_method("input"):
 		active_state.input(event)
 	if event.is_action_pressed("equip"):
