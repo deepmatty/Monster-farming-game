@@ -8,6 +8,8 @@ extends Control
 @export var player_body: CharacterBody3D
  
 const GAME_SCENE := "res://scenes/ui/game_with_hud.tscn"
+const CREDITS_SCENE := preload("res://scenes/ui/screens/credits/credits.tscn")
+
 
 func _ready() -> void:
 	if player_body:
@@ -33,6 +35,7 @@ func _on_play_pressed() -> void:
 		gameplay_camera.make_current()
 	if player_body:
 		player_body.visible = true
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 func _on_play_from_embedded_world_pressed() -> void:
@@ -40,14 +43,18 @@ func _on_play_from_embedded_world_pressed() -> void:
 	_set_gameplay_active(true)
 	if menu_layer:
 		menu_layer.visible = false
-	if game_world:
-		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 
 func _on_options_pressed() -> void:
 	var ui_manager = get_node_or_null("/root/UIManager")
 	if ui_manager:
 		ui_manager.open_options()
+
+func _on_credits_pressed() -> void:
+	var ui_manager = get_node_or_null("/root/UIManager")
+	if ui_manager:
+		ui_manager.open_credits()
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()

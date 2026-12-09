@@ -2,8 +2,20 @@
 
 [ext_resource type="PackedScene" uid="uid://btgdic3rmeyrr" path="res://scenes/base_level.tscn" id="1_vsn24"]
 [ext_resource type="Theme" uid="uid://d20ujr7xrmnfh" path="res://assets/UI/themes/adventure_buttons.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://j5npfy8s7jju" path="res://assets/UI/textures/buttons/button_brown.png" id="3_l3o30"]
 [ext_resource type="Texture2D" uid="uid://cgp5lxmnw4om6" path="res://assets/UI/icons/Monster_Farming_Logo 2.png" id="3_o34hl"]
 [ext_resource type="Script" uid="uid://cd8ywrcga5w85" path="res://scenes/ui/screens/main_menu/main_menu.gd" id="4_script"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qhu6n"]
+content_margin_left = 26.0
+content_margin_top = 10.0
+content_margin_right = 26.0
+content_margin_bottom = 10.0
+texture = ExtResource("3_l3o30")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
 
 [node name="Main_menu" type="Control" unique_id=1014096469 node_paths=PackedStringArray("game_world", "menu_layer", "menu_camera", "gameplay_camera", "player_body")]
 layout_mode = 3
@@ -20,30 +32,45 @@ player_body = NodePath("Main/Player")
 [node name="Main" parent="." unique_id=1451830218 instance=ExtResource("1_vsn24")]
 
 [node name="Skeleton3D" parent="Main/Player/Rig_Medium" parent_id_path=PackedInt32Array(1451830218, 1425528967, 633260453) index="0" unique_id=275105123]
-bones/1/position = Vector3(0, 0.3842477, 0)
-bones/1/rotation = Quaternion(0.0044962843, 0.04315731, 0.00019423412, 0.99905825)
-bones/2/rotation = Quaternion(0.9893269, 0.057615817, 0.07140716, 0.1131983)
-bones/3/rotation = Quaternion(0.33143276, 6.577771e-08, -2.187133e-07, 0.94347894)
-bones/4/rotation = Quaternion(-0.5679309, -0.112209424, 0.048380204, 0.8139552)
-bones/5/rotation = Quaternion(-9.930181e-07, 0.9202346, -0.39136732, 2.773485e-07)
-bones/6/rotation = Quaternion(0.9951086, -0.031113567, 0.030989408, 0.08849115)
-bones/7/rotation = Quaternion(0.34193492, -6.4742935e-08, 2.3803689e-07, 0.93972373)
-bones/8/rotation = Quaternion(-0.5963789, 0.11392146, -0.014549771, 0.7944447)
-bones/10/rotation = Quaternion(0.012665797, 1.8759974e-09, 0.0010963234, 0.9999192)
-bones/11/rotation = Quaternion(-0.006201505, 3.7910644e-09, -0.0005367882, 0.9999807)
-bones/12/rotation = Quaternion(-0.015362516, -0.031338036, -0.0008457271, 0.9993905)
-bones/14/rotation = Quaternion(2.5308594e-08, 2.9770131e-08, 0.39126515, 0.920278)
-bones/16/rotation = Quaternion(-0.21067683, 0.3795092, -0.13131838, 0.8912596)
-bones/17/rotation = Quaternion(0.0025030328, -0.0025030326, 0.6978555, 0.7162299)
-bones/18/rotation = Quaternion(-0.5395193, -0.10229667, -0.7629394, 0.34114212)
-bones/19/rotation = Quaternion(-1.4878879e-09, -6.124756e-08, -0.3787232, 0.92551005)
-bones/21/rotation = Quaternion(-0.22027677, -0.3432619, 0.1781887, 0.8954878)
-bones/22/rotation = Quaternion(0.002503033, 0.002503032, -0.6978555, 0.7162299)
+bones/1/position = Vector3(0, 0.38463914, 0)
+bones/1/rotation = Quaternion(0.0042376514, 0.043157354, 0.00018306162, 0.9990593)
+bones/2/rotation = Quaternion(0.9894717, 0.057629675, 0.071369976, 0.11194164)
+bones/3/rotation = Quaternion(0.3285213, 6.227261e-08, -2.2489573e-07, 0.94449663)
+bones/4/rotation = Quaternion(-0.56631726, -0.11231152, 0.04808988, 0.8150818)
+bones/5/rotation = Quaternion(-9.957688e-07, 0.9202346, -0.39136732, 2.7622423e-07)
+bones/6/rotation = Quaternion(0.9952186, -0.03104075, 0.031011453, 0.08726334)
+bones/7/rotation = Quaternion(0.33903712, -6.6479636e-08, 2.3505984e-07, 0.940773)
+bones/8/rotation = Quaternion(-0.59477633, 0.11395394, -0.014288965, 0.79564536)
+bones/10/rotation = Quaternion(0.012075825, 1.8317458e-09, 0.0010452564, 0.99992657)
+bones/11/rotation = Quaternion(-0.005679266, 4.5207176e-09, -0.00049158436, 0.9999838)
+bones/12/rotation = Quaternion(-0.015691815, -0.031337876, -0.0008638555, 0.9993853)
+bones/13/rotation = Quaternion(-0.56570554, 0.033143215, 0.7279721, 0.38592163)
+bones/14/rotation = Quaternion(1.7801057e-08, 2.4022615e-08, 0.39067283, 0.9205296)
+bones/16/rotation = Quaternion(-0.210747, 0.37972423, -0.13175416, 0.89108706)
+bones/17/rotation = Quaternion(0.0023864426, -0.0023864417, 0.6982893, 0.7158078)
+bones/18/rotation = Quaternion(-0.5392603, -0.10295761, -0.7633473, 0.34043944)
+bones/19/rotation = Quaternion(4.64277e-09, -5.809783e-08, -0.37789723, 0.9258476)
+bones/21/rotation = Quaternion(-0.22035643, -0.34339347, 0.17853715, 0.8953483)
+bones/22/rotation = Quaternion(0.0023864424, 0.0023864417, -0.6982893, 0.7158078)
 
 [node name="Weapon" parent="Main/Player/Rig_Medium/Skeleton3D" index="8" unique_id=295543938]
-transform = Transform3D(-2.859952e-05, -0.2629473, -0.96481043, -0.9996372, -0.025940314, 0.007100487, -0.026894886, 0.9644608, -0.26285136, -0.42426747, 0.52988297, 0.08010623)
+transform = Transform3D(3.262423e-06, -0.26297462, -0.964803, -0.999673, -0.024629887, 0.0067110914, -0.02552802, 0.96448743, -0.26288885, -0.42425036, 0.5301983, 0.080134846)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=400134603]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=215145569]
+offset_left = 849.0
+offset_top = 557.0
+offset_right = 999.0
+offset_bottom = 613.0
+
+[node name="CreditsButton" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=839579898]
+custom_minimum_size = Vector2(150, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_qhu6n")
+text = "Credits"
 
 [node name="MenuPanel" type="Control" parent="CanvasLayer" unique_id=2073611835]
 layout_mode = 3
@@ -52,6 +79,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 theme = ExtResource("2_theme")
 
 [node name="MenuPanelContainer" type="PanelContainer" parent="CanvasLayer/MenuPanel" unique_id=1350030073]
@@ -117,6 +145,7 @@ theme_override_font_sizes/font_size = 16
 text = "v0.1.0"
 horizontal_alignment = 2
 
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/CreditsButton" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="CanvasLayer/MenuPanel/MenuPanelContainer/VBox/PlayButton" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="CanvasLayer/MenuPanel/MenuPanelContainer/VBox/OptionsButton" to="." method="_on_options_pressed"]
 [connection signal="pressed" from="CanvasLayer/MenuPanel/MenuPanelContainer/VBox/QuitButton" to="." method="_on_quit_pressed"]
