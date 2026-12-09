@@ -9,8 +9,12 @@ var plants: Array[Plant]
 func _ready() -> void:
 	if wave_manager:
 		wave_manager.wave_cleared.connect(_on_wave_cleared)
-	var plants = get_tree().get_nodes_in_group("plants")
-	print(str(plants.size()) + " added to the lightswitch")
+	_collect_plants.call_deferred()
+
+func _collect_plants() -> void:
+	plants.assign(get_tree().get_nodes_in_group("plants"))
+
+
 
 func interact()-> void:
 	if day_night and day_night.has_method("set_daytime"):

@@ -44,8 +44,7 @@ func _ready() -> void:
 	_events.bought_new_weapon.connect(_on_bought_weapon)
 	_events.interaction_prompt_requested.connect(_on_interaction_prompt_requested)
 	_events.interaction_prompt_hidden.connect(_on_interaction_prompt_hidden)
-	#_events.show_death.connect()
-	_events.currency_changed.connect(_on_currency_changed)
+	_events.coins_changed.connect(_on_currency_changed)
 	_events.time_changed.connect(_on_time_changed)
 	_events.monsters_remaining_changed.connect(_on_monsters_remaining_changed)
 	# store related events
@@ -60,7 +59,7 @@ func _exit_tree() -> void:
 	_disconnect_event(_events.bought_new_weapon, _on_bought_weapon)
 	_disconnect_event(_events.interaction_prompt_requested, _on_interaction_prompt_requested)
 	_disconnect_event(_events.interaction_prompt_hidden, _on_interaction_prompt_hidden)
-	_disconnect_event(_events.currency_changed, _on_currency_changed)
+	_disconnect_event(_events.coins_changed, _on_currency_changed)
 	_disconnect_event(_events.time_changed, _on_time_changed)
 	_disconnect_event(_events.monsters_remaining_changed, _on_monsters_remaining_changed)
 	_disconnect_event(_events.open_shop, _setup_store)

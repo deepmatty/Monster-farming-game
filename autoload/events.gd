@@ -1,7 +1,6 @@
 extends Node
 
 signal health_changed(current: float, maximum: float)
-signal currency_changed(amount: int)
 signal time_changed(day: int, hour: float)
 signal monsters_remaining_changed(count: int)
 signal interaction_prompt_requested(text: String, icon: Texture2D)
@@ -11,7 +10,6 @@ signal equip_new_weapon(index: int)
 signal bought_new_weapon(new_weapon: BaseWeapon, index: int)
 signal player_died()
 signal coins_changed(amount: int)
-signal coins_spent(amount: int)
 signal upgrade_purchased(upgrade_id: String, level: int)
 signal seed_purchased(seed: PlantBase)
 signal open_shop()

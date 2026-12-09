@@ -131,14 +131,14 @@ func spend_coins(price: int) -> bool:
 	if current_coins < price:
 		return false
 	current_coins -= price
-	Events.currency_changed.emit(current_coins)
+	Events.coins_changed.emit(current_coins)
 	return true
 
 # get coins mostly from harvisting
 func add_coins(amount: int):
 	print("got "+ str(amount) + " of coins")
 	current_coins += amount
-	Events.currency_changed.emit(current_coins)
+	Events.coins_changed.emit(current_coins)
 
 ## shop related upgrades
 
