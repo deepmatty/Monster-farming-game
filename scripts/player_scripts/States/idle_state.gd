@@ -25,7 +25,7 @@ func input(event: InputEvent):
 		elif current_weapon.type == BaseWeapon.WeaponType.RANGED:
 			switch_state("ranged")
 			return
-		elif current_weapon.type == BaseWeapon.WeaponType.FARMING:
+		elif current_weapon.type == BaseWeapon.WeaponType.FARMING and interact_ray.target:
 			switch_state("farm")
 			
 func process(delta: float):

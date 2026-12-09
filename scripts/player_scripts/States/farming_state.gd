@@ -32,14 +32,10 @@ func process(delta: float):
 		return
 
 func plant_or_harvest() -> void:
-	for area in player_hitbox.get_overlapping_areas():
-		var soil = area.get_parent()
-		if soil is Plant:
-			var next_seed = seeds[0] if not seeds.is_empty() else null
-			var dic = soil.plant_or_harvest(next_seed)
-			if dic.used_seed:
-				seeds.pop_front()		
-			elif dic.price > 0: 
-				character.add_coins(dic.price)
-			Events.interaction_prompt_requested.emit(dic.message)
-			return
+	var next_seed = seeds[0] if not seeds.is_empty() else null
+	var dic = interact_ray.target.interact(next_seed)
+	if dic.used_seed:
+		seeds.pop_front()		
+	elif dic.price > 0: 
+		character.add_coins(dic.price)
+	Events.interaction_prompt_requested.emit(dic.message)

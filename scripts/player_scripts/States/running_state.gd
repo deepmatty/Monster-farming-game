@@ -26,7 +26,7 @@ func input(event: InputEvent):
 		elif current_weapon.type == BaseWeapon.WeaponType.RANGED:
 			switch_state("ranged")
 			return
-		elif current_weapon.type == BaseWeapon.WeaponType.FARMING:
+		elif current_weapon.type == BaseWeapon.WeaponType.FARMING and interact_ray.target:
 			switch_state("farm")
 	if Input.is_action_just_pressed("open_store"):
 		print("tried switching to shop")

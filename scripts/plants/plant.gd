@@ -1,7 +1,7 @@
 extends Node3D
 class_name Plant
 
-# TODO: add UI for plants 
+const INTERACTION_PROMPT := "Press [Mouse Left] "
 
 @onready var plant_spot: Marker3D = $Soil_Patch/Plant_Spot
 
@@ -13,8 +13,9 @@ var my_plant: PlantBase
 
 func _ready() -> void:
 	add_to_group("plants")
+	# TODO: add event for new day and use new_day()
 
-func plant_or_harvest(new_plant: PlantBase) -> Dictionary:
+func interact(new_plant: PlantBase) -> Dictionary:
 	var price = -1 
 	var used_seed = false
 	var message = ""
@@ -31,7 +32,15 @@ func plant_or_harvest(new_plant: PlantBase) -> Dictionary:
 		message = "Planted new " + str(new_plant.plant_name)
 		plant(new_plant)
 	return {"price": price, "message": message, "used_seed": used_seed}
-	
+
+func get_interaction_prompt():
+	if is_planted and finished_growing:
+		return INTERACTION_PROMPT + "to harvest"
+	elif not is_planted:
+		return INTERACTION_PROMPT + "to plant"
+	else:
+		return "Plant grew " + str(days_since_plant) + "/" + str(my_plant.days_to_grow) + " days"
+
 func new_day():
 	if my_plant == null or is_planted == false:
 		return
