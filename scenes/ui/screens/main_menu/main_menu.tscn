@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cgp5lxmnw4om6" path="res://assets/UI/icons/Monster_Farming_Logo 2.png" id="3_o34hl"]
 [ext_resource type="Script" uid="uid://cd8ywrcga5w85" path="res://scenes/ui/screens/main_menu/main_menu.gd" id="4_script"]
 
-[node name="Control" type="Control" unique_id=1014096469 node_paths=PackedStringArray("game_world", "menu_layer", "menu_camera", "gameplay_camera")]
+[node name="Main_menu" type="Control" unique_id=1014096469 node_paths=PackedStringArray("game_world", "menu_layer", "menu_camera", "gameplay_camera", "player_body")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -15,37 +15,37 @@ game_world = NodePath("Main")
 menu_layer = NodePath("CanvasLayer")
 menu_camera = NodePath("Main/StartMenuCamera")
 gameplay_camera = NodePath("Main/Player/Head/PlayerCamera")
+player_body = NodePath("Main/Player")
 
 [node name="Main" parent="." unique_id=1451830218 instance=ExtResource("1_vsn24")]
 
 [node name="Skeleton3D" parent="Main/Player/Rig_Medium" parent_id_path=PackedInt32Array(1451830218, 1425528967, 633260453) index="0" unique_id=275105123]
-bones/1/position = Vector3(0, 0.39188573, 0)
-bones/1/rotation = Quaternion(0.00012241022, 0.04315775, 5.290482e-06, 0.99906826)
-bones/2/rotation = Quaternion(0.99233437, 0.05814223, 0.0704389, 0.08324988)
-bones/3/rotation = Quaternion(0.26342463, 6.431278e-08, -1.7501743e-07, 0.9646801)
-bones/4/rotation = Quaternion(-0.5304313, -0.11435944, 0.041851904, 0.8389357)
-bones/5/rotation = Quaternion(1.43008e-05, 0.9202586, -0.3913109, -3.1769496e-06)
-bones/6/rotation = Quaternion(0.9973093, -0.029468732, 0.031525258, 0.05926205)
-bones/7/rotation = Quaternion(0.27450538, -6.626499e-08, 1.9463414e-07, 0.9615856)
-bones/8/rotation = Quaternion(-0.5593113, 0.11450968, -0.008669568, 0.82096493)
-bones/10/rotation = Quaternion(0.00022567842, 6.857635e-10, 1.9534209e-05, 1)
-bones/11/rotation = Quaternion(0.0048099104, 7.09511e-09, 0.00041633513, 0.9999884)
-bones/12/rotation = Quaternion(-0.0039100163, -0.031341523, -0.00021525292, 0.9995011)
-bones/13/rotation = Quaternion(-0.5606969, 0.046653707, 0.7368146, 0.37489566)
-bones/14/rotation = Quaternion(7.876718e-09, 4.836547e-08, 0.3766505, 0.92635554)
-bones/16/rotation = Quaternion(-0.2124013, 0.3840358, -0.14010572, 0.88756555)
-bones/17/rotation = Quaternion(4.459195e-05, -4.460912e-05, 0.70694315, 0.7072705)
-bones/18/rotation = Quaternion(-0.53369176, -0.116593435, -0.7716335, 0.32582334)
-bones/19/rotation = Quaternion(1.0163027e-08, -6.52109e-08, -0.3588572, 0.9333925)
-bones/21/rotation = Quaternion(-0.22210072, -0.34577212, 0.1844971, 0.8927899)
-bones/22/rotation = Quaternion(4.459195e-05, 4.460912e-05, -0.70694315, 0.7072705)
+bones/1/position = Vector3(0, 0.3842477, 0)
+bones/1/rotation = Quaternion(0.0044962843, 0.04315731, 0.00019423412, 0.99905825)
+bones/2/rotation = Quaternion(0.9893269, 0.057615817, 0.07140716, 0.1131983)
+bones/3/rotation = Quaternion(0.33143276, 6.577771e-08, -2.187133e-07, 0.94347894)
+bones/4/rotation = Quaternion(-0.5679309, -0.112209424, 0.048380204, 0.8139552)
+bones/5/rotation = Quaternion(-9.930181e-07, 0.9202346, -0.39136732, 2.773485e-07)
+bones/6/rotation = Quaternion(0.9951086, -0.031113567, 0.030989408, 0.08849115)
+bones/7/rotation = Quaternion(0.34193492, -6.4742935e-08, 2.3803689e-07, 0.93972373)
+bones/8/rotation = Quaternion(-0.5963789, 0.11392146, -0.014549771, 0.7944447)
+bones/10/rotation = Quaternion(0.012665797, 1.8759974e-09, 0.0010963234, 0.9999192)
+bones/11/rotation = Quaternion(-0.006201505, 3.7910644e-09, -0.0005367882, 0.9999807)
+bones/12/rotation = Quaternion(-0.015362516, -0.031338036, -0.0008457271, 0.9993905)
+bones/14/rotation = Quaternion(2.5308594e-08, 2.9770131e-08, 0.39126515, 0.920278)
+bones/16/rotation = Quaternion(-0.21067683, 0.3795092, -0.13131838, 0.8912596)
+bones/17/rotation = Quaternion(0.0025030328, -0.0025030326, 0.6978555, 0.7162299)
+bones/18/rotation = Quaternion(-0.5395193, -0.10229667, -0.7629394, 0.34114212)
+bones/19/rotation = Quaternion(-1.4878879e-09, -6.124756e-08, -0.3787232, 0.92551005)
+bones/21/rotation = Quaternion(-0.22027677, -0.3432619, 0.1781887, 0.8954878)
+bones/22/rotation = Quaternion(0.002503033, 0.002503032, -0.6978555, 0.7162299)
 
 [node name="Weapon" parent="Main/Player/Rig_Medium/Skeleton3D" index="8" unique_id=295543938]
-transform = Transform3D(5.8031197e-05, -0.26270583, -0.96487606, -0.9999985, -0.0004098708, 5.2716256e-05, -0.000409776, 0.9648751, -0.26270592, -0.4240915, 0.5354461, 0.081717044)
+transform = Transform3D(-2.859952e-05, -0.2629473, -0.96481043, -0.9996372, -0.025940314, 0.007100487, -0.026894886, 0.9644608, -0.26285136, -0.42426747, 0.52988297, 0.08010623)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=400134603]
 
-[node name="MainMenu" type="Control" parent="CanvasLayer" unique_id=2073611835]
+[node name="MenuPanel" type="Control" parent="CanvasLayer" unique_id=2073611835]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -54,7 +54,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_theme")
 
-[node name="MenuPanel" type="PanelContainer" parent="CanvasLayer/MainMenu" unique_id=1350030073]
+[node name="MenuPanelContainer" type="PanelContainer" parent="CanvasLayer/MenuPanel" unique_id=1350030073]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
@@ -68,55 +68,39 @@ offset_bottom = -23.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="VBox" type="VBoxContainer" parent="CanvasLayer/MainMenu/MenuPanel" unique_id=1258074943]
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/MenuPanel/MenuPanelContainer" unique_id=1258074943]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Title" type="Label" parent="CanvasLayer/MainMenu/MenuPanel/VBox" unique_id=312379779]
-visible = false
-layout_mode = 2
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 56
-text = "GAME TITLE"
-horizontal_alignment = 1
-
-[node name="Subtitle" type="Label" parent="CanvasLayer/MainMenu/MenuPanel/VBox" unique_id=203516263]
-visible = false
-layout_mode = 2
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 20
-text = "A small adventure"
-horizontal_alignment = 1
-
-[node name="Spacer" type="Control" parent="CanvasLayer/MainMenu/MenuPanel/VBox" unique_id=1943177630]
+[node name="Spacer" type="Control" parent="CanvasLayer/MenuPanel/MenuPanelContainer/VBox" unique_id=1943177630]
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="PlayButton" type="Button" parent="CanvasLayer/MainMenu/MenuPanel/VBox" unique_id=1594560211]
+[node name="PlayButton" type="Button" parent="CanvasLayer/MenuPanel/MenuPanelContainer/VBox" unique_id=1594560211]
 custom_minimum_size = Vector2(340, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Play"
 
-[node name="OptionsButton" type="Button" parent="CanvasLayer/MainMenu/MenuPanel/VBox" unique_id=2142295239]
+[node name="OptionsButton" type="Button" parent="CanvasLayer/MenuPanel/MenuPanelContainer/VBox" unique_id=2142295239]
 custom_minimum_size = Vector2(340, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Options"
 
-[node name="QuitButton" type="Button" parent="CanvasLayer/MainMenu/MenuPanel/VBox" unique_id=1351505179]
+[node name="QuitButton" type="Button" parent="CanvasLayer/MenuPanel/MenuPanelContainer/VBox" unique_id=1351505179]
 custom_minimum_size = Vector2(340, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Quit"
 
-[node name="MonsterFarmingLogo2" type="Sprite2D" parent="CanvasLayer/MainMenu" unique_id=353340620]
+[node name="MonsterFarmingLogo2" type="Sprite2D" parent="CanvasLayer/MenuPanel" unique_id=353340620]
 position = Vector2(581, 174)
 scale = Vector2(0.2197205, 0.2197205)
 texture = ExtResource("3_o34hl")
 
-[node name="VersionLabel" type="Label" parent="CanvasLayer/MainMenu" unique_id=1320638173]
+[node name="VersionLabel" type="Label" parent="CanvasLayer/MenuPanel" unique_id=1320638173]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -133,29 +117,9 @@ theme_override_font_sizes/font_size = 16
 text = "v0.1.0"
 horizontal_alignment = 2
 
-[node name="Background" type="Panel" parent="CanvasLayer/MainMenu" unique_id=338517242]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-theme_type_variation = &"ScreenBackground"
-
-[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/MainMenu" unique_id=1636783957]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[connection signal="pressed" from="CanvasLayer/MainMenu/MenuPanel/VBox/PlayButton" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="CanvasLayer/MainMenu/MenuPanel/VBox/OptionsButton" to="." method="_on_options_pressed"]
-[connection signal="pressed" from="CanvasLayer/MainMenu/MenuPanel/VBox/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="CanvasLayer/MenuPanel/MenuPanelContainer/VBox/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CanvasLayer/MenuPanel/MenuPanelContainer/VBox/OptionsButton" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="CanvasLayer/MenuPanel/MenuPanelContainer/VBox/QuitButton" to="." method="_on_quit_pressed"]
 
 [editable path="Main"]
 [editable path="Main/Stage/house"]
