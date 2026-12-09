@@ -8,6 +8,10 @@ const INTERACTION_PROMPT := "Press [Mouse Left] "
 # the same for each plant
 var days_since_plant: int
 var finished_growing: bool
+var current_grow_cycle: int
+var total_grow_cycle: int
+var total_days_to_grow: int
+var days_since_grow: int
 var is_planted := false
 var my_plant: PlantBase
 
@@ -40,24 +44,22 @@ func get_interaction_prompt():
 	elif not is_planted:
 		return INTERACTION_PROMPT + "to plant"
 	else:
-		return "Plant grew " + str(days_since_plant) + "/" + str(my_plant.days_to_grow) + " days"
-
-func new_day(is_night: bool):
-	if is_night: 
-		return
-	if my_plant == null or is_planted == false:
-		return
-	days_since_plant += 1
-	if days_since_plant >= my_plant.days_to_grow:
-		print("growing plant")
-		grow()
+		return "Plant grew " + str(days_since_plant) + "/" + str(total_days_to_grow) + " days"
+		
 
 func plant(new_plant: PlantBase):
-	days_since_plant = 0
 	finished_growing = false
 	my_plant = new_plant
-	if my_plant and my_plant.plant_scene:
-		var scaled_plant = my_plant.plant_scene.instantiate()
+	
+	# add everything needed for growing plant
+	days_since_plant = 0
+	days_since_grow = 0
+	current_grow_cycle = 1
+	total_grow_cycle = my_plant.plant_scenes.size()
+	total_days_to_grow = my_plant.days_pro_cycle * (total_grow_cycle - 1) # since it starts in 1
+	
+	if my_plant and my_plant.plant_scenes[0]:
+		var scaled_plant = my_plant.plant_scenes[0].instantiate()
 		scaled_plant.scale = Vector3(0.7, 0.7, 0.7)
 		plant_spot.add_child(scaled_plant)
 	is_planted = true
@@ -69,14 +71,32 @@ func harvest():
 	for child in plant_spot.get_children():
 		child.queue_free()
 
+
+# gets called when a new day is started
+func new_day(is_night: bool):
+	if is_night: 
+		return
+	if my_plant == null or is_planted == false:
+		return
+
+	days_since_plant += 1
+	days_since_grow += 1
+	if days_since_grow >= my_plant.days_pro_cycle:
+		current_grow_cycle += 1
+		days_since_grow = 0
+		print("growing plant")
+		grow()
+
 func grow():
 	if finished_growing:
 		return 
 	for child in plant_spot.get_children():
 		child.queue_free()
-	if my_plant and my_plant.grown_scene:
-		var scaled_plant = my_plant.grown_scene.instantiate()
+	if my_plant and my_plant.plant_scenes[current_grow_cycle - 1]:
+		var scaled_plant = my_plant.plant_scenes[current_grow_cycle - 1].instantiate()
 		scaled_plant.scale = Vector3(0.7, 0.7, 0.7)
 		plant_spot.add_child(scaled_plant)
-		finished_growing = true
 		
+		# checking of plant fully grew
+		if current_grow_cycle >= total_grow_cycle:
+			finished_growing = true

@@ -1,12 +1,15 @@
 [gd_resource type="Resource" script_class="PlantBase" format=3 uid="uid://du75sf83dp0sv"]
 
 [ext_resource type="PackedScene" uid="uid://yfomfig0ulsw" path="res://assets/objects/farming/Lettuce_4.fbx" id="1_74ajd"]
+[ext_resource type="Texture2D" uid="uid://iafd3gui7ldv" path="res://assets/objects/farming/lettuce_png.png" id="1_pgrmu"]
 [ext_resource type="Script" uid="uid://dmkoyx667mmf0" path="res://scripts/plants/base_plant.gd" id="1_pnyt0"]
 [ext_resource type="PackedScene" uid="uid://dobh4sjx0jvpu" path="res://assets/objects/farming/Lettuce_1.fbx" id="2_ynyi6"]
+[ext_resource type="PackedScene" uid="uid://d2qfivej754nb" path="res://assets/objects/farming/Lettuce_2.fbx" id="3_oqg4h"]
+[ext_resource type="PackedScene" uid="uid://cmv1nuiy7kdls" path="res://assets/objects/farming/Lettuce_3.fbx" id="4_nhwkc"]
 
 [resource]
 script = ExtResource("1_pnyt0")
 plant_name = "Lettuce"
-plant_scene = ExtResource("2_ynyi6")
-grown_scene = ExtResource("1_74ajd")
+plant_scenes = Array[PackedScene]([ExtResource("2_ynyi6"), ExtResource("3_oqg4h"), ExtResource("4_nhwkc"), ExtResource("1_74ajd")])
+icon = ExtResource("1_pgrmu")
 metadata/_custom_type_script = "uid://dmkoyx667mmf0"

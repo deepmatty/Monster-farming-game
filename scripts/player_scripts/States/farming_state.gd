@@ -38,4 +38,5 @@ func plant_or_harvest() -> void:
 		seeds.pop_front()		
 	elif dic.price > 0: 
 		character.add_coins(dic.price)
-	Events.interaction_prompt_requested.emit(dic.message)
+	print("got msg: " + dic.message) 
+	Events.interaction_prompt_requested.emit(dic.message, BUTTON_BROWN)
