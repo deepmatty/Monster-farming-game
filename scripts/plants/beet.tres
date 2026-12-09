@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="PlantBase" format=3 uid="uid://cjryvogf0ymfv"]
 
-[ext_resource type="Texture2D" uid="uid://b48dnpgdsgn8j" path="res://assets/objects/farming/beet.png" id="1_2kgln"]
+[ext_resource type="Texture2D" uid="uid://dqs1euqcitf3x" path="res://assets/objects/farming/beet_2t.png" id="1_2kgln"]
 [ext_resource type="Script" uid="uid://dmkoyx667mmf0" path="res://scripts/plants/base_plant.gd" id="1_y16pw"]
 [ext_resource type="PackedScene" uid="uid://bacro7qgkgij6" path="res://assets/objects/farming/Beet_1.fbx" id="2_w6mud"]
 [ext_resource type="PackedScene" uid="uid://csbmbimikchos" path="res://assets/objects/farming/Beet_2.fbx" id="3_sx0mo"]

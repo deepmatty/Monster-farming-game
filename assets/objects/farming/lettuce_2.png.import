@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b48dnpgdsgn8j"
-path="res://.godot/imported/beet.png-8ed702a38b3a7a7869802c8df3609441.ctex"
+uid="uid://b7h5kcy2jf7xh"
+path="res://.godot/imported/lettuce_2.png-f7558df23f3622c5de06922bc9824f45.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/objects/farming/beet.png"
-dest_files=["res://.godot/imported/beet.png-8ed702a38b3a7a7869802c8df3609441.ctex"]
+source_file="res://assets/objects/farming/lettuce_2.png"
+dest_files=["res://.godot/imported/lettuce_2.png-f7558df23f3622c5de06922bc9824f45.ctex"]
 
 [params]
 
