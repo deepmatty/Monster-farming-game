@@ -6,7 +6,7 @@ const MOUSE_SENS = 0.2
 @export var day_night_controller: Node
 
 
-@export var full_health := 5 
+@export var full_health := 100
 @export var starting_coins := 20
 
 var current_coins: int
@@ -21,7 +21,7 @@ var current_health: int
 @onready var ranged_hitbox: Area3D = $RangedHitbox
 @onready var weapon: BoneAttachment3D = $Rig_Medium/Skeleton3D/Weapon
 @onready var audio_design: AudioManager = $AudioDesign
-@onready var interact_ray: InteractRay = $MeleeHitbox/CollisionShape3D/InteractRay
+@onready var interact_ray: InteractRay = $Head/PlayerCamera/InteractRay
 
 # used for take_hit
 const HIT_INVINCIBLE_MS := 400
