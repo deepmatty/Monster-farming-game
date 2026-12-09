@@ -67,6 +67,6 @@ func set_day(day: int) -> void:
 func set_day_night(is_day: bool, animate: bool = true) -> void:
 	var changed := is_day != _is_day
 	_is_day = is_day
-	#clock.set_day_night(is_day, animate)
+	clock.set_day_night(is_day, animate)
 	if changed and animate:
 		_angular_velocity += day_night_nudge * (1.0 if is_day else -1.0)
