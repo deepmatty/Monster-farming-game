@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://by30yhiiw2ao2"]
+
+[ext_resource type="Script" uid="uid://mlj3guyfxhxx" path="res://scenes/background_audio.gd" id="1_66kv4"]
+[ext_resource type="AudioStream" uid="uid://fmyrqpl0uvfk" path="res://assets/sounds/Distant Yell_Echo and Reverb_2.wav" id="1_rq1h7"]
+[ext_resource type="AudioStream" uid="uid://b7mupsoo00hqr" path="res://assets/sounds/freesound_community-birds-19624.mp3" id="3_ps8u0"]
+[ext_resource type="AudioStream" uid="uid://55rjlbotaloc" path="res://assets/sounds/freesound_community-night-woods-7012.mp3" id="4_ol6yx"]
+[ext_resource type="AudioStream" uid="uid://bddpj0aw17bjv" path="res://assets/sounds/Creepy_ambience_3.wav" id="5_ol6yx"]
+
+[node name="BackgroundAudio" type="Node3D" unique_id=632032450 node_paths=PackedStringArray("sfx_transition_to_night", "day_bg_audio", "night_bg_audio", "sfx_transition_to_day")]
+script = ExtResource("1_66kv4")
+sfx_transition_to_night = NodePath("sfx_transition_to_night")
+day_bg_audio = NodePath("day_bg_audio")
+night_bg_audio = NodePath("night_bg_audio")
+sfx_transition_to_day = NodePath("sfx_transition_to_day")
+
+[node name="sfx_transition_to_night" type="AudioStreamPlayer" parent="." unique_id=214276378]
+stream = ExtResource("1_rq1h7")
+volume_db = -6.047
+
+[node name="day_bg_audio" type="AudioStreamPlayer" parent="." unique_id=528719797]
+stream = ExtResource("3_ps8u0")
+
+[node name="night_bg_audio" type="AudioStreamPlayer" parent="." unique_id=109891519]
+stream = ExtResource("4_ol6yx")
+
+[node name="sfx_transition_to_day" type="AudioStreamPlayer" parent="." unique_id=1105932379]
+stream = ExtResource("5_ol6yx")

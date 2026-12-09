@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://cid4wfel3g27x"
 [autoload]
 
 Events="*uid://bn1abjq1axtkx"
+BackgroundAudio="*uid://by30yhiiw2ao2"
 
 [display]
 
