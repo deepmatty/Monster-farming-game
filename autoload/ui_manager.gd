@@ -33,7 +33,12 @@ func close_options() -> void:
 		settings.save_settings()
 	_options.queue_free()
 	_options = null
-	get_tree().paused = false
 	var current := get_tree().current_scene
 	if current != null and current.scene_file_path == "res://scenes/base_level.tscn":
+		get_tree().paused = false
 		Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	elif current != null and current.scene_file_path == "res://scenes/ui/screens/main_menu/main_menu.tscn":
+		get_tree().paused = true
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	else:
+		get_tree().paused = false

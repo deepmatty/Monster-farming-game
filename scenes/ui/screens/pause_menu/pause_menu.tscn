@@ -1,14 +1,14 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b3gm67ji1w8xj"]
 
-[ext_resource type="Script" path="res://scripts/ui/screens/pause_menu/pause_menu.gd" id="1_pause"]
-[ext_resource type="Theme" path="res://assets/UI/themes/adventure_buttons.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://nojbui48yfke" path="res://scripts/ui/screens/pause_menu/pause_menu.gd" id="1_pause"]
+[ext_resource type="Theme" uid="uid://d20ujr7xrmnfh" path="res://assets/UI/themes/adventure_buttons.tres" id="2_theme"]
 
-[node name="PauseMenu" type="CanvasLayer"]
+[node name="PauseMenu" type="CanvasLayer" unique_id=776680378]
 process_mode = 3
 layer = 20
 script = ExtResource("1_pause")
 
-[node name="Root" type="Control" parent="."]
+[node name="Root" type="Control" parent="." unique_id=599328513]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -19,17 +19,16 @@ grow_vertical = 2
 mouse_filter = 2
 theme = ExtResource("2_theme")
 
-[node name="Dimmer" type="ColorRect" parent="Root"]
+[node name="Dimmer" type="ColorRect" parent="Root" unique_id=1476958866]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-mouse_filter = 0
 color = Color(0.02, 0.03, 0.05, 0.72)
 
-[node name="CenterContainer" type="CenterContainer" parent="Root"]
+[node name="CenterContainer" type="CenterContainer" parent="Root" unique_id=456691393]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -37,57 +36,57 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="PanelContainer" parent="Root/CenterContainer"]
+[node name="Panel" type="PanelContainer" parent="Root/CenterContainer" unique_id=1182193891]
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="Root/CenterContainer/Panel"]
+[node name="VBox" type="VBoxContainer" parent="Root/CenterContainer/Panel" unique_id=743567248]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="Root/CenterContainer/Panel/VBox"]
+[node name="Title" type="Label" parent="Root/CenterContainer/Panel/VBox" unique_id=940025873]
 layout_mode = 2
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 48
 text = "PAUSED"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="Root/CenterContainer/Panel/VBox"]
+[node name="Subtitle" type="Label" parent="Root/CenterContainer/Panel/VBox" unique_id=2087747924]
 layout_mode = 2
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 18
 text = "Take a breath"
 horizontal_alignment = 1
 
-[node name="Spacer" type="Control" parent="Root/CenterContainer/Panel/VBox"]
+[node name="Spacer" type="Control" parent="Root/CenterContainer/Panel/VBox" unique_id=2035836612]
 custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="ResumeButton" type="Button" parent="Root/CenterContainer/Panel/VBox"]
+[node name="ResumeButton" type="Button" parent="Root/CenterContainer/Panel/VBox" unique_id=1725846286]
 custom_minimum_size = Vector2(340, 54)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Resume"
 
-[node name="OptionsButton" type="Button" parent="Root/CenterContainer/Panel/VBox"]
+[node name="OptionsButton" type="Button" parent="Root/CenterContainer/Panel/VBox" unique_id=297901530]
 custom_minimum_size = Vector2(340, 54)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Options"
 
-[node name="MainMenuButton" type="Button" parent="Root/CenterContainer/Panel/VBox"]
+[node name="MainMenuButton" type="Button" parent="Root/CenterContainer/Panel/VBox" unique_id=1031556582]
 custom_minimum_size = Vector2(340, 54)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Main Menu"
 
-[node name="QuitButton" type="Button" parent="Root/CenterContainer/Panel/VBox"]
+[node name="QuitButton" type="Button" parent="Root/CenterContainer/Panel/VBox" unique_id=631326446]
 custom_minimum_size = Vector2(340, 54)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Quit to Desktop"
 
-[node name="Hint" type="Label" parent="Root/CenterContainer/Panel/VBox"]
+[node name="Hint" type="Label" parent="Root/CenterContainer/Panel/VBox" unique_id=1723703842]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.6)
 theme_override_font_sizes/font_size = 15

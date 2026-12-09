@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Game project"
-run/main_scene="res://scenes/ui/game_with_hud.tscn"
+run/main_scene="res://scenes/ui/screens/main_menu/main_menu.tscn"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -23,6 +23,8 @@ buses/default_bus_layout="uid://cid4wfel3g27x"
 
 Events="*uid://bn1abjq1axtkx"
 BackgroundAudio="*uid://by30yhiiw2ao2"
+Settings="*res://autoload/settings.gd"
+UIManager="*res://autoload/ui_manager.gd"
 
 [display]
 
