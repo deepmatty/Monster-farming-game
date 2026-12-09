@@ -98,6 +98,9 @@ func _ready() -> void:
 	current_coins = starting_coins
 	current_health = full_health
 	
+	# get new day 
+	Events.day_night_changed.connect(full_heal)
+	
 	# set ui for player related things
 	call_deferred("_set_ui")
 
@@ -179,7 +182,9 @@ func _is_daytime() -> bool:
 func add_seed(seed: PlantBase):
 	seeds.append(seed)
 	
-func full_heal():
+func full_heal(is_night: bool):
+	if is_night:
+		return
 	current_health = full_health
 	Events.health_changed.emit(current_health, full_health)
 

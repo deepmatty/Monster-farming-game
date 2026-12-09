@@ -13,14 +13,7 @@ func exit():
 	pass
 	
 func process(delta: float):
-	#elapsed += delta
-
-	# Slow down while swinging
-	#character.velocity.x = move_toward(character.velocity.x, 0, 20 * delta)
-	#character.velocity.z = move_toward(character.velocity.z, 0, 20 * delta)
-
 	if not hit_done and (player_base_anim.get_current_node() == "Use_Item"): 
-		print("Plant done")
 		hit_done = true
 
 	if hit_done and (player_base_anim.get_current_node() == "Idle"):

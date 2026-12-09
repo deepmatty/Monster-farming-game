@@ -12,7 +12,7 @@ func enter():
 func exit():
 	audio_manager.stop_footsteps()
 	
-func process(delta: float):
+func input(event: InputEvent):
 	if Input.is_action_just_pressed("jump") and character.is_on_floor():
 		switch_state("jump")
 		return
@@ -26,11 +26,13 @@ func process(delta: float):
 		elif current_weapon.type == BaseWeapon.WeaponType.RANGED:
 			switch_state("ranged")
 			return
-		elif current_weapon.type == BaseWeapon.WeaponType.FARMING:
+		elif current_weapon.type == BaseWeapon.WeaponType.FARMING and interact_ray.target:
 			switch_state("farm")
 	if Input.is_action_just_pressed("open_store"):
 		print("tried switching to shop")
 		switch_state("shop")
+	
+func process(delta: float):
 	
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
 	direction = lerp(direction, (character.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), delta * lerp_speed)

@@ -6,17 +6,10 @@ var is_night: bool = false
 @export var sfx_light_switch: AudioStreamPlayer 
 @export var switch_animation: AnimationPlayer
 
-var plants: Array[Plant] 
 
 func _ready() -> void:
 	if wave_manager:
 		wave_manager.wave_cleared.connect(_on_wave_cleared)
-	_collect_plants.call_deferred()
-
-func _collect_plants() -> void:
-	plants.assign(get_tree().get_nodes_in_group("plants"))
-
-
 
 func interact()-> void:
 	if day_night and day_night.has_method("set_daytime"):
@@ -50,11 +43,6 @@ func _on_wave_cleared(_wave: int) -> void:
 
 func _set_night(night: bool) -> void:
 	var state_changed := night != is_night
-	
-	if not night:
-		# every plant possible in the world 
-		for plant in plants:
-			plant.new_day()
 	is_night = night
 	day_night.set_daytime(not night)
 	

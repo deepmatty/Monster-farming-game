@@ -1,7 +1,7 @@
 extends Node3D
 class_name Plant
 
-# TODO: add UI for plants 
+const INTERACTION_PROMPT := "Press [Mouse Left] "
 
 @onready var plant_spot: Marker3D = $Soil_Patch/Plant_Spot
 
@@ -13,22 +13,38 @@ var my_plant: PlantBase
 
 func _ready() -> void:
 	add_to_group("plants")
+	# get new day 
+	Events.day_night_changed.connect(new_day)
 
-func plant_or_harvest(new_plant: PlantBase) -> int:
+func interact(new_plant: PlantBase) -> Dictionary:
 	var price = -1 
+	var used_seed = false
+	var message = ""
 	if is_planted and not finished_growing:
-		price = -1
+		message = "Plant is not finished growing"
 	elif is_planted:
 		price = my_plant.sell_price
+		message = "Plant was sold for " + str(price) + "Coins"
 		harvest()
 	elif new_plant == null:
-		return -2
+		message = "No seeds available!"
 	else:
-		price = -3
+		used_seed = true
+		message = "Planted new " + str(new_plant.plant_name)
 		plant(new_plant)
-	return price
-	
-func new_day():
+	return {"price": price, "message": message, "used_seed": used_seed}
+
+func get_interaction_prompt():
+	if is_planted and finished_growing:
+		return INTERACTION_PROMPT + "to harvest"
+	elif not is_planted:
+		return INTERACTION_PROMPT + "to plant"
+	else:
+		return "Plant grew " + str(days_since_plant) + "/" + str(my_plant.days_to_grow) + " days"
+
+func new_day(is_night: bool):
+	if is_night: 
+		return
 	if my_plant == null or is_planted == false:
 		return
 	days_since_plant += 1
@@ -41,8 +57,9 @@ func plant(new_plant: PlantBase):
 	finished_growing = false
 	my_plant = new_plant
 	if my_plant and my_plant.plant_scene:
-		print("Tried planting a plant")
-		plant_spot.add_child(my_plant.plant_scene.instantiate())
+		var scaled_plant = my_plant.plant_scene.instantiate()
+		scaled_plant.scale = Vector3(0.7, 0.7, 0.7)
+		plant_spot.add_child(scaled_plant)
 	is_planted = true
 
 func harvest():
@@ -58,7 +75,8 @@ func grow():
 	for child in plant_spot.get_children():
 		child.queue_free()
 	if my_plant and my_plant.grown_scene:
-		print("Plant grew")
-		plant_spot.add_child(my_plant.grown_scene.instantiate())
+		var scaled_plant = my_plant.grown_scene.instantiate()
+		scaled_plant.scale = Vector3(0.7, 0.7, 0.7)
+		plant_spot.add_child(scaled_plant)
 		finished_growing = true
 		
