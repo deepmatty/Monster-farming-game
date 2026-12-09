@@ -14,19 +14,23 @@ var my_plant: PlantBase
 func _ready() -> void:
 	add_to_group("plants")
 
-func plant_or_harvest(new_plant: PlantBase) -> int:
+func plant_or_harvest(new_plant: PlantBase) -> Dictionary:
 	var price = -1 
+	var used_seed = false
+	var message = ""
 	if is_planted and not finished_growing:
-		price = -1
+		message = "Plant is not finished growing"
 	elif is_planted:
 		price = my_plant.sell_price
+		message = "Plant was sold for " + str(price) + "Coins"
 		harvest()
 	elif new_plant == null:
-		return -2
+		message = "No seeds available!"
 	else:
-		price = -3
+		used_seed = true
+		message = "Planted new " + str(new_plant.plant_name)
 		plant(new_plant)
-	return price
+	return {"price": price, "message": message, "used_seed": used_seed}
 	
 func new_day():
 	if my_plant == null or is_planted == false:
