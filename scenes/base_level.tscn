@@ -703,10 +703,9 @@ transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0,
 [node name="Plant20" parent="Stage/Soil" unique_id=1520627489 instance=ExtResource("48_s3nqp")]
 transform = Transform3D(3.0267522, 0, 1.1706687, 0, 3.2452557, 0, -1.1706687, 0, 3.0267522, -9.661884, 8.0901504e-05, 17.2237)
 
-[node name="LightSwitch" parent="Stage" unique_id=1142041133 node_paths=PackedStringArray("day_night", "plants", "wave_manager") instance=ExtResource("49_kisg1")]
+[node name="LightSwitch" parent="Stage" unique_id=1142041133 node_paths=PackedStringArray("day_night", "wave_manager") instance=ExtResource("49_kisg1")]
 transform = Transform3D(12.271625, 0, 0, 0, 12.271625, 0, 0, 0, 12.271625, -0.86667687, 1.4066567, -2.5776217)
 day_night = NodePath("../../Enviroment/DayNightController")
-plants = [NodePath("../Soil/Plant1"), NodePath("../Soil/Plant2"), NodePath("../Soil/Plant3"), NodePath("../Soil/Plant4")]
 wave_manager = NodePath("../../WaveManager")
 
 [node name="CollisionShape3D" parent="Stage/LightSwitch/StaticBody3D" parent_id_path=PackedInt32Array(1142041133, 905164505) index="0" unique_id=1953308072]

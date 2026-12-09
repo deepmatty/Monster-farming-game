@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c1wci341winbw"]
 
-[ext_resource type="Script" path="res://scripts/ui/screens/main_menu/main_menu.gd" id="1_menu"]
-[ext_resource type="Theme" path="res://assets/UI/themes/adventure_buttons.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://ctibm14s1jc65" path="res://scripts/ui/screens/main_menu/main_menu.gd" id="1_menu"]
+[ext_resource type="Theme" uid="uid://d20ujr7xrmnfh" path="res://assets/UI/themes/adventure_buttons.tres" id="2_theme"]
 
-[node name="MainMenu" type="Control"]
+[node name="MainMenu" type="Control" unique_id=2073611835]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -13,7 +13,7 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_menu")
 
-[node name="Background" type="Panel" parent="."]
+[node name="Background" type="Panel" parent="." unique_id=338517242]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,7 +23,7 @@ grow_vertical = 2
 mouse_filter = 2
 theme_type_variation = &"ScreenBackground"
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1636783957]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -31,51 +31,51 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MenuPanel" type="PanelContainer" parent="CenterContainer"]
+[node name="MenuPanel" type="PanelContainer" parent="CenterContainer" unique_id=1350030073]
 layout_mode = 2
 
-[node name="VBox" type="VBoxContainer" parent="CenterContainer/MenuPanel"]
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/MenuPanel" unique_id=1258074943]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Title" type="Label" parent="CenterContainer/MenuPanel/VBox"]
+[node name="Title" type="Label" parent="CenterContainer/MenuPanel/VBox" unique_id=312379779]
 layout_mode = 2
 theme_override_constants/outline_size = 6
 theme_override_font_sizes/font_size = 56
 text = "GAME TITLE"
 horizontal_alignment = 1
 
-[node name="Subtitle" type="Label" parent="CenterContainer/MenuPanel/VBox"]
+[node name="Subtitle" type="Label" parent="CenterContainer/MenuPanel/VBox" unique_id=203516263]
 layout_mode = 2
 theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 20
 text = "A small adventure"
 horizontal_alignment = 1
 
-[node name="Spacer" type="Control" parent="CenterContainer/MenuPanel/VBox"]
+[node name="Spacer" type="Control" parent="CenterContainer/MenuPanel/VBox" unique_id=1943177630]
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="PlayButton" type="Button" parent="CenterContainer/MenuPanel/VBox"]
+[node name="PlayButton" type="Button" parent="CenterContainer/MenuPanel/VBox" unique_id=1594560211]
 custom_minimum_size = Vector2(340, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Play"
 
-[node name="OptionsButton" type="Button" parent="CenterContainer/MenuPanel/VBox"]
+[node name="OptionsButton" type="Button" parent="CenterContainer/MenuPanel/VBox" unique_id=2142295239]
 custom_minimum_size = Vector2(340, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Options"
 
-[node name="QuitButton" type="Button" parent="CenterContainer/MenuPanel/VBox"]
+[node name="QuitButton" type="Button" parent="CenterContainer/MenuPanel/VBox" unique_id=1351505179]
 custom_minimum_size = Vector2(340, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Quit"
 
-[node name="VersionLabel" type="Label" parent="."]
+[node name="VersionLabel" type="Label" parent="." unique_id=1320638173]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0

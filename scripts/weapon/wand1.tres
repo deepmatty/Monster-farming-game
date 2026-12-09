@@ -7,6 +7,7 @@
 [resource]
 script = ExtResource("1_lk5ix")
 name = "Basic Wand"
+description = "Training Wand used by Novices"
 type = 1
 scene = ExtResource("1_nxpim")
 attack_animation = &"Use_Item"

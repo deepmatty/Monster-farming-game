@@ -38,6 +38,7 @@
 [ext_resource type="Animation" uid="uid://cmtk8ua24dnfl" path="res://assets/animation/Rig_Medium_Animation/Animations/Hit_A.res" id="13_8f1cb"]
 [ext_resource type="Animation" uid="uid://dme5pf44ofpd4" path="res://assets/animation/Rig_Medium_Animation/Animations/Melee_2H_Attack_Chop.res" id="13_holxr"]
 [ext_resource type="Script" uid="uid://bm8cyngob4b76" path="res://scripts/player_scripts/States/interact_state.gd" id="13_p21yu"]
+[ext_resource type="Script" uid="uid://cryv601bcbd87" path="res://scripts/player_scripts/States/shop_state.gd" id="14_irpag"]
 [ext_resource type="Resource" uid="uid://88kyxa5aun6x" path="res://scripts/weapon/fist.tres" id="14_mwp2n"]
 [ext_resource type="Animation" uid="uid://dxf66uki6i0bv" path="res://assets/animation/Rig_Medium_Animation/Animations/Melee_2H_Attack_Slice.res" id="14_mx1m4"]
 [ext_resource type="Animation" uid="uid://codmrnt7rtovy" path="res://assets/animation/Rig_Medium_Animation/Animations/Hit_B.res" id="14_vdulj"]
@@ -125,6 +126,10 @@ metadata/_custom_type_script = "uid://8jxefoco80td"
 [sub_resource type="Resource" id="Resource_e7wg2"]
 script = ExtResource("13_p21yu")
 metadata/_custom_type_script = "uid://bm8cyngob4b76"
+
+[sub_resource type="Resource" id="Resource_rwiq2"]
+script = ExtResource("14_irpag")
+metadata/_custom_type_script = "uid://cryv601bcbd87"
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yycx1"]
 resource_name = "ranger"
@@ -588,7 +593,7 @@ node_connections = [&"output", 0, &"Movement"]
 
 [node name="Player" type="CharacterBody3D" unique_id=1014832207 groups=["player"]]
 script = ExtResource("1_42b1b")
-states = Array[ExtResource("2_770dr")]([SubResource("Resource_2w11d"), SubResource("Resource_770dr"), SubResource("Resource_vdulj"), SubResource("Resource_qsb7e"), SubResource("Resource_mwp2n"), SubResource("Resource_jlll7"), SubResource("Resource_0yhus"), SubResource("Resource_qk6i7"), SubResource("Resource_l8tr2"), SubResource("Resource_qjsmb"), SubResource("Resource_e7wg2")])
+states = Array[ExtResource("2_770dr")]([SubResource("Resource_2w11d"), SubResource("Resource_770dr"), SubResource("Resource_vdulj"), SubResource("Resource_qsb7e"), SubResource("Resource_mwp2n"), SubResource("Resource_jlll7"), SubResource("Resource_0yhus"), SubResource("Resource_qk6i7"), SubResource("Resource_l8tr2"), SubResource("Resource_qjsmb"), SubResource("Resource_e7wg2"), SubResource("Resource_rwiq2")])
 weapons = Array[ExtResource("10_qjsmb")]([ExtResource("14_mwp2n"), ExtResource("11_mwp2n"), ExtResource("12_0yhus"), ExtResource("17_0yhus")])
 seeds = Array[ExtResource("18_qk6i7")]([ExtResource("19_6c3st"), ExtResource("19_6c3st"), ExtResource("19_6c3st")])
 

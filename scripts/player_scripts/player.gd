@@ -3,12 +3,14 @@ extends CharacterBody3D
 const ITEM_EQUIP = preload("uid://cul4rt40dfxxa")
 const MOUSE_SENS = 0.2
 
+@export var day_night_controller: Node
+
 
 @export var full_health := 100
 @export var starting_coins := 20
 
-var current_coins: int = starting_coins
-var current_health: int = full_health
+var current_coins: int
+var current_health: int
 
 @onready var head: Node3D = $Head
 @onready var skeleton_3d: Skeleton3D = $Rig_Medium/Skeleton3D
@@ -21,6 +23,9 @@ var current_health: int = full_health
 @onready var audio_design: AudioManager = $AudioDesign
 @onready var interact_ray: InteractRay = $Head/PlayerCamera/InteractRay
 
+# used for take_hit
+const HIT_INVINCIBLE_MS := 400
+var _invincible_until := 0
 
 # States
 @export var states: Array[PlayerState] = []
@@ -54,17 +59,23 @@ func _input(event: InputEvent) -> void:
 		if index != -1:
 			equip(index)
 
+func is_daytime() -> bool:
+	if day_night_controller == null:
+		return false
+	return day_night_controller.is_daytime
 
 func _set_ui():
 	Events.health_changed.emit(current_health, full_health)
 	for i in range(weapons.size()):
 		Events.bought_new_weapon.emit(weapons[i], i)
 	Events.equip_new_weapon.emit(0)
+	Events.coins_changed.emit(current_coins)
 
 
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	current_weapon = weapons[0]
+	# go through each state and give each state variables 
 	for state in states:
 		state.character = self
 		state.head = head
@@ -83,26 +94,24 @@ func _ready() -> void:
 	active_state = states[0]
 	active_state.enter()
 	
+	# set base values
+	current_coins = starting_coins
+	current_health = full_health
+	
 	# set ui for player related things
 	call_deferred("_set_ui")
 
-func switch_state(state_name: String):
-	active_state = state_name_dict[state_name]
 
 func _physics_process(delta: float) -> void:
-
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	if active_state.has_method("process"):
 		active_state.process(delta)
-
 	move_and_slide()
 
-# MERGE-NOTE(wavesystem): bkranz2-uni - hurt state no longer used, short invincibility after a hit instead
-const HIT_INVINCIBLE_MS := 400
-var _invincible_until := 0
 
 # invincible right after a hit or while dying
+# hurt state no longer used, short invincibility after a hit instead
 func take_hit(damage:= 1):
 	if Time.get_ticks_msec() < _invincible_until || active_state.name == "dying" || active_state.name == "dead":
 		print("did not enter take_hit")
@@ -115,8 +124,33 @@ func take_hit(damage:= 1):
 		state.current_health = current_health
 	active_state.take_hit(damage)
 
+func switch_state(state_name: String):
+	active_state = state_name_dict[state_name]
 
-# TODO: update weapon type
+func spend_coins(price: int) -> bool:
+	if current_coins < price:
+		return false
+	current_coins -= price
+	Events.coins_changed.emit(current_coins)
+	return true
+
+# get coins mostly from harvisting
+func add_coins(amount: int):
+	print("got "+ str(amount) + " of coins")
+	current_coins += amount
+	Events.coins_changed.emit(current_coins)
+
+## shop related upgrades
+
+# player upgrades 
+func add_player_update(upgrade: PlayerUpgrade):
+	if upgrade.type == "health":
+		current_health += upgrade.add_health
+		full_health += upgrade.add_health
+		Events.health_changed.emit(current_health, full_health)
+	# here can be potential future upgrades added
+
+# update weapon type
 func upgrade_weapon(new_weapon: BaseWeapon):
 	var index_changed: int = -1
 	if new_weapon.type == BaseWeapon.WeaponType.MELEE:
@@ -131,8 +165,23 @@ func upgrade_weapon(new_weapon: BaseWeapon):
 	# Signal events for HUD
 	Events.bought_new_weapon.emit(new_weapon, index_changed)
 
-# TODO: add shop 
+func _is_daytime() -> bool:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return true
+	var controller := scene.find_child("DayNightController", true, false)
+	if controller == null:
+		return true
+	var value = controller.get("is_daytime")
+	return true if value == null else bool(value)
 
+
+func add_seed(seed: PlantBase):
+	seeds.append(seed)
+	
+func full_heal():
+	current_health = full_health
+	Events.health_changed.emit(current_health, full_health)
 
 # equip current weapon
 func equip(i: int):

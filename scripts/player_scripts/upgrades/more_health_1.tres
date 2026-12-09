@@ -1,7 +1,12 @@
 [gd_resource type="Resource" script_class="PlayerUpgrade" format=3 uid="uid://denlbon1ca4cn"]
 
+[ext_resource type="Texture2D" uid="uid://bkjj18tkkrkeu" path="res://assets/UI/hearts/heart_full.png" id="1_m5xwj"]
 [ext_resource type="Script" uid="uid://h48h08ik8b88" path="res://scripts/player_scripts/upgrades/player_upgrades.gd" id="1_p30mh"]
 
 [resource]
 script = ExtResource("1_p30mh")
+add_health = 20
+name = "More Health"
+type = "health"
+icon = ExtResource("1_m5xwj")
 metadata/_custom_type_script = "uid://h48h08ik8b88"
