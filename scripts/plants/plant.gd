@@ -41,8 +41,9 @@ func plant(new_plant: PlantBase):
 	finished_growing = false
 	my_plant = new_plant
 	if my_plant and my_plant.plant_scene:
-		print("Tried planting a plant")
-		plant_spot.add_child(my_plant.plant_scene.instantiate())
+		var scaled_plant = my_plant.plant_scene.instantiate()
+		scaled_plant.scale = Vector3(0.7, 0.7, 0.7)
+		plant_spot.add_child(scaled_plant)
 	is_planted = true
 
 func harvest():
@@ -58,7 +59,8 @@ func grow():
 	for child in plant_spot.get_children():
 		child.queue_free()
 	if my_plant and my_plant.grown_scene:
-		print("Plant grew")
-		plant_spot.add_child(my_plant.grown_scene.instantiate())
+		var scaled_plant = my_plant.grown_scene.instantiate()
+		scaled_plant.scale = Vector3(0.7, 0.7, 0.7)
+		plant_spot.add_child(scaled_plant)
 		finished_growing = true
 		
