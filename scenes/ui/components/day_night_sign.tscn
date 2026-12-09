@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ces0xylynjiut"]
 
 [ext_resource type="Script" uid="uid://4cixowlmeueu" path="res://scripts/ui/components/day_night_sign.gd" id="1_script"]
-[ext_resource type="Texture2D" uid="uid://dcn5kxbagf6da" path="res://assets/UI/textures/panels/DayNightSign_v1_cropped.png" id="2_sign"]
+[ext_resource type="Texture2D" uid="uid://xequ4trd1qol" path="res://assets/UI/textures/panels/DayNightRing_brown_detail.png" id="2_sign"]
 [ext_resource type="PackedScene" path="res://scenes/ui/components/sun_moon_clock.tscn" id="3_clock"]
 [ext_resource type="Texture2D" uid="uid://ch7fv4ar8n36i" path="res://assets/UI/textures/panels/DayTime_v1_circle.png" id="4_day"]
 [ext_resource type="Texture2D" uid="uid://d1r1wduenn55i" path="res://assets/UI/textures/panels/NightTime_v1_circle.png" id="5_night"]
@@ -15,6 +15,24 @@ offset_bottom = 120.6
 mouse_filter = 2
 script = ExtResource("1_script")
 
+[node name="SunMoonClock" parent="." unique_id=1486635325 instance=ExtResource("3_clock")]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -52.0
+offset_top = -52.0
+offset_right = 52.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+draw_border = false
+day_texture = ExtResource("4_day")
+night_texture = ExtResource("5_night")
+
 [node name="SignTexture" type="TextureRect" parent="." unique_id=2084670225]
 texture_filter = 2
 layout_mode = 1
@@ -27,24 +45,6 @@ mouse_filter = 2
 texture = ExtResource("2_sign")
 expand_mode = 1
 stretch_mode = 5
-
-[node name="SunMoonClock" parent="." unique_id=1486635325 instance=ExtResource("3_clock")]
-custom_minimum_size = Vector2(78, 78)
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -39.0
-offset_top = -39.0
-offset_right = 39.0
-offset_bottom = 39.0
-grow_horizontal = 2
-grow_vertical = 2
-draw_border = false
-day_texture = ExtResource("4_day")
-night_texture = ExtResource("5_night")
 
 [node name="DayLabel" type="Label" parent="." unique_id=1926231657]
 layout_mode = 1
