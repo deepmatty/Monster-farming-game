@@ -2,17 +2,68 @@
 
 [ext_resource type="PackedScene" uid="uid://br7ralql3jt3a" path="res://assets/objects/other/button2.glb" id="1_y8yo5"]
 [ext_resource type="Script" uid="uid://birkyqflarft7" path="res://scripts/light_switch.gd" id="2_e7wg2"]
+[ext_resource type="AudioStream" uid="uid://cbd5i68av8boc" path="res://assets/sounds/light_switch_audio.mp3" id="3_h4oh8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_c3f8g"]
 
-[node name="Light_Switch" unique_id=1142041133 instance=ExtResource("1_y8yo5")]
-script = ExtResource("2_e7wg2")
+[sub_resource type="Animation" id="Animation_rtc5t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Switch:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.1344639, 0, 0)]
+}
 
-[node name="Cube_001" parent="." index="1" unique_id=1351214628]
+[sub_resource type="Animation" id="Animation_h4oh8"]
+resource_name = "rotate_switch"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Switch:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.9969215, 0, 0), Vector3(2.3205502, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rtc5t"]
+_data = {
+&"RESET": SubResource("Animation_rtc5t"),
+&"rotate_switch": SubResource("Animation_h4oh8")
+}
+
+[node name="Light_Switch" unique_id=1142041133 node_paths=PackedStringArray("sfx_light_switch", "switch_animation") instance=ExtResource("1_y8yo5")]
+script = ExtResource("2_e7wg2")
+sfx_light_switch = NodePath("sfx_light_switch")
+switch_animation = NodePath("light_switch_animation")
+
+[node name="Cube_001" parent="." index="1" unique_id=1706724497]
 visible = false
+
+[node name="Switch" parent="." index="2" unique_id=700320801]
+transform = Transform3D(0.0024999978, 0, 0, 0, 0.0042261793, -0.002265767, 0, 0.009063068, 0.0010565448, 1.3498167e-05, 0.0029185687, 0.00019286186)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." index="3" unique_id=905164505]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=1953308072]
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
 shape = SubResource("BoxShape3D_c3f8g")
+
+[node name="sfx_light_switch" type="AudioStreamPlayer" parent="." index="4" unique_id=858039672]
+stream = ExtResource("3_h4oh8")
+
+[node name="light_switch_animation" type="AnimationPlayer" parent="." index="5" unique_id=769372629]
+libraries/ = SubResource("AnimationLibrary_rtc5t")
+movie_quit_on_finish = true

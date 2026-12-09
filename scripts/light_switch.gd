@@ -1,8 +1,10 @@
 extends Node3D
 
-var is_night = false
+var is_night: bool = false
 @export var day_night: Node
 @export var wave_manager: WaveManager
+@export var sfx_light_switch: AudioStreamPlayer 
+@export var switch_animation: AnimationPlayer
 
 var plants: Array[Plant] 
 
@@ -23,6 +25,7 @@ func interact()-> void:
 			if wave_manager and wave_manager.wave_active:
 				return
 			_set_night(false)
+
 		else:
 			_set_night(true)
 			if wave_manager:
@@ -46,9 +49,21 @@ func _on_wave_cleared(_wave: int) -> void:
 		_set_night(false)
 
 func _set_night(night: bool) -> void:
+	var state_changed := night != is_night
+	
 	if not night:
 		# every plant possible in the world 
 		for plant in plants:
 			plant.new_day()
 	is_night = night
 	day_night.set_daytime(not night)
+	
+	if state_changed:
+		print("Emitting day_night_changed -> is_night=", is_night)
+		Events.day_night_changed.emit(is_night)
+		if sfx_light_switch:
+			sfx_light_switch.play()
+		if night:
+			switch_animation.play("rotate_switch")
+		else:
+			switch_animation.play_backwards("rotate_switch")
