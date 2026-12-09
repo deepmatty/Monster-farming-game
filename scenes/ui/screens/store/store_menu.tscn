@@ -13,7 +13,8 @@
 [ext_resource type="Script" uid="uid://h48h08ik8b88" path="res://scripts/player_scripts/upgrades/player_upgrades.gd" id="9_6njdh"]
 [ext_resource type="Resource" uid="uid://denlbon1ca4cn" path="res://scripts/player_scripts/upgrades/more_health_1.tres" id="10_vry6a"]
 [ext_resource type="Script" uid="uid://dmkoyx667mmf0" path="res://scripts/plants/base_plant.gd" id="11_7b67j"]
-[ext_resource type="Resource" uid="uid://du75sf83dp0sv" path="res://scripts/plants/plant1.tres" id="12_kq7h7"]
+[ext_resource type="Resource" uid="uid://du75sf83dp0sv" path="res://scripts/plants/cabbage.tres" id="12_kq7h7"]
+[ext_resource type="Resource" uid="uid://cjryvogf0ymfv" path="res://scripts/plants/beet.tres" id="13_ixa0q"]
 
 [node name="StoreMenu" type="CanvasLayer" unique_id=66191968]
 process_mode = 3
@@ -22,7 +23,7 @@ script = ExtResource("1_store")
 melee_weapon = Array[ExtResource("2_ngmag")]([ExtResource("3_ixa0q"), ExtResource("4_hxlxw"), ExtResource("5_p8yj0")])
 ranged_weapon = Array[ExtResource("2_ngmag")]([ExtResource("6_alpxh"), ExtResource("7_dcun2"), ExtResource("8_o6v6s")])
 player_upgrade = Array[ExtResource("9_6njdh")]([ExtResource("10_vry6a")])
-seeds = Array[ExtResource("11_7b67j")]([ExtResource("12_kq7h7")])
+seeds = Array[ExtResource("11_7b67j")]([ExtResource("12_kq7h7"), ExtResource("13_ixa0q")])
 
 [node name="Root" type="Control" parent="." unique_id=248407593]
 visible = false

@@ -5,7 +5,7 @@ const BUTTON_BROWN = preload("uid://j5npfy8s7jju")
 const TRADER_UNAVAILABLE_MESSAGE := "The trader hasn't arrived yet. Come back during the day."
 const MELEE := "melee"
 const RANGED := "ranged"
-const SEEDS := "seeds"
+const SEED_PREFIX := "seed:"
 
 @export var melee_weapon: Array[BaseWeapon] = []
 @export var ranged_weapon: Array[BaseWeapon] = []
@@ -31,8 +31,8 @@ func _ready() -> void:
 	for upgrade in player_upgrade:
 		_upgrade_by_id[upgrade.type] = upgrade
 		_add_card(upgrade.type)
-	if not seeds.is_empty():
-		_add_card(SEEDS)
+	for i in seeds.size():
+		_add_card(SEED_PREFIX + str(i))
 
 func _input(event: InputEvent) -> void:
 	if not root.visible:
@@ -42,7 +42,7 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_on_close_pressed()
 
-# The state machine calls this BEFORE switching to the shop state
+# called from the state machine to see if store is available
 func check_available() -> bool:
 	if _is_daytime():
 		return true
@@ -74,15 +74,13 @@ func _add_card(key: String) -> void:
 	_cards[key] = card
 
 func _offer(key: String) -> Dictionary:
+	if key.begins_with(SEED_PREFIX):
+		return _seeds_offer(key)
 	match key:
 		MELEE:
 			return _weapon_offer(melee_weapon)
 		RANGED:
 			return _weapon_offer(ranged_weapon)
-		SEEDS:
-			var seed_item := seeds[0]  
-			return {"name": seed_item.plant_name, "description": seed_item.description,
-				"icon": seed_item.icon, "cost": seed_item.buy_price}
 	var up: PlayerUpgrade = _upgrade_by_id[key]
 	return {"name": up.name, "description": up.description, "icon": up.icon,
 		"cost": up.cost}
@@ -96,6 +94,14 @@ func _weapon_offer(weapon_array: Array[BaseWeapon]) -> Dictionary:
 	var next: BaseWeapon = weapon_array[-1] if maxed else weapon_array[index]
 	return {"name": next.name, "description": next.description, "icon": next.icon,
 		"cost": next.cost, "maxed": maxed, "item": next}
+
+func _seed_for(key: String) -> PlantBase:
+	return seeds[int(key.trim_prefix(SEED_PREFIX))]
+
+func _seeds_offer(key: String) -> Dictionary:
+	var seed_item := _seed_for(key)
+	return {"name": seed_item.plant_name, "description": seed_item.description,
+			"icon": seed_item.icon, "cost": seed_item.buy_price}
 
 func _refresh_all() -> void:
 	coin_label.text = str(_player.current_coins)
@@ -118,10 +124,12 @@ func _on_buy_pressed(key: String) -> void:
 	var offer := _offer(key)
 	if offer.get("maxed", false) or not _player.spend_coins(offer.cost):
 		return
-	match key:
-		MELEE, RANGED: _player.upgrade_weapon(offer.item)
-		SEEDS: _player.add_seed(seeds[0])
-		_: _player.add_player_update(_upgrade_by_id[key])
+	if key.begins_with(SEED_PREFIX):
+		_player.add_seed(_seed_for(key))
+	else:
+		match key:
+			MELEE, RANGED: _player.upgrade_weapon(offer.item)
+			_: _player.add_player_update(_upgrade_by_id[key])
 	_refresh_all()
 	_flash_card(key)
 

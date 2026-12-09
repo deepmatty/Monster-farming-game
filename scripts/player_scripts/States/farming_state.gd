@@ -32,10 +32,13 @@ func process(delta: float):
 		return
 
 func plant_or_harvest() -> void:
-	var next_seed = seeds[0] if not seeds.is_empty() else null
+	var next_seed = character.current_seed
+	var target = interact_ray.target
+	if target == null:
+		return
 	var dic = interact_ray.target.interact(next_seed)
 	if dic.used_seed:
-		seeds.pop_front()		
+		character.used_seed()
 	elif dic.price > 0: 
 		character.add_coins(dic.price)
 	print("got msg: " + dic.message) 
