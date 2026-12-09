@@ -12,8 +12,8 @@ func _ready() -> void:
 	_collect_plants.call_deferred()
 
 func _collect_plants() -> void:
+	# get all plants in level
 	plants.assign(get_tree().get_nodes_in_group("plants"))
-
 
 
 func interact()-> void:

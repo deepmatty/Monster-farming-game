@@ -9,7 +9,9 @@ func enter():
 func exit():
 	pass
 	
-func process(delta: float):
+func input(event: InputEvent):
+	if event.is_action_pressed("open_store"):
+		switch_state("shop")
 	if Input.is_action_just_pressed("jump"):
 		switch_state("jump")
 		return
@@ -25,10 +27,9 @@ func process(delta: float):
 			return
 		elif current_weapon.type == BaseWeapon.WeaponType.FARMING:
 			switch_state("farm")
-	# open store 
-	if Input.is_action_just_pressed("open_store"):
-		print("tried switching to shop")
-		switch_state("shop")
+			
+func process(delta: float):
+
 	
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
 	direction = lerp(direction, (character.transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized(), delta * lerp_speed)

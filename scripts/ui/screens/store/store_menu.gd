@@ -38,6 +38,7 @@ func _input(event: InputEvent) -> void:
 	if not root.visible:
 		return
 	if event.is_action_pressed("ui_cancel") or event.is_action_pressed("open_store"):
+		print("pressed key in shop")
 		get_viewport().set_input_as_handled()
 		_on_close_pressed()
 

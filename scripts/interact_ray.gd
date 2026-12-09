@@ -43,7 +43,6 @@ func _find_target() -> Node:
 	if not enabled or not is_colliding():
 		return null
 	var collider := get_collider() as Node
-	print("ray hits: ", get_collider())
 	if not is_instance_valid(collider):
 		return null
 	if collider.has_method("interact"):
