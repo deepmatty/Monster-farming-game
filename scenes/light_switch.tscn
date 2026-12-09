@@ -49,10 +49,10 @@ script = ExtResource("2_e7wg2")
 sfx_light_switch = NodePath("sfx_light_switch")
 switch_animation = NodePath("light_switch_animation")
 
-[node name="Cube_001" parent="." index="1" unique_id=1706724497]
+[node name="Cube_001" parent="." index="1" unique_id=762954845]
 visible = false
 
-[node name="Switch" parent="." index="2" unique_id=700320801]
+[node name="Switch" parent="." index="2" unique_id=594227916]
 transform = Transform3D(0.0024999978, 0, 0, 0, 0.0042261793, -0.002265767, 0, 0.009063068, 0.0010565448, 1.3498167e-05, 0.0029185687, 0.00019286186)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." index="3" unique_id=905164505]
