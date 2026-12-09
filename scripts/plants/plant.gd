@@ -13,7 +13,8 @@ var my_plant: PlantBase
 
 func _ready() -> void:
 	add_to_group("plants")
-	# TODO: add event for new day and use new_day()
+	# get new day 
+	Events.day_night_changed.connect(new_day)
 
 func interact(new_plant: PlantBase) -> Dictionary:
 	var price = -1 
@@ -41,7 +42,9 @@ func get_interaction_prompt():
 	else:
 		return "Plant grew " + str(days_since_plant) + "/" + str(my_plant.days_to_grow) + " days"
 
-func new_day():
+func new_day(is_night: bool):
+	if is_night: 
+		return
 	if my_plant == null or is_planted == false:
 		return
 	days_since_plant += 1
