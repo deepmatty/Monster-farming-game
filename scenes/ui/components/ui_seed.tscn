@@ -1,12 +1,10 @@
 [gd_scene format=3 uid="uid://bpc531oxiwrdi"]
 
 [ext_resource type="Script" uid="uid://sf14dkvmhelx" path="res://scripts/ui/components/ui_seed.gd" id="1_adueg"]
-[ext_resource type="StyleBox" uid="uid://bdwlm0fdth0ty" path="res://scenes/ui/components/style_box_seeds.tres" id="1_vj7oc"]
 
 [node name="Seed" type="PanelContainer" unique_id=759007151]
 offset_right = 40.0
 offset_bottom = 40.0
-theme_override_styles/panel = ExtResource("1_vj7oc")
 script = ExtResource("1_adueg")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=232734798]
