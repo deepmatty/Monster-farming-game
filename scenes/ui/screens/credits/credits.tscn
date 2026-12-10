@@ -62,13 +62,17 @@ theme_override_font_sizes/font_size = 40
 text = "CREDITS"
 horizontal_alignment = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Root/CenterContainer/Panel/VBox" unique_id=981062762]
+[node name="CreditsFrame" type="PanelContainer" parent="Root/CenterContainer/Panel/VBox" unique_id=981062762]
 custom_minimum_size = Vector2(600, 280)
 layout_mode = 2
-clip_contents = true
 theme_override_styles/panel = SubResource("StyleBoxTexture_7nlpv")
 
-[node name="MarginContainer" type="MarginContainer" parent="Root/CenterContainer/Panel/VBox/ScrollContainer" unique_id=1492915549]
+[node name="ScrollContainer" type="ScrollContainer" parent="Root/CenterContainer/Panel/VBox/CreditsFrame" unique_id=981062763]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/CenterContainer/Panel/VBox/CreditsFrame/ScrollContainer" unique_id=1492915549]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -77,7 +81,7 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="CreditsContent" type="VBoxContainer" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer" unique_id=1830344436 node_paths=PackedStringArray("list_container")]
+[node name="CreditsContent" type="VBoxContainer" parent="Root/CenterContainer/Panel/VBox/CreditsFrame/ScrollContainer/MarginContainer" unique_id=1830344436 node_paths=PackedStringArray("list_container")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -85,46 +89,46 @@ theme_override_constants/separation = 12
 script = ExtResource("3_7nlpv")
 list_container = NodePath("AssetsGrid")
 
-[node name="ContributionsTitle" type="Label" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent" unique_id=1921756993]
+[node name="ContributionsTitle" type="Label" parent="Root/CenterContainer/Panel/VBox/CreditsFrame/ScrollContainer/MarginContainer/CreditsContent" unique_id=1921756993]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "Contributions"
 
-[node name="ContributionsGrid" type="GridContainer" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent" unique_id=963955069]
+[node name="ContributionsGrid" type="GridContainer" parent="Root/CenterContainer/Panel/VBox/CreditsFrame/ScrollContainer/MarginContainer/CreditsContent" unique_id=963955069]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 4
 theme_override_constants/h_separation = 200
 columns = 2
 
-[node name="Beate" type="Label" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent/ContributionsGrid" unique_id=1989963668]
+[node name="Beate" type="Label" parent="Root/CenterContainer/Panel/VBox/CreditsFrame/ScrollContainer/MarginContainer/CreditsContent/ContributionsGrid" unique_id=1989963668]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Beate"
 
-[node name="Label2" type="Label" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent/ContributionsGrid" unique_id=1375392448]
+[node name="Jorge" type="Label" parent="Root/CenterContainer/Panel/VBox/CreditsFrame/ScrollContainer/MarginContainer/CreditsContent/ContributionsGrid" unique_id=1375392448]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Hello"
+text = "Jorge"
 
-[node name="Thu" type="Label" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent/ContributionsGrid" unique_id=55815822]
+[node name="Thu" type="Label" parent="Root/CenterContainer/Panel/VBox/CreditsFrame/ScrollContainer/MarginContainer/CreditsContent/ContributionsGrid" unique_id=55815822]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Thu"
 
-[node name="Label4" type="Label" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent/ContributionsGrid" unique_id=319621876]
+[node name="Sixten" type="Label" parent="Root/CenterContainer/Panel/VBox/CreditsFrame/ScrollContainer/MarginContainer/CreditsContent/ContributionsGrid" unique_id=319621876]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Hello"
+text = "Sixten"
 
-[node name="AssetsTitle" type="Label" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent" unique_id=1148951275]
+[node name="AssetsTitle" type="Label" parent="Root/CenterContainer/Panel/VBox/CreditsFrame/ScrollContainer/MarginContainer/CreditsContent" unique_id=1148951275]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.01, 0.01, 0.01, 1)
 theme_override_font_sizes/font_size = 24
 text = "Assets"
 
-[node name="AssetsGrid" type="GridContainer" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent" unique_id=148802144]
+[node name="AssetsGrid" type="GridContainer" parent="Root/CenterContainer/Panel/VBox/CreditsFrame/ScrollContainer/MarginContainer/CreditsContent" unique_id=148802144]
 layout_mode = 2
 size_flags_horizontal = 3
 columns = 3
