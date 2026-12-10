@@ -22,6 +22,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.echo:
 		return
+	var current := get_tree().current_scene
+	if current != null and current.scene_file_path == MAIN_MENU_SCENE:
+		return
 	if _options != null:
 		_on_options_closed()
 	elif root.visible:

@@ -1,81 +1,134 @@
 [gd_scene format=3 uid="uid://c1wci341winbw"]
 
-[ext_resource type="Script" uid="uid://ctibm14s1jc65" path="res://scripts/ui/screens/main_menu/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" uid="uid://btgdic3rmeyrr" path="res://scenes/base_level.tscn" id="1_vsn24"]
 [ext_resource type="Theme" uid="uid://d20ujr7xrmnfh" path="res://assets/UI/themes/adventure_buttons.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://j5npfy8s7jju" path="res://assets/UI/textures/buttons/button_brown.png" id="3_l3o30"]
+[ext_resource type="Texture2D" uid="uid://cgp5lxmnw4om6" path="res://assets/UI/icons/Monster_Farming_Logo 2.png" id="3_o34hl"]
+[ext_resource type="Script" uid="uid://cd8ywrcga5w85" path="res://scenes/ui/screens/main_menu/main_menu.gd" id="4_script"]
 
-[node name="MainMenu" type="Control" unique_id=2073611835]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qhu6n"]
+content_margin_left = 26.0
+content_margin_top = 10.0
+content_margin_right = 26.0
+content_margin_bottom = 10.0
+texture = ExtResource("3_l3o30")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+
+[node name="Main_menu" type="Control" unique_id=1014096469 node_paths=PackedStringArray("game_world", "menu_layer", "menu_camera", "gameplay_camera", "player_body")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("4_script")
+game_world = NodePath("Main")
+menu_layer = NodePath("CanvasLayer")
+menu_camera = NodePath("Main/StartMenuCamera")
+gameplay_camera = NodePath("Main/Player/Head/PlayerCamera")
+player_body = NodePath("Main/Player")
+
+[node name="Main" parent="." unique_id=1451830218 instance=ExtResource("1_vsn24")]
+
+[node name="Skeleton3D" parent="Main/Player/Rig_Medium" parent_id_path=PackedInt32Array(1451830218, 1425528967, 633260453) index="0" unique_id=275105123]
+bones/1/position = Vector3(0, 0.38463914, 0)
+bones/1/rotation = Quaternion(0.0042376514, 0.043157354, 0.00018306162, 0.9990593)
+bones/2/rotation = Quaternion(0.9894717, 0.057629675, 0.071369976, 0.11194164)
+bones/3/rotation = Quaternion(0.3285213, 6.227261e-08, -2.2489573e-07, 0.94449663)
+bones/4/rotation = Quaternion(-0.56631726, -0.11231152, 0.04808988, 0.8150818)
+bones/5/rotation = Quaternion(-9.957688e-07, 0.9202346, -0.39136732, 2.7622423e-07)
+bones/6/rotation = Quaternion(0.9952186, -0.03104075, 0.031011453, 0.08726334)
+bones/7/rotation = Quaternion(0.33903712, -6.6479636e-08, 2.3505984e-07, 0.940773)
+bones/8/rotation = Quaternion(-0.59477633, 0.11395394, -0.014288965, 0.79564536)
+bones/10/rotation = Quaternion(0.012075825, 1.8317458e-09, 0.0010452564, 0.99992657)
+bones/11/rotation = Quaternion(-0.005679266, 4.5207176e-09, -0.00049158436, 0.9999838)
+bones/12/rotation = Quaternion(-0.015691815, -0.031337876, -0.0008638555, 0.9993853)
+bones/13/rotation = Quaternion(-0.56570554, 0.033143215, 0.7279721, 0.38592163)
+bones/14/rotation = Quaternion(1.7801057e-08, 2.4022615e-08, 0.39067283, 0.9205296)
+bones/16/rotation = Quaternion(-0.210747, 0.37972423, -0.13175416, 0.89108706)
+bones/17/rotation = Quaternion(0.0023864426, -0.0023864417, 0.6982893, 0.7158078)
+bones/18/rotation = Quaternion(-0.5392603, -0.10295761, -0.7633473, 0.34043944)
+bones/19/rotation = Quaternion(4.64277e-09, -5.809783e-08, -0.37789723, 0.9258476)
+bones/21/rotation = Quaternion(-0.22035643, -0.34339347, 0.17853715, 0.8953483)
+bones/22/rotation = Quaternion(0.0023864424, 0.0023864417, -0.6982893, 0.7158078)
+
+[node name="Weapon" parent="Main/Player/Rig_Medium/Skeleton3D" index="8" unique_id=295543938]
+transform = Transform3D(3.262423e-06, -0.26297462, -0.964803, -0.999673, -0.024629887, 0.0067110914, -0.02552802, 0.96448743, -0.26288885, -0.42425036, 0.5301983, 0.080134846)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=400134603]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=215145569]
+offset_left = 849.0
+offset_top = 557.0
+offset_right = 999.0
+offset_bottom = 613.0
+
+[node name="CreditsButton" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=839579898]
+custom_minimum_size = Vector2(150, 56)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxTexture_qhu6n")
+text = "Credits"
+
+[node name="MenuPanel" type="Control" parent="CanvasLayer" unique_id=2073611835]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2_theme")
-script = ExtResource("1_menu")
-
-[node name="Background" type="Panel" parent="." unique_id=338517242]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
-theme_type_variation = &"ScreenBackground"
+theme = ExtResource("2_theme")
 
-[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1636783957]
+[node name="MenuPanelContainer" type="PanelContainer" parent="CanvasLayer/MenuPanel" unique_id=1350030073]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
 anchor_bottom = 1.0
+offset_left = -211.0
+offset_top = -321.0
+offset_right = 209.0
+offset_bottom = -23.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
 
-[node name="MenuPanel" type="PanelContainer" parent="CenterContainer" unique_id=1350030073]
-layout_mode = 2
-
-[node name="VBox" type="VBoxContainer" parent="CenterContainer/MenuPanel" unique_id=1258074943]
+[node name="VBox" type="VBoxContainer" parent="CanvasLayer/MenuPanel/MenuPanelContainer" unique_id=1258074943]
 layout_mode = 2
 theme_override_constants/separation = 18
 
-[node name="Title" type="Label" parent="CenterContainer/MenuPanel/VBox" unique_id=312379779]
-layout_mode = 2
-theme_override_constants/outline_size = 6
-theme_override_font_sizes/font_size = 56
-text = "GAME TITLE"
-horizontal_alignment = 1
-
-[node name="Subtitle" type="Label" parent="CenterContainer/MenuPanel/VBox" unique_id=203516263]
-layout_mode = 2
-theme_override_constants/outline_size = 4
-theme_override_font_sizes/font_size = 20
-text = "A small adventure"
-horizontal_alignment = 1
-
-[node name="Spacer" type="Control" parent="CenterContainer/MenuPanel/VBox" unique_id=1943177630]
+[node name="Spacer" type="Control" parent="CanvasLayer/MenuPanel/MenuPanelContainer/VBox" unique_id=1943177630]
 custom_minimum_size = Vector2(0, 12)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="PlayButton" type="Button" parent="CenterContainer/MenuPanel/VBox" unique_id=1594560211]
+[node name="PlayButton" type="Button" parent="CanvasLayer/MenuPanel/MenuPanelContainer/VBox" unique_id=1594560211]
 custom_minimum_size = Vector2(340, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Play"
 
-[node name="OptionsButton" type="Button" parent="CenterContainer/MenuPanel/VBox" unique_id=2142295239]
+[node name="OptionsButton" type="Button" parent="CanvasLayer/MenuPanel/MenuPanelContainer/VBox" unique_id=2142295239]
 custom_minimum_size = Vector2(340, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Options"
 
-[node name="QuitButton" type="Button" parent="CenterContainer/MenuPanel/VBox" unique_id=1351505179]
+[node name="QuitButton" type="Button" parent="CanvasLayer/MenuPanel/MenuPanelContainer/VBox" unique_id=1351505179]
 custom_minimum_size = Vector2(340, 56)
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Quit"
 
-[node name="VersionLabel" type="Label" parent="." unique_id=1320638173]
+[node name="MonsterFarmingLogo2" type="Sprite2D" parent="CanvasLayer/MenuPanel" unique_id=353340620]
+position = Vector2(581, 174)
+scale = Vector2(0.2197205, 0.2197205)
+texture = ExtResource("3_o34hl")
+
+[node name="VersionLabel" type="Label" parent="CanvasLayer/MenuPanel" unique_id=1320638173]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -92,6 +145,12 @@ theme_override_font_sizes/font_size = 16
 text = "v0.1.0"
 horizontal_alignment = 2
 
-[connection signal="pressed" from="CenterContainer/MenuPanel/VBox/PlayButton" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="CenterContainer/MenuPanel/VBox/OptionsButton" to="." method="_on_options_pressed"]
-[connection signal="pressed" from="CenterContainer/MenuPanel/VBox/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/CreditsButton" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="CanvasLayer/MenuPanel/MenuPanelContainer/VBox/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CanvasLayer/MenuPanel/MenuPanelContainer/VBox/OptionsButton" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="CanvasLayer/MenuPanel/MenuPanelContainer/VBox/QuitButton" to="." method="_on_quit_pressed"]
+
+[editable path="Main"]
+[editable path="Main/Stage/house"]
+[editable path="Main/Stage/LightSwitch"]
+[editable path="Main/Player"]

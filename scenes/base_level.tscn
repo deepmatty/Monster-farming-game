@@ -8,7 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://deujf4t6terhg" path="res://assets/objects/nature/Bush_1_E_Color1.gltf" id="2_dm0v0"]
 [ext_resource type="PackedScene" uid="uid://dslr6w7w7nv4c" path="res://assets/objects/buildings/building_home_A_blue.gltf" id="3_asrqv"]
 [ext_resource type="Texture2D" uid="uid://cecwdqjol0ckd" path="res://addons/sky_3d/assets/textures/noiseClouds.png" id="3_kajfp"]
-[ext_resource type="PackedScene" path="res://scenes/ui/screens/pause_menu/pause_menu.tscn" id="3_pause"]
+[ext_resource type="PackedScene" uid="uid://b3gm67ji1w8xj" path="res://scenes/ui/screens/pause_menu/pause_menu.tscn" id="3_pause"]
 [ext_resource type="PackedScene" uid="uid://d4aldfyqs36m" path="res://assets/objects/nature/Bush_1_D_Color1.gltf" id="4_bs1cg"]
 [ext_resource type="Texture2D" uid="uid://2r8ylu6rg5dp" path="res://addons/sky_3d/assets/thirdparty/textures/moon/MoonMap.png" id="4_m2sog"]
 [ext_resource type="PackedScene" uid="uid://bno0hyiacta86" path="res://scenes/minion.tscn" id="4_oox4p"]
@@ -107,8 +107,8 @@ shader_parameter/cirrus_absorption = 2.0
 shader_parameter/cirrus_sky_tint_fade = 0.5
 shader_parameter/cirrus_size = 1.0
 shader_parameter/cirrus_uv = Vector2(0.16, 0.11)
-shader_parameter/cirrus_position1 = Vector2(0.79540265, 0.79540265)
-shader_parameter/cirrus_position2 = Vector2(0.79540265, 0.79540265)
+shader_parameter/cirrus_position1 = Vector2(0.08285158, 0.08285158)
+shader_parameter/cirrus_position2 = Vector2(0.08285158, 0.08285158)
 shader_parameter/cirrus_texture = ExtResource("2_2jvb4")
 shader_parameter/cumulus_visible = true
 shader_parameter/cumulus_intensity = 0.6
@@ -118,7 +118,7 @@ shader_parameter/cumulus_absorption = 2.0
 shader_parameter/cumulus_noise_freq = 2.7
 shader_parameter/cumulus_sky_tint_fade = 0.0
 shader_parameter/cumulus_size = 0.5
-shader_parameter/cumulus_position = Vector2(8.980834, 8.980834)
+shader_parameter/cumulus_position = Vector2(0.41423202, 0.41423202)
 shader_parameter/cumulus_texture = ExtResource("3_kajfp")
 shader_parameter/cumulus_partial_mie_phase = Vector3(0.957564, 1.042436, 0.412)
 shader_parameter/cumulus_mie_intensity = 1.0
@@ -754,6 +754,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.434994, 0, 20.325928)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 56.588783)
 
 [node name="PauseMenu" parent="." unique_id=1154240082 instance=ExtResource("3_pause")]
+
+[node name="StartMenuCamera" type="Camera3D" parent="." unique_id=124260316]
+transform = Transform3D(0.7013299, 0, 0.71283686, 0, 1, 0, -0.71283686, 0, 0.7013299, 4.795271, 2.8867369, 16.17978)
 
 [editable path="Stage/house"]
 [editable path="Stage/LightSwitch"]

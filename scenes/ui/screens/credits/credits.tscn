@@ -1,0 +1,140 @@
+[gd_scene format=3 uid="uid://bdpke8lmgc0m7"]
+
+[ext_resource type="Theme" uid="uid://d20ujr7xrmnfh" path="res://assets/UI/themes/adventure_buttons.tres" id="1_theme"]
+[ext_resource type="Texture2D" uid="uid://j5npfy8s7jju" path="res://assets/UI/textures/buttons/button_brown.png" id="2_12svs"]
+[ext_resource type="Script" uid="uid://d4mid42hu86eg" path="res://scripts/ui/screens/credits/populate_credits_container.gd" id="3_7nlpv"]
+[ext_resource type="Script" uid="uid://6f2mhro1prur" path="res://scripts/ui/screens/credits/credits.gd" id="4_credits"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7nlpv"]
+content_margin_left = 26.0
+content_margin_top = 10.0
+content_margin_right = 26.0
+content_margin_bottom = 10.0
+texture = ExtResource("2_12svs")
+texture_margin_left = 16.0
+texture_margin_top = 10.0
+texture_margin_right = 16.0
+texture_margin_bottom = 10.0
+
+[node name="Credits" type="CanvasLayer" unique_id=1641830960]
+process_mode = 3
+layer = 10
+script = ExtResource("4_credits")
+
+[node name="Root" type="Control" parent="." unique_id=1306834868]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_theme")
+
+[node name="Dimmer" type="ColorRect" parent="Root" unique_id=182176132]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="CenterContainer" type="CenterContainer" parent="Root" unique_id=1900908465]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/CenterContainer" unique_id=727113208]
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/CenterContainer/Panel" unique_id=1799936094]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Root/CenterContainer/Panel/VBox" unique_id=1411066461]
+layout_mode = 2
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 40
+text = "CREDITS"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Root/CenterContainer/Panel/VBox" unique_id=981062762]
+custom_minimum_size = Vector2(600, 280)
+layout_mode = 2
+clip_contents = true
+theme_override_styles/panel = SubResource("StyleBoxTexture_7nlpv")
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/CenterContainer/Panel/VBox/ScrollContainer" unique_id=1492915549]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="CreditsContent" type="VBoxContainer" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer" unique_id=1830344436 node_paths=PackedStringArray("list_container")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+script = ExtResource("3_7nlpv")
+list_container = NodePath("AssetsGrid")
+
+[node name="ContributionsTitle" type="Label" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent" unique_id=1921756993]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "Contributions"
+
+[node name="ContributionsGrid" type="GridContainer" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent" unique_id=963955069]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/h_separation = 200
+columns = 2
+
+[node name="Beate" type="Label" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent/ContributionsGrid" unique_id=1989963668]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Beate"
+
+[node name="Label2" type="Label" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent/ContributionsGrid" unique_id=1375392448]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Hello"
+
+[node name="Thu" type="Label" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent/ContributionsGrid" unique_id=55815822]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Thu"
+
+[node name="Label4" type="Label" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent/ContributionsGrid" unique_id=319621876]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Hello"
+
+[node name="AssetsTitle" type="Label" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent" unique_id=1148951275]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.01, 0.01, 0.01, 1)
+theme_override_font_sizes/font_size = 24
+text = "Assets"
+
+[node name="AssetsGrid" type="GridContainer" parent="Root/CenterContainer/Panel/VBox/ScrollContainer/MarginContainer/CreditsContent" unique_id=148802144]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 3
+
+[node name="BoxContainer" type="BoxContainer" parent="Root/CenterContainer/Panel/VBox" unique_id=1505868190]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Root/CenterContainer/Panel/VBox/BoxContainer" unique_id=293007582]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Back"
+
+[connection signal="pressed" from="Root/CenterContainer/Panel/VBox/BoxContainer/Button" to="." method="_on_back_pressed"]
