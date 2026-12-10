@@ -22,6 +22,12 @@ const WeaponPreviewScript := preload("res://scripts/ui/hud/weapon_preview.gd")
 	$Root/WeaponSlots/Slot4/VBox/Item,
 ]
 
+# seeds related code
+const UI_SEED = preload("uid://bpc531oxiwrdi")
+@onready var seed_list: VBoxContainer = $Root/SeedSlots
+var _seed_slots: Dictionary[String, PanelContainer] = {}
+
+
 const FALLBACK_SLOT_NAMES := ["Fists", "Sword", "Wand", "Shovel"]
 const STORE_SCENE := preload("res://scenes/ui/screens/store/store_menu.tscn")
 
@@ -50,6 +56,9 @@ func _ready() -> void:
 	# store related events
 	_events.open_shop.connect(_setup_store) 
 	_events.close_shop.connect(_close_store)
+	# seed related events
+	_events.changed_current_seed.connect(_on_seed_changed)
+	_events.change_selected_seed.connect(_on_seed_selected)
 
 func _exit_tree() -> void:
 	if _events == null:
@@ -64,6 +73,8 @@ func _exit_tree() -> void:
 	_disconnect_event(_events.monsters_remaining_changed, _on_monsters_remaining_changed)
 	_disconnect_event(_events.open_shop, _setup_store)
 	_disconnect_event(_events.close_shop, _close_store)
+	_disconnect_event(_events.changed_current_seed, _on_seed_changed)
+	_disconnect_event(_events.change_selected_seed, _on_seed_selected)
 	
 func _disconnect_event(event: Signal, callback: Callable) -> void:
 	if event.is_connected(callback):
@@ -155,6 +166,31 @@ func _close_store() -> void:
 	_store.queue_free()
 	_store = null
 	hud_root.show()
+
+## seed related 
+# create, update or remove a seed slot
+func _on_seed_changed(seed_name: String, icon: Texture2D, count: int) -> void:
+	if count <= 0:
+		if _seed_slots.has(seed_name):
+			_seed_slots[seed_name].queue_free()
+			_seed_slots.erase(seed_name)
+		return
+
+	if _seed_slots.has(seed_name):
+		_seed_slots[seed_name].set_count(count)
+		return
+
+	var slot = UI_SEED.instantiate()
+	seed_list.add_child(slot)
+	slot.setup(seed_name, icon, count)
+	_seed_slots[seed_name] = slot
+
+# highlight the currently selected seed
+func _on_seed_selected(seed_name: String) -> void:
+	for slot_name in _seed_slots:
+		_seed_slots[slot_name].set_selected(slot_name == seed_name)
+
+
 
 func _on_health_changed(current: float, maximum: float) -> void:
 	set_health(current, maximum)

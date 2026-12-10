@@ -1,7 +1,7 @@
 extends Node3D
 class_name Plant
 
-const INTERACTION_PROMPT := "Press [Mouse Left] "
+const INTERACTION_PROMPT := "On Farming Press [Mouse Left] "
 
 @onready var plant_spot: Marker3D = $Soil_Patch/Plant_Spot
 

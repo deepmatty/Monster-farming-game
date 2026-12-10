@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bicwkfsqvapjx"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xitvt"]
+
+[node name="UiSeedList" type="PanelContainer" unique_id=950064828]
+theme_override_styles/panel = SubResource("StyleBoxFlat_xitvt")
+
+[node name="SeedList" type="HBoxContainer" parent="." unique_id=1022204345]
+layout_mode = 2
+
+[node name="UiSeedList" type="Control" parent="." unique_id=1735977219]
+layout_mode = 2

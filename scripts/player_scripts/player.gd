@@ -37,7 +37,14 @@ var active_state: PlayerState = null
 var current_weapon: BaseWeapon 
 
 # Plants
-@export var seeds: Array[PlantBase] = []
+var plant_order: Array[PlantBase] = []
+var current_index: int = -1 
+@export var seeds: Dictionary[PlantBase, int]
+var current_seed: PlantBase:  
+	get:
+		return plant_order[current_index] if current_index >= 0 else null
+
+
 
 func _input(event: InputEvent) -> void:
 	# Fix Mouse Input to the Screen
@@ -58,6 +65,8 @@ func _input(event: InputEvent) -> void:
 			KEY_4: index = 3 # farming
 		if index != -1:
 			equip(index)
+	if event.is_action_pressed("next_seed"):
+		cycle_seed()
 
 func is_daytime() -> bool:
 	if day_night_controller == null:
@@ -70,6 +79,10 @@ func _set_ui():
 		Events.bought_new_weapon.emit(weapons[i], i)
 	Events.equip_new_weapon.emit(0)
 	Events.coins_changed.emit(current_coins)
+	for seed in plant_order:
+		Events.changed_current_seed.emit(seed.plant_name, seed.icon, seeds[seed])
+	if current_seed != null:
+		Events.change_selected_seed.emit(current_seed.plant_name)
 
 
 func _ready() -> void:
@@ -87,7 +100,7 @@ func _ready() -> void:
 		state.player_hitbox = player_hitbox
 		state.ranged_hitbox = ranged_hitbox
 		state.interact_ray = interact_ray
-		state.seeds = seeds
+		#state.seeds = seeds
 		state.audio_manager = audio_design
 		state_name_dict[state.name] = state
 		state.equip(current_weapon)
@@ -100,6 +113,11 @@ func _ready() -> void:
 	
 	# get new day 
 	Events.day_night_changed.connect(full_heal)
+	
+	# seed related code 
+	plant_order.assign(seeds.keys())
+	if not plant_order.is_empty():
+		current_index = 0
 	
 	# set ui for player related things
 	call_deferred("_set_ui")
@@ -163,11 +181,12 @@ func upgrade_weapon(new_weapon: BaseWeapon):
 		weapons[2] = new_weapon
 		index_changed = 2
 	elif new_weapon.type == BaseWeapon.WeaponType.FARMING:
-		weapons[3] == new_weapon
+		weapons[3] = new_weapon
 		index_changed = 3
 	# Signal events for HUD
 	Events.bought_new_weapon.emit(new_weapon, index_changed)
 
+# TODO: is this used anywhere?
 func _is_daytime() -> bool:
 	var scene := get_tree().current_scene
 	if scene == null:
@@ -178,15 +197,56 @@ func _is_daytime() -> bool:
 	var value = controller.get("is_daytime")
 	return true if value == null else bool(value)
 
+# adds seed to the seeds -> used in store
+func add_seed(seed: PlantBase) -> void:
+	if not seeds.has(seed):
+		plant_order.append(seed)        
+		seeds[seed] = 0
+	seeds[seed] += 1
 
-func add_seed(seed: PlantBase):
-	seeds.append(seed)
+	if current_index == -1:           
+		current_index = 0
+		Events.change_selected_seed.emit(seed.plant_name)
+
+	Events.changed_current_seed.emit(seed.plant_name, seed.icon, seeds[seed])
+
+# removes seed from seeds 
+func used_seed() -> bool:
+	var used := current_seed
+	if used == null or not seeds.has(used):
+		return false
+
+	seeds[used] -= 1
+	var left: int = seeds[used]
+
+	if left <= 0:
+		seeds.erase(used)
+		plant_order.erase(used)
+		# next seed slides into this index; clamps to the last one,
+		# and becomes -1 (null) only when nothing is left
+		current_index = mini(current_index, plant_order.size() - 1)
+
+	Events.changed_current_seed.emit(used.plant_name, used.icon, left)   # UI updates/frees the slot first
+	if left <= 0 and current_seed != null:
+		Events.change_selected_seed.emit(current_seed.plant_name)       # then highlight the new one
+	return true
 	
 func full_heal(is_night: bool):
 	if is_night:
 		return
 	current_health = full_health
 	Events.health_changed.emit(current_health, full_health)
+
+
+## changing currently euipped seed or weapon
+# equip current seed
+func cycle_seed() -> void:
+	if plant_order.is_empty():
+		return
+	current_index = posmod(current_index + 1, plant_order.size())
+	# call to ui that current seed is changed
+	Events.change_selected_seed.emit(current_seed.plant_name)
+
 
 # equip current weapon
 func equip(i: int):

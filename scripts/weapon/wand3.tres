@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1_script")
 name = "Intermediate Wand"
-description = "Interm"
+description = "Wand for intermediate User."
 type = 1
 scene = ExtResource("2_scene")
 damage = 5

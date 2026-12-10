@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://b30th58wm8usl"
-path="res://.godot/imported/mdvl_farm_cabbage_stage_02.glb-5c488d27fa5998e92727a3fe3663ea98.scn"
+uid="uid://bacro7qgkgij6"
+path="res://.godot/imported/Beet_1.fbx-927027a93dda643ab52141c408de6ce1.scn"
 
 [deps]
 
-source_file="res://assets/objects/farming/mdvl_farm_cabbage_stage_02.glb"
-dest_files=["res://.godot/imported/mdvl_farm_cabbage_stage_02.glb-5c488d27fa5998e92727a3fe3663ea98.scn"]
+source_file="res://assets/objects/farming/Beet_1.fbx"
+dest_files=["res://.godot/imported/Beet_1.fbx-927027a93dda643ab52141c408de6ce1.scn"]
 
 [params]
 
@@ -32,7 +32,7 @@ meshes/force_disable_compression=false
 skins/use_named_skins=true
 animation/import=true
 animation/fps=30
-animation/trimming=false
+animation/trimming=true
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
@@ -40,6 +40,7 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}
-gltf/naming_version=2
-gltf/embedded_image_handling=1
-gltf/texture_map_mode=1
+fbx/importer=0
+fbx/allow_geometry_helper_nodes=false
+fbx/embedded_image_handling=1
+fbx/naming_version=2
