@@ -131,7 +131,7 @@ text = "Assets"
 [node name="AssetsGrid" type="GridContainer" parent="Root/CenterContainer/Panel/VBox/CreditsFrame/ScrollContainer/MarginContainer/CreditsContent" unique_id=148802144]
 layout_mode = 2
 size_flags_horizontal = 3
-columns = 3
+columns = 4
 
 [node name="BoxContainer" type="BoxContainer" parent="Root/CenterContainer/Panel/VBox" unique_id=1505868190]
 layout_mode = 2

@@ -1,7 +1,7 @@
 extends Control
 
 @export_file("*.csv") var credits_csv_path: String = "res://data/credits.csv"
-@export var list_container: Container # VBoxContainer (single column) or GridContainer (columns = 3)
+@export var list_container: Container # VBoxContainer (single column) or GridContainer (columns = 4)
 @export var skip_header_row: bool = true
 
 func _ready() -> void:
@@ -29,17 +29,19 @@ func _populate_credits() -> void:
 		var asset_name := row[1].strip_edges() if row.size() > 1 else ""
 		var asset_by := row[2].strip_edges() if row.size() > 2 else ""
 		var link := row[3].strip_edges() if row.size() > 3 else ""
+		var license := row[4].strip_edges() if row.size() > 4 else ""
 
 		var by_bbcode := _format_asset_by(asset_by, link)
 
 		if list_container is GridContainer:
-			# 3 columns: Used for | Asset Name | Asset by (with embedded link)
+			# 4 columns: Used for | Asset Name | Asset by (with embedded link) | License
 			_add_rich_item(used_for, true)
 			_add_rich_item(asset_name, true)
 			_add_rich_item(by_bbcode, true)
+			_add_rich_item(license, true)
 		else:
 			# Single column row inside VBoxContainer
-			var line := "%s — %s — %s" % [used_for, asset_name, by_bbcode]
+			var line := "%s — %s — %s — %s" % [used_for, asset_name, by_bbcode, license]
 			_add_rich_item(line, false)
 
 func _format_asset_by(asset_by: String, link: String) -> String:
