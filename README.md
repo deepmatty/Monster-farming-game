@@ -16,7 +16,7 @@ Godot v4.7
 
 Everything is contained within the Godot ecosystem.
 
-## Game Architecture
+## Game Features and Architecture
 
 <u>Day and Night Cycle:</u> The game starts during daytime where the player can plant and farm. Afterwards, the player must manually switch to night time. There is a switch on the left side on the house the player has to interact with to switch to night. Once switched to night time, the player cannot switch back to day time. The game automatically switches back to day time when the player defeats all the monsters and continues after the UI summary screen.
 
@@ -30,8 +30,24 @@ Everything is contained within the Godot ecosystem.
 
 <u>Interactable enviornment:</u> The player can interact objects in the enviornment. Currently, the player can plant and harvest, as well as switch from day to night with the light switch.
 
-<u>Planting system:</u>
+<u>Planting system:</u> The player can plant and harvest vegetables during daytime to obtain money. Each plant has their own cycle that counts the number of days to grow.
 
-<u>Store and currency system:</u>
+<u>Store and currency system:</u> Harvested plants will be converted to money. The player can choose to spend the money on either weapons or to buy more seeds
+
+## Controls
+
+_Keyboard and mouse controls for movement, combat, interaction, and farming._
+
+| Action                                   | Control           |
+| ---------------------------------------- | ----------------- |
+| Move                                     | W / A / S / D     |
+| Look                                     | Mouse             |
+| Jump                                     | Space             |
+| Sprint                                   | Shift             |
+| Interact                                 | E                 |
+| Attack / use equipped item               | Left mouse button |
+| Equip fist / sword / wand / farming tool | 1 / 2 / 3 / 4     |
+| Cycle seeds                              | F                 |
+| Open or close store                      | B                 |
 
 ## Tutorial and demo
