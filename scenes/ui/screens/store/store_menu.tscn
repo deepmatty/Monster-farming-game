@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bjwy4ipy3k3qb"]
 
 [ext_resource type="Script" uid="uid://dnlfrg44ugk4a" path="res://scripts/ui/screens/store/store_menu.gd" id="1_store"]
-[ext_resource type="Texture2D" uid="uid://b2pndo13ff2cm" path="res://assets/UI/icons/CoinIcon_v1.png" id="2_coin"]
+[ext_resource type="Texture2D" uid="uid://dg4bhuedj7u70" path="res://assets/UI/icons/GoldCoinIcon_cozy.png" id="2_coin"]
 [ext_resource type="Script" uid="uid://dtqtu54fhms23" path="res://scripts/weapon/base_weapon.gd" id="2_ngmag"]
 [ext_resource type="Resource" uid="uid://c6xe5hv5ytx7i" path="res://scripts/weapon/sword2.tres" id="3_ixa0q"]
 [ext_resource type="Theme" uid="uid://d20ujr7xrmnfh" path="res://assets/UI/themes/adventure_buttons.tres" id="3_theme"]

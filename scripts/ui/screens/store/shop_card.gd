@@ -3,7 +3,7 @@ class_name ShopCard
 
 signal buy_pressed
 
-const COIN_ICON := preload("res://assets/UI/icons/CoinIcon_v1.png")
+const COIN_ICON := preload("res://assets/UI/icons/GoldCoinIcon_cozy.png")
 
 var icon_rect: TextureRect
 var name_label: Label
