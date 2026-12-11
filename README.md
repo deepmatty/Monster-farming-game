@@ -13,26 +13,28 @@ In medieval fantasy world, the player is a farmer by day and fights monsters by 
 ## Techologies
 
 Godot v4.7
+Sky3D Asset Library v2.1.0
+Terrain3D Asset Library v1.1.0
 
 Everything is contained within the Godot ecosystem.
 
 ## Game Features and Architecture
 
-<u>Day and Night Cycle:</u> The game starts during daytime where the player can plant and farm. Afterwards, the player must manually switch to night time. There is a switch on the left side on the house the player has to interact with to switch to night. Once switched to night time, the player cannot switch back to day time. The game automatically switches back to day time when the player defeats all the monsters and continues after the UI summary screen.
+**Day and Night Cycle:** The game starts during daytime where the player can plant and farm. Afterwards, the player must manually switch to night time. There is a switch on the left side on the house the player has to interact with to switch to night. Once switched to night time, the player cannot switch back to day time. The game automatically switches back to day time when the player defeats all the monsters and continues after the UI summary screen.
 
-<u>State machines:</u> Both the player and the monsters move under the constraints of state machines. Currently, the player cannot do two movements at once, i.e. they cannot jump and attack simultaineously.
+**State machines:** Both the player and the monsters move under the constraints of state machines. Currently, the player cannot do two movements at once, i.e. they cannot jump and attack simultaineously.
 
-<u>AI-based wave system:</u> The system has 3 difficulty modes: Easy, Normal and Hard. Future implementation allows the player to choose between the modes. Currently, the default mode is Normal. The modes will scale the metrics exponentially for enemy health, enemy speed, enemy attack damage. The scale is capped 1.5x of original base metric for all modes (?)
+**AI-based wave system:** The system has 3 difficulty modes: Easy, Normal and Hard. Future implementation allows the player to choose between the modes. Currently, the default mode is Normal. The modes will scale the metrics exponentially for enemy health, enemy speed, enemy attack damage. The scale is capped at 1.5x of base metric for speed
 
-<u>Health system:</u> The player has a health bar that renews (?) for each day. The player has 5 health points. Currently, the small monsters deal 1 base-damage and the big monsters deal 2 base-damage. The difficulty modes scales the attack damage. The player currently only deals 1 damage for every strike on every weapon.
+**Health system:** The player has a health bar that renews (?) for each day. The player has 5 health points. Currently, the small monsters deal 1 base-damage and the big monsters deal 2 base-damage. The difficulty modes scales the attack damage. The player currently only deals 1 damage for every strike on every weapon.
 
-<u>Weapon fighting system:</u> In the beginning, the player can choose between 3 weapons and 1 melee attack. The attack strategies have different range and playstyle.
+**Weapon fighting system:** In the beginning, the player can choose between 3 weapons and 1 melee attack. The attack strategies have different range and playstyle.
 
-<u>Interactable enviornment:</u> The player can interact objects in the enviornment. Currently, the player can plant and harvest, as well as switch from day to night with the light switch.
+**Interactable enviornment:** The player can interact objects in the enviornment. Currently, the player can plant and harvest, as well as switch from day to night with the light switch.
 
-<u>Planting system:</u> The player can plant and harvest vegetables during daytime to obtain money. Each plant has their own cycle that counts the number of days to grow.
+**Planting system:** The player can plant and harvest vegetables during daytime to obtain money. Each plant has their own cycle that counts the number of days to grow.
 
-<u>Store and currency system:</u> Harvested plants will be converted to money. The player can choose to spend the money on either weapons or to buy more seeds
+**Store and currency system:** Harvested plants will be converted to money. The player can choose to spend the money on either weapons or to buy more seeds
 
 ## Controls
 
@@ -53,11 +55,18 @@ _Keyboard and mouse controls for movement, combat, interaction, and farming._
 ## Tutorial and demo
 
 ### To run the game
+
 1. Clone the repository:
    ```bash
    git clone https://github.com/deepmatty/Game_project.git
-    ```
+   ```
    Or download the source code.
 2. Open the project in Godot and Press play
 
 Optionally, you can download the .exe file
+
+### Demo video
+
+Below is a demonstration of our game
+
+<video controls src="Monster_farming_demo.mp4" title="Demo"></video>
