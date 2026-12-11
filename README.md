@@ -26,7 +26,7 @@ Everything is contained within the Godot ecosystem.
 
 **AI-based wave system:** The system has 3 difficulty modes: Easy, Normal and Hard. Future implementation allows the player to choose between the modes. Currently, the default mode is Normal. The modes will scale the metrics exponentially for enemy health, enemy speed, enemy attack damage. The scale is capped at 1.5x of base metric for speed
 
-**Health system:** The player has a health bar that renews (?) for each day. The player has 5 health points. Currently, the small monsters deal 1 base-damage and the big monsters deal 2 base-damage. The difficulty modes scales the attack damage. The player currently only deals 1 damage for every strike on every weapon.
+**Health system:** The player has a health bar that refills for each day. The player has 5 health points. Currently, the small monsters deal 1 base-damage and the big monsters deal 2 base-damage. The difficulty modes scales the attack damage. The player currently only deals 1 damage for every strike on every weapon.
 
 **Weapon fighting system:** In the beginning, the player can choose between 3 weapons and 1 melee attack. The attack strategies have different range and playstyle.
 
