@@ -51,3 +51,13 @@ _Keyboard and mouse controls for movement, combat, interaction, and farming._
 | Open or close store                      | B                 |
 
 ## Tutorial and demo
+
+### To run the game
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/deepmatty/Game_project.git
+    ```
+   Or download the source code.
+2. Open the project in Godot and Press play
+
+Optionally, you can download the .exe file
