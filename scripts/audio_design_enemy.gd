@@ -9,6 +9,5 @@ func play_fight():
 	fighting_player.play()
 	
 	
-	# TODO: add background noise for enemies
 func play_back_noise():
 	general_player.play()

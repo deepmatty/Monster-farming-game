@@ -186,7 +186,6 @@ func upgrade_weapon(new_weapon: BaseWeapon):
 	# Signal events for HUD
 	Events.bought_new_weapon.emit(new_weapon, index_changed)
 
-# TODO: is this used anywhere?
 func _is_daytime() -> bool:
 	var scene := get_tree().current_scene
 	if scene == null:
