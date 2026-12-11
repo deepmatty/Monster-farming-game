@@ -6,6 +6,7 @@ const DEATH_SCENE := preload("res://scenes/ui/screens/death/death_screen.tscn")
 const DAMAGE_NUMBERS_SCENE := preload("res://scenes/ui/damage_numbers.tscn")
 const INITIAL_DAY := 1
 const INITIAL_HOUR := 8.0
+const NIGHT_HOUR := 20.0
 
 var _hud = null
 var _store = null
@@ -110,15 +111,23 @@ func _connect_world_events() -> void:
 		return
 	if not _events.time_changed.is_connected(_on_time_changed):
 		_events.time_changed.connect(_on_time_changed)
+	if not _events.day_night_changed.is_connected(_on_day_night_changed):
+		_events.day_night_changed.connect(_on_day_night_changed)
 
 func _on_time_changed(day: int, _hour: float) -> void:
 	_current_day = day
+
+func _on_day_night_changed(is_night: bool) -> void:
+	var day := _current_day if is_night else _current_day + 1
+	_events.time_changed.emit(day, NIGHT_HOUR if is_night else INITIAL_HOUR)
 
 func _exit_tree() -> void:
 	if _events == null or not _events.has_signal("time_changed"):
 		return
 	if _events.time_changed.is_connected(_on_time_changed):
 		_events.time_changed.disconnect(_on_time_changed)
+	if _events.day_night_changed.is_connected(_on_day_night_changed):
+		_events.day_night_changed.disconnect(_on_day_night_changed)
 
 func _wire_enemy_count(enemies: Array[Node]) -> void:
 	_alive_enemies = enemies.size()
