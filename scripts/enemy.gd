@@ -1,7 +1,5 @@
 extends CharacterBody3D
 
-# TODO: changed so that enemies stop attacking once player is dying or dead
-# TODO: add hitback if hit 
 
 signal health_changed(current: int, maximum: int)
 signal died
